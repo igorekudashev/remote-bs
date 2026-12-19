@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/google_apis_playstore/x86_64-37.0_r08.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64,arm64-v8a",
+      "ro.system.product.cpu.abilist32=",
+      "ro.system.build.tags=dev-keys",
+      "ro.system.build.type=user",
+      "ro.build.type=user",
+      "ro.build.tags=dev-keys",
+      "ro.dalvik.vm.native.bridge=libndk_translation.so"
+    ]
+  },
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-37.0_r08.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64,arm64-v8a",
+      "ro.system.product.cpu.abilist32=",
+      "ro.system.build.tags=dev-keys",
+      "ro.system.build.type=userdebug",
+      "ro.build.type=userdebug",
+      "ro.build.tags=dev-keys",
+      "ro.dalvik.vm.native.bridge=libndk_translation.so"
+    ]
+  },
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-37.0_r06.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64",
+      "ro.system.product.cpu.abilist32=",
+      "ro.system.build.tags=test-keys",
+      "ro.system.build.type=userdebug",
+      "ro.build.type=userdebug",
+      "ro.build.tags=test-keys",
+      "ro.dalvik.vm.native.bridge=0"
+    ]
+  }
+]

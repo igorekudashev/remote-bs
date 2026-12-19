@@ -1,0 +1,48 @@
+{
+  "apk": "native arm64-v8a only",
+  "log": [
+    "Vulkan enumerate status=0 count=1",
+    "Vulkan 1.3 NVIDIA GeForce RTX 4080",
+    "AArch64 GLES OpenGL ES 3.1 (4.5.0 NVIDIA 581.42) renderer=Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 4080/PCIe/SSE2) size=2244x1008 setFrameRate=0",
+    "swapCount=120 size=2244x1008",
+    "swapCount=240 size=2244x1008",
+    "swapCount=360 size=2244x1008",
+    "swapCount=480 size=2244x1008",
+    "swapCount=600 size=2244x1008",
+    "swapCount=720 size=2244x1008",
+    "swapCount=840 size=2244x1008",
+    "swapCount=960 size=2244x1008",
+    "swapCount=1080 size=2244x1008",
+    "swapCount=1200 size=2244x1008",
+    "swapCount=1320 size=2244x1008",
+    "swapCount=1440 size=2244x1008",
+    "swapCount=1560 size=2244x1008",
+    "swapCount=1680 size=2244x1008",
+    "swapCount=1800 size=2244x1008",
+    "swapCount=1920 size=2244x1008",
+    "swapCount=2040 size=2244x1008",
+    "swapCount=2160 size=2244x1008"
+  ],
+  "timestats": [
+    {
+      "layerName": "dev.local.armprobe/android.app.NativeActivity#120",
+      "totalFrames": "1864",
+      "droppedFrames": "0",
+      "lateAcquireFrames": "0",
+      "averageFPS": "127.097"
+    }
+  ],
+  "latency": {
+    "dev.local.armprobe/android.app.NativeActivity#120": {
+      "presents": 1860,
+      "span_s": 15.543,
+      "fps": 119.61,
+      "p50_ms": 8.2439,
+      "p90_ms": 9.901,
+      "p95_ms": 10.4079,
+      "p99_ms": 11.6313,
+      "max_ms": 34.3049,
+      "poll_gaps": 0
+    }
+  }
+}

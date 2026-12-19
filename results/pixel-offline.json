@@ -1,0 +1,39 @@
+{
+  "phone": "Pixel 8 Pro",
+  "different_pid": true,
+  "initial_poll": [
+    {
+      "s": 0.17,
+      "same_process": false,
+      "game_surface": false,
+      "airplane": true,
+      "no_default": true
+    }
+  ],
+  "initial_poll_conclusive": false,
+  "process_start": "12-16_21:32:19.857",
+  "user_observed": "loading or network error, no immediate exit",
+  "followup": [
+    {
+      "time": "12-16_21:33:02",
+      "pid_matches_start": true,
+      "airplane": true,
+      "no_default": true,
+      "game_surface": true
+    },
+    {
+      "time": "12-16_21:33:03",
+      "pid_matches_start": true,
+      "airplane": true,
+      "no_default": true,
+      "game_surface": true
+    },
+    {
+      "time": "12-16_21:33:04",
+      "pid_matches_start": true,
+      "airplane": true,
+      "no_default": true,
+      "game_surface": true
+    }
+  ]
+}

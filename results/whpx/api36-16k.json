@@ -1,0 +1,116 @@
+{
+  "image": "36k16",
+  "gpu_mode": "host",
+  "vulkan_requested": true,
+  "intent": "MAIN/LAUNCHER",
+  "runs": [
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 1318\r\nComplete",
+      "samples": [
+        {
+          "seconds": 1.406,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 1.859,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 2.281,
+          "pid": "",
+          "focused": false
+        }
+      ],
+      "present_windows": [],
+      "last_exit": "process=com.supercell.brawlstars reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0",
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 121,
+          "event": "Initialized Berberis (aarch64), version 16.0.0"
+        },
+        {
+          "ms": 618,
+          "event": "Undefined instruction 0xd4200020"
+        },
+        {
+          "ms": 1222,
+          "event": "FATAL EXCEPTION"
+        },
+        {
+          "ms": 1222,
+          "event": "am_crash: tlb.O"
+        },
+        {
+          "ms": 1232,
+          "event": "am_proc_died"
+        }
+      ],
+      "last_state": "process_absent"
+    },
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 10510\r\nComplete",
+      "samples": [
+        {
+          "seconds": 10.594,
+          "pid": "",
+          "focused": false
+        }
+      ],
+      "present_windows": [],
+      "last_exit": "process=com.supercell.brawlstars reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=1",
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 28,
+          "event": "Initialized Berberis (aarch64), version 16.0.0"
+        },
+        {
+          "ms": 445,
+          "event": "Undefined instruction 0xd4200020"
+        },
+        {
+          "ms": 1127,
+          "event": "FATAL EXCEPTION"
+        },
+        {
+          "ms": 1128,
+          "event": "am_crash: tlb.O"
+        },
+        {
+          "ms": 10486,
+          "event": "am_proc_died"
+        }
+      ],
+      "last_state": "process_absent"
+    }
+  ],
+  "device": {
+    "android": "16",
+    "api": "36",
+    "build_type": "userdebug",
+    "build_tags": "dev-keys",
+    "play_store": "package:com.android.vending",
+    "page_bytes": "16384",
+    "abis": "x86_64,arm64-v8a",
+    "zygote": "zygote64",
+    "bridge": "libndk_translation.so",
+    "translation": "",
+    "gles": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 4080/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 581.42)",
+    "vulkan": "\"apiVersion\" : 4210688.0,\r\n\t\t\t\t\"apiVersion\" : 4206592.0,\r\n\t\t\t\t\"deviceName\" : \"NVIDIA GeForce RTX 4080\",",
+    "features": "feature:android.hardware.touchscreen.multitouch\r\nfeature:android.hardware.touchscreen.multitouch.distinct\r\nfeature:android.hardware.touchscreen.multitouch.jazzhand\r\nfeature:android.hardware.vulkan.compute\r\nfeature:android.hardware.vulkan.level=1\r\nfeature:android.hardware.vulkan.version=4206592\r\nfeature:android.software.vulkan.deqp.level=132711169",
+    "display": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4619827259835644672\", 1008 x 2244, modeId 1, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1008, height=2244, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 2000000, presDeadline 8333333, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=1780554557 displayWidth=1008 displayHeight=2244 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}",
+    "pixels": "Physical size: 1008x2244\r\nPhysical density: 320",
+    "network": "Active default network: none"
+  },
+  "installation": "Success",
+  "package": "primaryCpuAbi=arm64-v8a\r\n    versionCode=70888 minSdk=32 targetSdk=36\r\n    splits=[base, config.arm64_v8a, config.ru, config.xxhdpi, install_time_asset_pack]"
+}

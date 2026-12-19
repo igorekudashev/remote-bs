@@ -1,0 +1,116 @@
+[
+  {
+    "image": "AOSP 32 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "max",
+    "smp4": true,
+    "boot_error": "init: Service 'keystore2' received signal 11",
+    "game_started": false
+  },
+  {
+    "image": "AOSP 32 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "cortex-a57",
+    "smp4": true,
+    "boot_error": "init: Service 'keystore2' received signal 11",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "cortex-a57",
+    "smp4": false,
+    "boot_error": "QEMU main loop exits abnormally with code 1",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "cortex-a57",
+    "smp4": true,
+    "boot_error": "Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "max",
+    "smp4": true,
+    "boot_error": "Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "ranchu",
+    "cpu": null,
+    "smp4": false,
+    "boot_error": "PCI bus not available for virtio-snd-pci",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "ranchu",
+    "cpu": null,
+    "smp4": false,
+    "boot_error": "PCI bus not available for hda",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "cortex-a57",
+    "smp4": true,
+    "boot_error": "Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "max",
+    "smp4": false,
+    "boot_error": "QEMU main loop exits abnormally with code 1",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "Emulator 37.3.10",
+    "board": "virt",
+    "cpu": "cortex-a57",
+    "smp4": false,
+    "boot_error": "QEMU main loop exits abnormally with code 1",
+    "game_started": false
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "QEMU 11.1.94",
+    "board": "virt",
+    "cpu": "max",
+    "smp4": true,
+    "game_started": false,
+    "surfaceflinger_sigabrt": 3
+  },
+  {
+    "image": "Google APIs 34 ARM64",
+    "engine": "QEMU 11.1.94",
+    "board": "virt",
+    "cpu": "max",
+    "smp4": true,
+    "game_started": false,
+    "surfaceflinger_sigabrt": 6,
+    "errors": [
+      "'no suitable EGLConfig found, giving up'",
+      "both vsock and goldfish_pipe paths failed",
+      "no suitable EGLConfig found, giving up",
+      "no suitable EGLConfig found, trying a simpler query"
+    ]
+  }
+]

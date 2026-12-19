@@ -1,0 +1,118 @@
+{
+  "image": "bliss16",
+  "gpu_mode": "virtio",
+  "vulkan_requested": null,
+  "intent": "MAIN/LAUNCHER",
+  "runs": [
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 1184\r\nComplete",
+      "samples": [
+        {
+          "seconds": 1.281,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 1.719,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 2.156,
+          "pid": "",
+          "focused": false
+        }
+      ],
+      "present_windows": [],
+      "last_exit": "process=com.supercell.brawlstars reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0",
+      "events": [
+        {
+          "ms": 0,
+          "event": "ActivityManager: Start proc"
+        },
+        {
+          "ms": 54,
+          "event": "Initialized NDK translation (aarch64), version 0.2.3"
+        },
+        {
+          "ms": 540,
+          "event": "Undefined instruction 0xd4200020"
+        },
+        {
+          "ms": 1167,
+          "event": "FATAL EXCEPTION"
+        },
+        {
+          "ms": 1167,
+          "event": "AndroidRuntime: tlb.O"
+        }
+      ],
+      "last_state": "process_absent"
+    },
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 1110\r\nComplete",
+      "samples": [
+        {
+          "seconds": 1.188,
+          "pid": "",
+          "focused": true
+        },
+        {
+          "seconds": 1.625,
+          "pid": "",
+          "focused": true
+        },
+        {
+          "seconds": 2.063,
+          "pid": "",
+          "focused": true
+        }
+      ],
+      "present_windows": [],
+      "last_exit": "process=com.supercell.brawlstars reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0",
+      "events": [
+        {
+          "ms": 0,
+          "event": "ActivityManager: Start proc"
+        },
+        {
+          "ms": 39,
+          "event": "Initialized NDK translation (aarch64), version 0.2.3"
+        },
+        {
+          "ms": 422,
+          "event": "Undefined instruction 0xd4200020"
+        },
+        {
+          "ms": 1101,
+          "event": "FATAL EXCEPTION"
+        },
+        {
+          "ms": 1101,
+          "event": "AndroidRuntime: tlb.O"
+        }
+      ],
+      "last_state": "process_absent"
+    }
+  ],
+  "device": {
+    "android": "13",
+    "api": "33",
+    "build_type": "user",
+    "build_tags": "release-keys",
+    "play_store": "package:com.android.vending",
+    "page_bytes": "4096",
+    "abis": "x86_64,arm64-v8a,x86,armeabi-v7a,armeabi",
+    "zygote": "zygote64_32",
+    "bridge": "libndk_translation.so",
+    "translation": "0.2.3",
+    "gles": "GLES: Mesa, llvmpipe (LLVM 16.0.6, 256 bits), OpenGL ES 3.2 Mesa 24.0.8",
+    "vulkan": "",
+    "features": "feature:android.hardware.touchscreen.multitouch\r\nfeature:android.hardware.touchscreen.multitouch.distinct\r\nfeature:android.hardware.touchscreen.multitouch.jazzhand\r\nfeature:android.hardware.vulkan.compute\r\nfeature:android.hardware.vulkan.level=1\r\nfeature:android.hardware.vulkan.version=4198400\r\nfeature:android.software.vulkan.deqp.level=132514561",
+    "display": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4632256312697818880\", 1280 x 800, modeId 1, defaultModeId 1, supportedModes [{id=1, width=1280, height=800, fps=74.99385, alternativeRefreshRates=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 160, 101.6 x 101.6 dpi, appVsyncOff 2000000, presDeadline 13334426, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x40491492daea0f}, deviceProductInfo DeviceProductInfo{name=QEMU Monitor, manufacturerPnpId=RHT, productId=4660, modelYear=null, manufactureDate=ManufactureDate{week=42, year=2014}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, installOrientation 0}",
+    "pixels": "Physical size: 1280x800\r\nPhysical density: 160",
+    "network": "Active default network: 100"
+  },
+  "installation": "Success",
+  "package": "primaryCpuAbi=arm64-v8a\r\n    versionCode=70888 minSdk=32 targetSdk=36\r\n    splits=[base, config.arm64_v8a, config.ru, config.xxhdpi, install_time_asset_pack]"
+}

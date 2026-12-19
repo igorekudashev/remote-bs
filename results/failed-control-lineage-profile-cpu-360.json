@@ -1,0 +1,9 @@
+{
+  "apk": "native arm64-v8a only",
+  "result": "no_native_frames",
+  "log": [
+    "Vulkan enumerate status=0 count=1",
+    "Vulkan 1.3 SwiftShader Device (LLVM 16.0.0)"
+  ],
+  "surfaceflinger_gles": null
+}

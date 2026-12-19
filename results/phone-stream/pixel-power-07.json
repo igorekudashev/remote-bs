@@ -1,0 +1,1158 @@
+{
+  "method": "Pixel 8 Pro, Wi-Fi, USB attached with charging enabled. Each 34 s Perfetto android.power capture ran separately in the idle menu. Sum of 24 measured rails, includes other activity and is not discharge at the battery. Average mW per channel is the difference of cumulative energy in uWs divided by elapsed milliseconds. Host log windows are rounded to the sample boundary. Device temperatures from thermalservice before and after each window. The 120 fps full-time comparison run includes a pause in the guest. The latest 144 fps mode compares RGB only during low-refresh inactivity.",
+  "runs": [
+    {
+      "session": "stream-whpx-20261217-145028",
+      "first": 617,
+      "last": 650,
+      "temp_c": [
+        {
+          "soc_therm": 43.04,
+          "battery": 36.6,
+          "VIRTUAL-SKIN": 36.92
+        },
+        {
+          "soc_therm": 43.31,
+          "battery": 36.7,
+          "VIRTUAL-SKIN": 37.03
+        }
+      ],
+      "rails": [
+        {
+          "channel": "S1S_VDD_CAM",
+          "subsystem": "Multimedia",
+          "uws": 3326286,
+          "duration_ms": 33797,
+          "mw": 98.42
+        },
+        {
+          "channel": "S2S_VDD_G3D",
+          "subsystem": "GPU",
+          "uws": 29458,
+          "duration_ms": 33797,
+          "mw": 0.872
+        },
+        {
+          "channel": "S4S_VDD2H_MEM",
+          "subsystem": "DDR",
+          "uws": 3238769,
+          "duration_ms": 33797,
+          "mw": 95.83
+        },
+        {
+          "channel": "S5S_VDDQ_MEM",
+          "subsystem": "DDR",
+          "uws": 248858,
+          "duration_ms": 33797,
+          "mw": 7.363
+        },
+        {
+          "channel": "S8S_VDD_G3D_L2",
+          "subsystem": "GPU",
+          "uws": 8473,
+          "duration_ms": 33797,
+          "mw": 0.251
+        },
+        {
+          "channel": "S9S_VDD_AOC",
+          "subsystem": "AOC",
+          "uws": 1240186,
+          "duration_ms": 33797,
+          "mw": 36.695
+        },
+        {
+          "channel": "L2S_PLL_MIPI_UFS",
+          "subsystem": "PLL",
+          "uws": 1569016,
+          "duration_ms": 33797,
+          "mw": 46.425
+        },
+        {
+          "channel": "S6S_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1730559,
+          "duration_ms": 33797,
+          "mw": 51.205
+        },
+        {
+          "channel": "L21S_VDD2L_MEM",
+          "subsystem": "DDR",
+          "uws": 86622,
+          "duration_ms": 33797,
+          "mw": 2.563
+        },
+        {
+          "channel": "VSYS_PWR_DISPLAY",
+          "subsystem": "Display",
+          "uws": 11439388,
+          "duration_ms": 33797,
+          "mw": 338.473
+        },
+        {
+          "channel": "VSYS_PWR_WLAN_BT",
+          "subsystem": "WLAN-BT",
+          "uws": 14249573,
+          "duration_ms": 33797,
+          "mw": 421.622
+        },
+        {
+          "channel": "VSYS_PWR_MMWAVE",
+          "subsystem": "Cellular",
+          "uws": 1636,
+          "duration_ms": 33797,
+          "mw": 0.048
+        },
+        {
+          "channel": "S1M_VDD_MIF",
+          "subsystem": "MIF",
+          "uws": 4124863,
+          "duration_ms": 33804,
+          "mw": 122.023
+        },
+        {
+          "channel": "S2M_VDD_CPUCL2",
+          "subsystem": "CPU(BIG)",
+          "uws": 420305,
+          "duration_ms": 33804,
+          "mw": 12.434
+        },
+        {
+          "channel": "S3M_VDD_CPUCL1",
+          "subsystem": "CPU(MID)",
+          "uws": 2658679,
+          "duration_ms": 33804,
+          "mw": 78.65
+        },
+        {
+          "channel": "S4M_VDD_CPUCL0",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 11045940,
+          "duration_ms": 33804,
+          "mw": 326.764
+        },
+        {
+          "channel": "S5M_VDD_INT",
+          "subsystem": "INT",
+          "uws": 1608312,
+          "duration_ms": 33804,
+          "mw": 47.578
+        },
+        {
+          "channel": "S6M_LLDO1",
+          "subsystem": "LDO",
+          "uws": 9216386,
+          "duration_ms": 33804,
+          "mw": 272.642
+        },
+        {
+          "channel": "S7M_VDD_TPU",
+          "subsystem": "TPU",
+          "uws": 0,
+          "duration_ms": 33804,
+          "mw": 0.0
+        },
+        {
+          "channel": "S8M_LLDO2",
+          "subsystem": "LDO",
+          "uws": 2008039,
+          "duration_ms": 33804,
+          "mw": 59.402
+        },
+        {
+          "channel": "L22M_DISP",
+          "subsystem": "Display",
+          "uws": 5890885,
+          "duration_ms": 33804,
+          "mw": 174.266
+        },
+        {
+          "channel": "S9M_VDD_CPUCL0_M",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 719825,
+          "duration_ms": 33804,
+          "mw": 21.294
+        },
+        {
+          "channel": "VSYS_PWR_MODEM",
+          "subsystem": "MODEM",
+          "uws": 952524,
+          "duration_ms": 33804,
+          "mw": 28.178
+        },
+        {
+          "channel": "VSYS_PWR_RFFE",
+          "subsystem": "Cellular",
+          "uws": 7408,
+          "duration_ms": 33804,
+          "mw": 0.219
+        }
+      ],
+      "subsystems_mw": {
+        "Multimedia": 98.4,
+        "GPU": 1.1,
+        "DDR": 105.8,
+        "AOC": 36.7,
+        "PLL": 46.4,
+        "LDO": 383.2,
+        "Display": 512.7,
+        "WLAN-BT": 421.6,
+        "Cellular": 0.3,
+        "MIF": 122.0,
+        "CPU(BIG)": 12.4,
+        "CPU(MID)": 78.6,
+        "CPU(LITTLE)": 348.1,
+        "INT": 47.6,
+        "TPU": 0.0,
+        "MODEM": 28.2
+      },
+      "sum_mw": 2243.2,
+      "mode": {
+        "source": [
+          2244,
+          1008
+        ],
+        "output": [
+          2244,
+          1008
+        ],
+        "turn": 0,
+        "fps": 144,
+        "mbps": 24,
+        "codec": "hevc",
+        "audio": true,
+        "window": 4,
+        "scope": false,
+        "changes": false
+      },
+      "vm": {
+        "cores": 8,
+        "online": true,
+        "full_internet": true,
+        "saved": true,
+        "move_hz": 0,
+        "panel_hz": 240
+      },
+      "game": {
+        "presents": 2034,
+        "span_s": 33.904,
+        "fps": 59.96,
+        "p50_ms": 14.9326,
+        "p90_ms": 33.0427,
+        "p95_ms": 33.7202,
+        "p99_ms": 34.7139,
+        "max_ms": 37.2897
+      },
+      "receiver": {
+        "intervals": 34,
+        "seconds": 33.995,
+        "warmup_intervals": 0,
+        "decode_fps": 143.9,
+        "rendered_callbacks_fps": 141.58,
+        "drops": 79,
+        "audio_underruns": 27,
+        "median_decode_p50_ms": 8.045,
+        "median_rtt_ms": 5.518,
+        "worst_interval_p99_ms": 20.674,
+        "median_period_ms": {
+          "p50": 6.437,
+          "p90": 11.235,
+          "p95": 12.604,
+          "p99": 16.497
+        },
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "hardware": true,
+        "low_latency": true,
+        "new_audio_underruns": 0
+      },
+      "host": {
+        "touches_total": 0,
+        "encode_fps": 143.91,
+        "video_mbps": 17.668,
+        "unchanged": 0,
+        "skipped": 1,
+        "encode_ms": {
+          "first_quarter_p50": 2.001,
+          "last_quarter_p50": 1.958,
+          "median_p50": 1.888,
+          "median_p95": 2.667,
+          "worst_p99": 5.2059
+        },
+        "unchanged_ms": {
+          "first_quarter_p50": null,
+          "last_quarter_p50": null,
+          "median_p50": null,
+          "median_p95": null,
+          "worst_p99": null
+        }
+      }
+    },
+    {
+      "session": "stream-whpx-20261217-150233",
+      "first": 28,
+      "last": 61,
+      "temp_c": [
+        {
+          "soc_therm": 41.09,
+          "battery": 36.4,
+          "VIRTUAL-SKIN": 36.08
+        },
+        {
+          "soc_therm": 41.87,
+          "battery": 36.3,
+          "VIRTUAL-SKIN": 36.31
+        }
+      ],
+      "rails": [
+        {
+          "channel": "S1S_VDD_CAM",
+          "subsystem": "Multimedia",
+          "uws": 3102851,
+          "duration_ms": 33875,
+          "mw": 91.597
+        },
+        {
+          "channel": "S2S_VDD_G3D",
+          "subsystem": "GPU",
+          "uws": 29318,
+          "duration_ms": 33875,
+          "mw": 0.865
+        },
+        {
+          "channel": "S4S_VDD2H_MEM",
+          "subsystem": "DDR",
+          "uws": 2791644,
+          "duration_ms": 33875,
+          "mw": 82.41
+        },
+        {
+          "channel": "S5S_VDDQ_MEM",
+          "subsystem": "DDR",
+          "uws": 209754,
+          "duration_ms": 33875,
+          "mw": 6.192
+        },
+        {
+          "channel": "S8S_VDD_G3D_L2",
+          "subsystem": "GPU",
+          "uws": 8659,
+          "duration_ms": 33875,
+          "mw": 0.256
+        },
+        {
+          "channel": "S9S_VDD_AOC",
+          "subsystem": "AOC",
+          "uws": 1220676,
+          "duration_ms": 33875,
+          "mw": 36.035
+        },
+        {
+          "channel": "L2S_PLL_MIPI_UFS",
+          "subsystem": "PLL",
+          "uws": 1494709,
+          "duration_ms": 33875,
+          "mw": 44.124
+        },
+        {
+          "channel": "S6S_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1599857,
+          "duration_ms": 33875,
+          "mw": 47.228
+        },
+        {
+          "channel": "L21S_VDD2L_MEM",
+          "subsystem": "DDR",
+          "uws": 86795,
+          "duration_ms": 33875,
+          "mw": 2.562
+        },
+        {
+          "channel": "VSYS_PWR_DISPLAY",
+          "subsystem": "Display",
+          "uws": 11471716,
+          "duration_ms": 33875,
+          "mw": 338.648
+        },
+        {
+          "channel": "VSYS_PWR_WLAN_BT",
+          "subsystem": "WLAN-BT",
+          "uws": 13178552,
+          "duration_ms": 33875,
+          "mw": 389.035
+        },
+        {
+          "channel": "VSYS_PWR_MMWAVE",
+          "subsystem": "Cellular",
+          "uws": 1527,
+          "duration_ms": 33875,
+          "mw": 0.045
+        },
+        {
+          "channel": "S1M_VDD_MIF",
+          "subsystem": "MIF",
+          "uws": 3855427,
+          "duration_ms": 33876,
+          "mw": 113.81
+        },
+        {
+          "channel": "S2M_VDD_CPUCL2",
+          "subsystem": "CPU(BIG)",
+          "uws": 196092,
+          "duration_ms": 33876,
+          "mw": 5.789
+        },
+        {
+          "channel": "S3M_VDD_CPUCL1",
+          "subsystem": "CPU(MID)",
+          "uws": 1902728,
+          "duration_ms": 33876,
+          "mw": 56.167
+        },
+        {
+          "channel": "S4M_VDD_CPUCL0",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 7201115,
+          "duration_ms": 33876,
+          "mw": 212.573
+        },
+        {
+          "channel": "S5M_VDD_INT",
+          "subsystem": "INT",
+          "uws": 1510645,
+          "duration_ms": 33876,
+          "mw": 44.593
+        },
+        {
+          "channel": "S6M_LLDO1",
+          "subsystem": "LDO",
+          "uws": 9053632,
+          "duration_ms": 33876,
+          "mw": 267.258
+        },
+        {
+          "channel": "S7M_VDD_TPU",
+          "subsystem": "TPU",
+          "uws": 0,
+          "duration_ms": 33876,
+          "mw": 0.0
+        },
+        {
+          "channel": "S8M_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1939479,
+          "duration_ms": 33876,
+          "mw": 57.252
+        },
+        {
+          "channel": "L22M_DISP",
+          "subsystem": "Display",
+          "uws": 5892404,
+          "duration_ms": 33876,
+          "mw": 173.94
+        },
+        {
+          "channel": "S9M_VDD_CPUCL0_M",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 644588,
+          "duration_ms": 33876,
+          "mw": 19.028
+        },
+        {
+          "channel": "VSYS_PWR_MODEM",
+          "subsystem": "MODEM",
+          "uws": 1070305,
+          "duration_ms": 33876,
+          "mw": 31.595
+        },
+        {
+          "channel": "VSYS_PWR_RFFE",
+          "subsystem": "Cellular",
+          "uws": 7621,
+          "duration_ms": 33876,
+          "mw": 0.225
+        }
+      ],
+      "subsystems_mw": {
+        "Multimedia": 91.6,
+        "GPU": 1.1,
+        "DDR": 91.2,
+        "AOC": 36.0,
+        "PLL": 44.1,
+        "LDO": 371.7,
+        "Display": 512.6,
+        "WLAN-BT": 389.0,
+        "Cellular": 0.3,
+        "MIF": 113.8,
+        "CPU(BIG)": 5.8,
+        "CPU(MID)": 56.2,
+        "CPU(LITTLE)": 231.6,
+        "INT": 44.6,
+        "TPU": 0.0,
+        "MODEM": 31.6
+      },
+      "sum_mw": 2021.2,
+      "mode": {
+        "source": [
+          2244,
+          1008
+        ],
+        "output": [
+          2244,
+          1008
+        ],
+        "turn": 0,
+        "fps": 120,
+        "mbps": 24,
+        "codec": "hevc",
+        "audio": true,
+        "window": 4,
+        "scope": false,
+        "changes": false
+      },
+      "vm": {
+        "cores": 8,
+        "online": true,
+        "full_internet": true,
+        "saved": true,
+        "move_hz": 0,
+        "panel_hz": 240
+      },
+      "game": {
+        "presents": 2040,
+        "span_s": 33.977,
+        "fps": 60.01,
+        "p50_ms": 15.2844,
+        "p90_ms": 32.8839,
+        "p95_ms": 33.6577,
+        "p99_ms": 34.6638,
+        "max_ms": 37.0542
+      },
+      "receiver": {
+        "intervals": 34,
+        "seconds": 34.006,
+        "warmup_intervals": 0,
+        "decode_fps": 120.01,
+        "rendered_callbacks_fps": 119.42,
+        "drops": 20,
+        "audio_underruns": 14,
+        "median_decode_p50_ms": 8.305,
+        "median_rtt_ms": 6.09,
+        "worst_interval_p99_ms": 22.156,
+        "median_period_ms": {
+          "p50": 7.193,
+          "p90": 13.999,
+          "p95": 15.203,
+          "p99": 17.875
+        },
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "hardware": true,
+        "low_latency": true,
+        "new_audio_underruns": 0
+      },
+      "host": {
+        "touches_total": 0,
+        "encode_fps": 120.02,
+        "video_mbps": 17.869,
+        "unchanged": 0,
+        "skipped": 0,
+        "encode_ms": {
+          "first_quarter_p50": 2.202,
+          "last_quarter_p50": 2.213,
+          "median_p50": 2.221,
+          "median_p95": 2.969,
+          "worst_p99": 3.6599
+        },
+        "unchanged_ms": {
+          "first_quarter_p50": null,
+          "last_quarter_p50": null,
+          "median_p50": null,
+          "median_p95": null,
+          "worst_p99": null
+        }
+      }
+    },
+    {
+      "session": "stream-whpx-20261217-150641",
+      "first": 29,
+      "last": 63,
+      "temp_c": [
+        {
+          "soc_therm": 39.16,
+          "battery": 35.9,
+          "VIRTUAL-SKIN": 35.24
+        },
+        {
+          "soc_therm": 40.05,
+          "battery": 35.7,
+          "VIRTUAL-SKIN": 35.44
+        }
+      ],
+      "rails": [
+        {
+          "channel": "S1S_VDD_CAM",
+          "subsystem": "Multimedia",
+          "uws": 2031990,
+          "duration_ms": 33861,
+          "mw": 60.01
+        },
+        {
+          "channel": "S2S_VDD_G3D",
+          "subsystem": "GPU",
+          "uws": 30822,
+          "duration_ms": 33861,
+          "mw": 0.91
+        },
+        {
+          "channel": "S4S_VDD2H_MEM",
+          "subsystem": "DDR",
+          "uws": 2016215,
+          "duration_ms": 33861,
+          "mw": 59.544
+        },
+        {
+          "channel": "S5S_VDDQ_MEM",
+          "subsystem": "DDR",
+          "uws": 138797,
+          "duration_ms": 33861,
+          "mw": 4.099
+        },
+        {
+          "channel": "S8S_VDD_G3D_L2",
+          "subsystem": "GPU",
+          "uws": 11019,
+          "duration_ms": 33861,
+          "mw": 0.325
+        },
+        {
+          "channel": "S9S_VDD_AOC",
+          "subsystem": "AOC",
+          "uws": 1210679,
+          "duration_ms": 33861,
+          "mw": 35.754
+        },
+        {
+          "channel": "L2S_PLL_MIPI_UFS",
+          "subsystem": "PLL",
+          "uws": 1260413,
+          "duration_ms": 33861,
+          "mw": 37.223
+        },
+        {
+          "channel": "S6S_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1148625,
+          "duration_ms": 33861,
+          "mw": 33.922
+        },
+        {
+          "channel": "L21S_VDD2L_MEM",
+          "subsystem": "DDR",
+          "uws": 86552,
+          "duration_ms": 33861,
+          "mw": 2.556
+        },
+        {
+          "channel": "VSYS_PWR_DISPLAY",
+          "subsystem": "Display",
+          "uws": 10089320,
+          "duration_ms": 33861,
+          "mw": 297.963
+        },
+        {
+          "channel": "VSYS_PWR_WLAN_BT",
+          "subsystem": "WLAN-BT",
+          "uws": 11275799,
+          "duration_ms": 33861,
+          "mw": 333.003
+        },
+        {
+          "channel": "VSYS_PWR_MMWAVE",
+          "subsystem": "Cellular",
+          "uws": 1309,
+          "duration_ms": 33861,
+          "mw": 0.039
+        },
+        {
+          "channel": "S1M_VDD_MIF",
+          "subsystem": "MIF",
+          "uws": 3304903,
+          "duration_ms": 33860,
+          "mw": 97.605
+        },
+        {
+          "channel": "S2M_VDD_CPUCL2",
+          "subsystem": "CPU(BIG)",
+          "uws": 115943,
+          "duration_ms": 33860,
+          "mw": 3.424
+        },
+        {
+          "channel": "S3M_VDD_CPUCL1",
+          "subsystem": "CPU(MID)",
+          "uws": 1103328,
+          "duration_ms": 33860,
+          "mw": 32.585
+        },
+        {
+          "channel": "S4M_VDD_CPUCL0",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 4676640,
+          "duration_ms": 33860,
+          "mw": 138.117
+        },
+        {
+          "channel": "S5M_VDD_INT",
+          "subsystem": "INT",
+          "uws": 1253040,
+          "duration_ms": 33860,
+          "mw": 37.006
+        },
+        {
+          "channel": "S6M_LLDO1",
+          "subsystem": "LDO",
+          "uws": 7990497,
+          "duration_ms": 33860,
+          "mw": 235.986
+        },
+        {
+          "channel": "S7M_VDD_TPU",
+          "subsystem": "TPU",
+          "uws": 0,
+          "duration_ms": 33860,
+          "mw": 0.0
+        },
+        {
+          "channel": "S8M_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1898238,
+          "duration_ms": 33860,
+          "mw": 56.061
+        },
+        {
+          "channel": "L22M_DISP",
+          "subsystem": "Display",
+          "uws": 5219241,
+          "duration_ms": 33860,
+          "mw": 154.142
+        },
+        {
+          "channel": "S9M_VDD_CPUCL0_M",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 579044,
+          "duration_ms": 33860,
+          "mw": 17.101
+        },
+        {
+          "channel": "VSYS_PWR_MODEM",
+          "subsystem": "MODEM",
+          "uws": 756357,
+          "duration_ms": 33860,
+          "mw": 22.338
+        },
+        {
+          "channel": "VSYS_PWR_RFFE",
+          "subsystem": "Cellular",
+          "uws": 4142,
+          "duration_ms": 33860,
+          "mw": 0.122
+        }
+      ],
+      "subsystems_mw": {
+        "Multimedia": 60.0,
+        "GPU": 1.2,
+        "DDR": 66.2,
+        "AOC": 35.8,
+        "PLL": 37.2,
+        "LDO": 326.0,
+        "Display": 452.1,
+        "WLAN-BT": 333.0,
+        "Cellular": 0.2,
+        "MIF": 97.6,
+        "CPU(BIG)": 3.4,
+        "CPU(MID)": 32.6,
+        "CPU(LITTLE)": 155.2,
+        "INT": 37.0,
+        "TPU": 0.0,
+        "MODEM": 22.3
+      },
+      "sum_mw": 1659.8,
+      "mode": {
+        "source": [
+          2244,
+          1008
+        ],
+        "output": [
+          2244,
+          1008
+        ],
+        "turn": 0,
+        "fps": 120,
+        "mbps": 24,
+        "codec": "hevc",
+        "audio": true,
+        "window": 4,
+        "scope": false,
+        "changes": true
+      },
+      "vm": {
+        "cores": 8,
+        "online": true,
+        "full_internet": true,
+        "saved": true,
+        "move_hz": 0,
+        "panel_hz": 240
+      },
+      "game": {
+        "presents": 2056,
+        "span_s": 34.985,
+        "fps": 58.74,
+        "p50_ms": 15.6441,
+        "p90_ms": 32.6971,
+        "p95_ms": 33.6894,
+        "p99_ms": 36.0422,
+        "max_ms": 753.1855
+      },
+      "receiver": {
+        "intervals": 35,
+        "seconds": 35.003,
+        "warmup_intervals": 0,
+        "decode_fps": 57.08,
+        "rendered_callbacks_fps": 56.94,
+        "drops": 5,
+        "audio_underruns": 18,
+        "median_decode_p50_ms": 9.125,
+        "median_rtt_ms": 5.747,
+        "worst_interval_p99_ms": 253.658,
+        "median_period_ms": {
+          "p50": 16.098,
+          "p90": 30.574,
+          "p95": 34.957,
+          "p99": 39.019
+        },
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "hardware": true,
+        "low_latency": true,
+        "new_audio_underruns": 1
+      },
+      "host": {
+        "touches_total": 0,
+        "encode_fps": 57.09,
+        "video_mbps": 9.499,
+        "unchanged": 7615,
+        "skipped": 0,
+        "encode_ms": {
+          "first_quarter_p50": 2.389,
+          "last_quarter_p50": 2.42,
+          "median_p50": 2.353,
+          "median_p95": 3.21,
+          "worst_p99": 4.3792
+        },
+        "unchanged_ms": {
+          "first_quarter_p50": 0.294,
+          "last_quarter_p50": 0.287,
+          "median_p50": 0.29,
+          "median_p95": 0.876,
+          "worst_p99": 1.6486
+        }
+      }
+    },
+    {
+      "session": "stream-whpx-20261217-151222",
+      "first": 23,
+      "last": 57,
+      "temp_c": [
+        {
+          "soc_therm": 38.94,
+          "battery": 34.9,
+          "VIRTUAL-SKIN": 34.61
+        },
+        {
+          "soc_therm": 39.16,
+          "battery": 34.7,
+          "VIRTUAL-SKIN": 34.7
+        }
+      ],
+      "rails": [
+        {
+          "channel": "S1S_VDD_CAM",
+          "subsystem": "Multimedia",
+          "uws": 2055782,
+          "duration_ms": 33709,
+          "mw": 60.986
+        },
+        {
+          "channel": "S2S_VDD_G3D",
+          "subsystem": "GPU",
+          "uws": 29443,
+          "duration_ms": 33709,
+          "mw": 0.873
+        },
+        {
+          "channel": "S4S_VDD2H_MEM",
+          "subsystem": "DDR",
+          "uws": 1959348,
+          "duration_ms": 33709,
+          "mw": 58.125
+        },
+        {
+          "channel": "S5S_VDDQ_MEM",
+          "subsystem": "DDR",
+          "uws": 132048,
+          "duration_ms": 33709,
+          "mw": 3.917
+        },
+        {
+          "channel": "S8S_VDD_G3D_L2",
+          "subsystem": "GPU",
+          "uws": 9115,
+          "duration_ms": 33709,
+          "mw": 0.27
+        },
+        {
+          "channel": "S9S_VDD_AOC",
+          "subsystem": "AOC",
+          "uws": 1200241,
+          "duration_ms": 33709,
+          "mw": 35.606
+        },
+        {
+          "channel": "L2S_PLL_MIPI_UFS",
+          "subsystem": "PLL",
+          "uws": 1266478,
+          "duration_ms": 33709,
+          "mw": 37.571
+        },
+        {
+          "channel": "S6S_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1161273,
+          "duration_ms": 33709,
+          "mw": 34.45
+        },
+        {
+          "channel": "L21S_VDD2L_MEM",
+          "subsystem": "DDR",
+          "uws": 85546,
+          "duration_ms": 33709,
+          "mw": 2.538
+        },
+        {
+          "channel": "VSYS_PWR_DISPLAY",
+          "subsystem": "Display",
+          "uws": 11393353,
+          "duration_ms": 33709,
+          "mw": 337.991
+        },
+        {
+          "channel": "VSYS_PWR_WLAN_BT",
+          "subsystem": "WLAN-BT",
+          "uws": 11114687,
+          "duration_ms": 33709,
+          "mw": 329.725
+        },
+        {
+          "channel": "VSYS_PWR_MMWAVE",
+          "subsystem": "Cellular",
+          "uws": 1096,
+          "duration_ms": 33709,
+          "mw": 0.033
+        },
+        {
+          "channel": "S1M_VDD_MIF",
+          "subsystem": "MIF",
+          "uws": 3298717,
+          "duration_ms": 33709,
+          "mw": 97.859
+        },
+        {
+          "channel": "S2M_VDD_CPUCL2",
+          "subsystem": "CPU(BIG)",
+          "uws": 111203,
+          "duration_ms": 33709,
+          "mw": 3.299
+        },
+        {
+          "channel": "S3M_VDD_CPUCL1",
+          "subsystem": "CPU(MID)",
+          "uws": 759600,
+          "duration_ms": 33709,
+          "mw": 22.534
+        },
+        {
+          "channel": "S4M_VDD_CPUCL0",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 4526887,
+          "duration_ms": 33709,
+          "mw": 134.293
+        },
+        {
+          "channel": "S5M_VDD_INT",
+          "subsystem": "INT",
+          "uws": 1252125,
+          "duration_ms": 33709,
+          "mw": 37.145
+        },
+        {
+          "channel": "S6M_LLDO1",
+          "subsystem": "LDO",
+          "uws": 8567804,
+          "duration_ms": 33709,
+          "mw": 254.17
+        },
+        {
+          "channel": "S7M_VDD_TPU",
+          "subsystem": "TPU",
+          "uws": 0,
+          "duration_ms": 33709,
+          "mw": 0.0
+        },
+        {
+          "channel": "S8M_LLDO2",
+          "subsystem": "LDO",
+          "uws": 1869973,
+          "duration_ms": 33709,
+          "mw": 55.474
+        },
+        {
+          "channel": "L22M_DISP",
+          "subsystem": "Display",
+          "uws": 5727545,
+          "duration_ms": 33709,
+          "mw": 169.911
+        },
+        {
+          "channel": "S9M_VDD_CPUCL0_M",
+          "subsystem": "CPU(LITTLE)",
+          "uws": 576303,
+          "duration_ms": 33709,
+          "mw": 17.096
+        },
+        {
+          "channel": "VSYS_PWR_MODEM",
+          "subsystem": "MODEM",
+          "uws": 764040,
+          "duration_ms": 33709,
+          "mw": 22.666
+        },
+        {
+          "channel": "VSYS_PWR_RFFE",
+          "subsystem": "Cellular",
+          "uws": 7408,
+          "duration_ms": 33709,
+          "mw": 0.22
+        }
+      ],
+      "subsystems_mw": {
+        "Multimedia": 61.0,
+        "GPU": 1.1,
+        "DDR": 64.6,
+        "AOC": 35.6,
+        "PLL": 37.6,
+        "LDO": 344.1,
+        "Display": 507.9,
+        "WLAN-BT": 329.7,
+        "Cellular": 0.3,
+        "MIF": 97.9,
+        "CPU(BIG)": 3.3,
+        "CPU(MID)": 22.5,
+        "CPU(LITTLE)": 151.4,
+        "INT": 37.1,
+        "TPU": 0.0,
+        "MODEM": 22.7
+      },
+      "sum_mw": 1716.8,
+      "mode": {
+        "source": [
+          2244,
+          1008
+        ],
+        "output": [
+          2244,
+          1008
+        ],
+        "turn": 0,
+        "fps": 144,
+        "mbps": 24,
+        "codec": "hevc",
+        "audio": true,
+        "window": 4,
+        "scope": false,
+        "changes": false,
+        "menu_changes": true
+      },
+      "vm": {
+        "cores": 8,
+        "online": true,
+        "full_internet": true,
+        "saved": true,
+        "move_hz": 0,
+        "panel_hz": 240
+      },
+      "game": {
+        "presents": 2099,
+        "span_s": 34.991,
+        "fps": 59.96,
+        "p50_ms": 14.8888,
+        "p90_ms": 32.9883,
+        "p95_ms": 33.7918,
+        "p99_ms": 34.9925,
+        "max_ms": 38.3187
+      },
+      "receiver": {
+        "intervals": 35,
+        "seconds": 35.012,
+        "warmup_intervals": 0,
+        "decode_fps": 58.12,
+        "rendered_callbacks_fps": 57.72,
+        "drops": 14,
+        "audio_underruns": 6,
+        "median_decode_p50_ms": 9.199,
+        "median_rtt_ms": 5.313,
+        "worst_interval_p99_ms": 65.662,
+        "median_period_ms": {
+          "p50": 15.392,
+          "p90": 32.627,
+          "p95": 35.905,
+          "p99": 39.36
+        },
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "hardware": true,
+        "low_latency": true,
+        "new_audio_underruns": 0
+      },
+      "host": {
+        "touches_total": 0,
+        "encode_fps": 58.17,
+        "video_mbps": 7.973,
+        "unchanged": 8235,
+        "skipped": 0,
+        "encode_ms": {
+          "first_quarter_p50": 2.331,
+          "last_quarter_p50": 2.241,
+          "median_p50": 2.245,
+          "median_p95": 3.301,
+          "worst_p99": 4.5947
+        },
+        "unchanged_ms": {
+          "first_quarter_p50": 0.288,
+          "last_quarter_p50": 0.282,
+          "median_p50": 0.281,
+          "median_p95": 0.857,
+          "worst_p99": 1.4694
+        }
+      }
+    }
+  ]
+}

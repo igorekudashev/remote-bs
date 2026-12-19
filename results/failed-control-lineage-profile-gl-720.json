@@ -1,0 +1,9 @@
+{
+  "apk": "native arm64-v8a only",
+  "result": "no_native_frames",
+  "log": [
+    "Vulkan enumerate status=0 count=0",
+    "ERROR eglChooseConfig(display, attrs, &config, 1, &n) && n == 1 at line 76"
+  ],
+  "surfaceflinger_gles": null
+}

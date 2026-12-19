@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-34_r04.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64",
+      "ro.dalvik.vm.native.bridge=0"
+    ]
+  },
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-36_r02.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64",
+      "ro.dalvik.vm.native.bridge=0"
+    ]
+  },
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-32_r08.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64,arm64-v8a",
+      "ro.dalvik.vm.native.bridge=0",
+      "ro.ndk_translation.version=0.2.3"
+    ]
+  },
+  {
+    "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-33_r17.zip",
+    "build_prop": [
+      "ro.system.product.cpu.abilist=x86_64",
+      "ro.dalvik.vm.native.bridge=0"
+    ]
+  }
+]

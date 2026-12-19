@@ -1,0 +1,90 @@
+{
+  "session": "stream-scope-20261217-080705",
+  "mode": {
+    "source": [
+      1008,
+      2244
+    ],
+    "output": [
+      1496,
+      672
+    ],
+    "turn": 1,
+    "fps": 120,
+    "mbps": 18,
+    "codec": "hevc",
+    "audio": true,
+    "window": 4,
+    "scope": true
+  },
+  "sessions": [
+    {
+      "intervals": 153,
+      "warmup_intervals": 2,
+      "seconds": 151.009,
+      "touches_total": 9760,
+      "encoded": 16827,
+      "capture_fps": 119.93,
+      "encode_fps": 111.43,
+      "skipped": 1251,
+      "paced": 31,
+      "video_mbps": 3.77,
+      "pcm_bytes": 28962152,
+      "nonzero_pcm_blocks": 14077,
+      "encode_ms": {
+        "first_quarter_p50": 2.119,
+        "last_quarter_p50": 2.103,
+        "median_p50": 2.116,
+        "median_p95": 2.695,
+        "worst_p99": 6.3152
+      },
+      "send_to_ack_ms": {
+        "first_quarter_p50": 7.911,
+        "last_quarter_p50": 8.382,
+        "median_p50": 7.954,
+        "median_p95": 43.199,
+        "worst_p99": 151.4322
+      },
+      "peak_in_flight_samples": 4,
+      "tcp_retransmit_bytes_total": 709520,
+      "median_cpu": 7,
+      "median_gpu": 26,
+      "input_restarts": 0,
+      "input_discarded": 0
+    }
+  ],
+  "app_sha256": "6ca4ae912e3ead5fbad61863527a5258777851bf3f782a1866d1e714e99a5b1d",
+  "receiver_sample": {
+    "intervals": 153,
+    "seconds": 151.0,
+    "warmup_intervals": 2,
+    "decode_fps": 111.44,
+    "rendered_callbacks_fps": 109.34,
+    "drops": 315.0,
+    "audio_underruns": 78.0,
+    "median_decode_p50_ms": 8.199,
+    "median_rtt_ms": 5.409,
+    "worst_interval_p99_ms": 70.626,
+    "median_period_ms": {
+      "p50": 8.187,
+      "p90": 11.735,
+      "p95": 15.064,
+      "p99": 42.083
+    },
+    "max_thermal_status": 0.0,
+    "display_hz": [
+      120.0
+    ],
+    "hardware": true,
+    "low_latency": true
+  },
+  "decoder": "c2.exynos.hevc.decoder",
+  "scene_actions": {
+    "0": 17,
+    "5": 10,
+    "6": 10,
+    "1": 17
+  },
+  "simultaneous": 2,
+  "bridge_restarts": 0
+}

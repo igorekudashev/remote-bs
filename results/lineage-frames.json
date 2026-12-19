@@ -1,0 +1,53 @@
+[
+  {
+    "observation": "1",
+    "layer": "42bacba SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#750",
+    "anr_in_log": false,
+    "gaps": 0,
+    "windows": 23,
+    "continuous_window": {
+      "presents": 105,
+      "span_s": 67.836,
+      "fps": 1.53,
+      "p50_ms": 453.4301,
+      "p90_ms": 746.6223,
+      "p95_ms": 1183.2576,
+      "p99_ms": 6055.0116,
+      "max_ms": 7506.9399
+    }
+  },
+  {
+    "observation": "2",
+    "layer": "33f4cf3 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#782",
+    "anr_in_log": true,
+    "gaps": 0,
+    "windows": 19,
+    "continuous_window": {
+      "presents": 103,
+      "span_s": 69.164,
+      "fps": 1.47,
+      "p50_ms": 507.3312,
+      "p90_ms": 879.5647,
+      "p95_ms": 1185.3162,
+      "p99_ms": 3747.3146,
+      "max_ms": 4729.2804
+    }
+  },
+  {
+    "observation": "post_dialog",
+    "layer": "33f4cf3 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#782",
+    "anr_in_log": null,
+    "gaps": 0,
+    "windows": 1,
+    "continuous_window": {
+      "presents": 42,
+      "span_s": 23.391,
+      "fps": 1.75,
+      "p50_ms": 466.4224,
+      "p90_ms": 500.6113,
+      "p95_ms": 651.1951,
+      "p99_ms": 4627.2299,
+      "max_ms": 4627.2299
+    }
+  }
+]

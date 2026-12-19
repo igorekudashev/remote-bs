@@ -1,0 +1,20 @@
+{
+  "device": "Pixel 8 Pro",
+  "source": "SurfaceFlinger --latency, actualPresentTime",
+  "duration_s": 30.219,
+  "thermal_before": "Thermal Status: 0",
+  "thermal_after": "Thermal Status: 0",
+  "layers": {
+    "63e6061 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#91433": {
+      "presents": 1691,
+      "span_s": 29.239,
+      "fps": 57.8,
+      "p50_ms": 16.6696,
+      "p90_ms": 16.7027,
+      "p95_ms": 16.7376,
+      "p99_ms": 16.8199,
+      "max_ms": 841.814,
+      "poll_gaps": 1
+    }
+  }
+}

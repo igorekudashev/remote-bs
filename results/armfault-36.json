@@ -1,0 +1,23 @@
+{
+  "image": "36",
+  "package": "dev.local.armfault",
+  "cases": [
+    {
+      "case": "raise(SIGTRAP)",
+      "diagnostic_opcode": null,
+      "returned": false,
+      "fatal_signal": "SIGTRAP",
+      "signal_code": -6
+    },
+    {
+      "case": "AArch64 BRK #1",
+      "diagnostic_opcode": "0xd4200020",
+      "returned": false,
+      "fatal_signal": "SIGILL",
+      "signal_code": -6
+    }
+  ],
+  "abi": "primaryCpuAbi=arm64-v8a",
+  "bridge": "libndk_translation.so",
+  "build": "userdebug"
+}

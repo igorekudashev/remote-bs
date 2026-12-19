@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.local.streamhome"
+          android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="34"/>
+    <application android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
+                 android:label="Pixel Stream" android:hardwareAccelerated="false">
+        <activity android:name=".Home" android:exported="true" android:launchMode="singleTask"
+                  android:excludeFromRecents="true" android:stateNotNeeded="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

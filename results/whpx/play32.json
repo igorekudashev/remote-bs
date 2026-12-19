@@ -1,0 +1,122 @@
+{
+  "image": "play32",
+  "gpu_mode": "host",
+  "vulkan_requested": true,
+  "intent": "MAIN/LAUNCHER",
+  "runs": [
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 1273\r\nComplete",
+      "samples": [
+        {
+          "seconds": 1.375,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 1.859,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 2.312,
+          "pid": "",
+          "focused": false
+        }
+      ],
+      "present_windows": [],
+      "last_exit": "process=com.supercell.brawlstars reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0",
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 55,
+          "event": "Initialized NDK translation (aarch64), version 0.2.3"
+        },
+        {
+          "ms": 768,
+          "event": "Undefined instruction 0xd4200020"
+        },
+        {
+          "ms": 1217,
+          "event": "FATAL EXCEPTION"
+        },
+        {
+          "ms": 1217,
+          "event": "am_crash: tlb.O"
+        },
+        {
+          "ms": 1248,
+          "event": "am_proc_died"
+        }
+      ],
+      "last_state": "process_absent"
+    },
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 1118\r\nComplete",
+      "samples": [
+        {
+          "seconds": 1.234,
+          "pid": "",
+          "focused": true
+        },
+        {
+          "seconds": 1.672,
+          "pid": "",
+          "focused": true
+        },
+        {
+          "seconds": 2.14,
+          "pid": "",
+          "focused": true
+        }
+      ],
+      "present_windows": [],
+      "last_exit": "process=com.supercell.brawlstars reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0",
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 26,
+          "event": "Initialized NDK translation (aarch64), version 0.2.3"
+        },
+        {
+          "ms": 463,
+          "event": "Undefined instruction 0xd4200020"
+        },
+        {
+          "ms": 1086,
+          "event": "FATAL EXCEPTION"
+        },
+        {
+          "ms": 1086,
+          "event": "am_crash: tlb.O"
+        }
+      ],
+      "last_state": "process_absent"
+    }
+  ],
+  "device": {
+    "android": "12",
+    "api": "32",
+    "build_type": "user",
+    "build_tags": "release-keys",
+    "play_store": "package:com.android.vending",
+    "page_bytes": "4096",
+    "abis": "x86_64,arm64-v8a",
+    "zygote": "zygote64",
+    "bridge": "libndk_translation.so",
+    "translation": "0.2.3",
+    "gles": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 4080/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 581.42)",
+    "vulkan": "",
+    "features": "feature:android.hardware.touchscreen.multitouch\r\nfeature:android.hardware.touchscreen.multitouch.distinct\r\nfeature:android.hardware.touchscreen.multitouch.jazzhand\r\nfeature:android.hardware.vulkan.compute\r\nfeature:android.hardware.vulkan.level=1\r\nfeature:android.hardware.vulkan.version=4198400\r\nfeature:android.software.vulkan.deqp.level=132449025",
+    "display": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4619827259835644672\", 1008 x 2244, modeId 1, defaultModeId 1, supportedModes [{id=1, width=1008, height=2244, fps=120.00001, alternativeRefreshRates=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 2000000, presDeadline 8333333, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, FLAG_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS}",
+    "pixels": "Physical size: 1008x2244\r\nPhysical density: 320",
+    "network": "Active default network: none"
+  },
+  "installation": "Success",
+  "package": "primaryCpuAbi=arm64-v8a\r\n    versionCode=70888 minSdk=32 targetSdk=36\r\n    splits=[base, config.arm64_v8a, config.ru, config.xxhdpi, install_time_asset_pack]"
+}

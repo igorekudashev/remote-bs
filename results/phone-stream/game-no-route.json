@@ -1,0 +1,84 @@
+{
+  "session": "stream-armwide-20261217-082908",
+  "mode": {
+    "source": [
+      1496,
+      672
+    ],
+    "output": [
+      1496,
+      672
+    ],
+    "turn": 0,
+    "fps": 120,
+    "mbps": 12,
+    "codec": "hevc",
+    "audio": true,
+    "window": 4,
+    "scope": false
+  },
+  "sessions": [
+    {
+      "intervals": 147,
+      "warmup_intervals": 2,
+      "seconds": 144.996,
+      "touches_total": 26,
+      "encoded": 17388,
+      "capture_fps": 359.19,
+      "encode_fps": 119.92,
+      "skipped": 16,
+      "paced": 34677,
+      "video_mbps": 9.332,
+      "pcm_bytes": 27074560,
+      "nonzero_pcm_blocks": 204,
+      "encode_ms": {
+        "first_quarter_p50": 1.21,
+        "last_quarter_p50": 1.213,
+        "median_p50": 1.196,
+        "median_p95": 1.79,
+        "worst_p99": 15.6199
+      },
+      "send_to_ack_ms": {
+        "first_quarter_p50": 8.07,
+        "last_quarter_p50": 8.114,
+        "median_p50": 8.1,
+        "median_p95": 11.248,
+        "worst_p99": 45.5168
+      },
+      "peak_in_flight_samples": 2,
+      "tcp_retransmit_bytes_total": 0,
+      "median_cpu": 12,
+      "median_gpu": 18,
+      "game_windows": 132,
+      "median_game_window_fps": 58.475,
+      "slowest_game_window_fps": 1.54,
+      "input_restarts": 0,
+      "input_discarded": 0,
+      "receiver": {
+        "intervals": 147,
+        "seconds": 145.0,
+        "warmup_intervals": 2,
+        "decode_fps": 119.88,
+        "rendered_callbacks_fps": 119.13,
+        "drops": 110,
+        "audio_underruns": 8,
+        "median_decode_p50_ms": 7.882,
+        "median_rtt_ms": 5.069,
+        "worst_interval_p99_ms": 24.394,
+        "median_period_ms": {
+          "p50": 8.393,
+          "p90": 10.66,
+          "p95": 11.567,
+          "p99": 13.649
+        },
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "hardware": true,
+        "low_latency": true
+      }
+    }
+  ],
+  "bridge_restarts": 0
+}

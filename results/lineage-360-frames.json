@@ -1,0 +1,19 @@
+[
+  {
+    "observation": "1",
+    "layer": "ddb2dce SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#126",
+    "anr_in_log": false,
+    "gaps": 0,
+    "windows": 37,
+    "continuous_window": {
+      "presents": 103,
+      "span_s": 28.935,
+      "fps": 3.53,
+      "p50_ms": 186.7766,
+      "p90_ms": 328.2467,
+      "p95_ms": 376.5933,
+      "p99_ms": 1579.845,
+      "max_ms": 6158.5645
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "image": "bliss15",
+  "package": "dev.local.armfault",
+  "cases": [
+    {
+      "case": "raise(SIGTRAP)",
+      "diagnostic_opcode": null,
+      "returned": false,
+      "fatal_signal": "SIGTRAP",
+      "signal_code": -6
+    },
+    {
+      "case": "AArch64 BRK #1",
+      "diagnostic_opcode": null,
+      "returned": false,
+      "fatal_signal": "SIGSEGV",
+      "signal_code": 1
+    }
+  ],
+  "abi": "primaryCpuAbi=arm64-v8a",
+  "bridge": "libhoudini.so",
+  "build": "user"
+}

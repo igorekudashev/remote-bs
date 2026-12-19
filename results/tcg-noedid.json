@@ -1,0 +1,85 @@
+{
+  "request_to_first_batch_s": 13.7731,
+  "request_to_steady_batch_s": 44.3875,
+  "observation_s": 72.1705,
+  "median_poll_ms": 8.3,
+  "sample_count": 99,
+  "gaps": 0,
+  "all_present": {
+    "presents": 2003,
+    "span_s": 59.694,
+    "fps": 33.54,
+    "p50_ms": 16.7606,
+    "p90_ms": 18.9421,
+    "p95_ms": 21.3622,
+    "p99_ms": 464.9865,
+    "max_ms": 2832.7333,
+    "over_1_30_s": {
+      "count": 70,
+      "span_percent": 45.71
+    },
+    "over_50_ms": {
+      "count": 54,
+      "span_percent": 44.61
+    },
+    "over_100_ms": {
+      "count": 31,
+      "span_percent": 41.83
+    }
+  },
+  "last_20s": {
+    "presents": 1190,
+    "span_s": 19.997,
+    "fps": 59.46,
+    "p50_ms": 16.698,
+    "p90_ms": 18.4522,
+    "p95_ms": 19.1823,
+    "p99_ms": 22.0966,
+    "max_ms": 81.1618,
+    "over_1_30_s": {
+      "count": 2,
+      "span_percent": 0.81
+    },
+    "over_50_ms": {
+      "count": 2,
+      "span_percent": 0.81
+    },
+    "over_100_ms": {
+      "count": 0,
+      "span_percent": 0.0
+    }
+  },
+  "cpu": "max,pauth-impdef=on",
+  "cores": 6,
+  "cache_mib": 512,
+  "size": [
+    1496,
+    672
+  ],
+  "boot_to_ready_s": 95.832,
+  "profile": "noedid",
+  "offline": true,
+  "streaming": false,
+  "jit": [
+    [
+      "gen code size       366186927/536625152",
+      "TB count            606523",
+      "cross page TB count 0 (0%)",
+      "TB flush count      5",
+      "TLB full flushes    0",
+      "TLB partial flushes 641528",
+      "TLB elided flushes  7249122"
+    ],
+    [
+      "gen code size       457171023/536625152",
+      "TB count            770456",
+      "cross page TB count 0 (0%)",
+      "TB flush count      6",
+      "TLB full flushes    0",
+      "TLB partial flushes 1336741",
+      "TLB elided flushes  15177221"
+    ]
+  ],
+  "edid": false,
+  "display_hz": 59.91814
+}

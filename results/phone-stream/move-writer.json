@@ -1,0 +1,101 @@
+{
+  "scene": "local queues only, no guest, no ADB, one pointer, synthetic",
+  "results": [
+    {
+      "input_rate": 232,
+      "limit_hz": 0,
+      "duration": 3.005,
+      "outgoing_hz": 231.63,
+      "moves_sent": 696,
+      "moves_merged": 0,
+      "edge_count": 2,
+      "age_ms": {
+        "p50": 0.039,
+        "p90": 0.097,
+        "p95": 0.117,
+        "p99": 0.155
+      },
+      "max_ms": 0.18
+    },
+    {
+      "input_rate": 232,
+      "limit_hz": 90,
+      "duration": 3.005,
+      "outgoing_hz": 77.55,
+      "moves_sent": 233,
+      "moves_merged": 463,
+      "edge_count": 2,
+      "age_ms": {
+        "p50": 0.034,
+        "p90": 0.076,
+        "p95": 0.087,
+        "p99": 4.188
+      },
+      "max_ms": 4.676
+    },
+    {
+      "input_rate": 120,
+      "limit_hz": 0,
+      "duration": 3.009,
+      "outgoing_hz": 119.65,
+      "moves_sent": 360,
+      "moves_merged": 0,
+      "edge_count": 2,
+      "age_ms": {
+        "p50": 0.036,
+        "p90": 0.065,
+        "p95": 0.076,
+        "p99": 0.095
+      },
+      "max_ms": 0.124
+    },
+    {
+      "input_rate": 120,
+      "limit_hz": 90,
+      "duration": 3.009,
+      "outgoing_hz": 60.16,
+      "moves_sent": 181,
+      "moves_merged": 179,
+      "edge_count": 2,
+      "age_ms": {
+        "p50": 0.04,
+        "p90": 0.07,
+        "p95": 0.1,
+        "p99": 8.05
+      },
+      "max_ms": 8.104
+    },
+    {
+      "input_rate": 60,
+      "limit_hz": 0,
+      "duration": 3.017,
+      "outgoing_hz": 59.65,
+      "moves_sent": 180,
+      "moves_merged": 0,
+      "edge_count": 2,
+      "age_ms": {
+        "p50": 0.044,
+        "p90": 0.065,
+        "p95": 0.074,
+        "p99": 0.119
+      },
+      "max_ms": 0.141
+    },
+    {
+      "input_rate": 60,
+      "limit_hz": 90,
+      "duration": 3.017,
+      "outgoing_hz": 59.66,
+      "moves_sent": 180,
+      "moves_merged": 0,
+      "edge_count": 2,
+      "age_ms": {
+        "p50": 0.05,
+        "p90": 0.073,
+        "p95": 0.085,
+        "p99": 0.111
+      },
+      "max_ms": 0.113
+    }
+  ]
+}

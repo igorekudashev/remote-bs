@@ -1,0 +1,211 @@
+{
+  "app_sha256": "1a02dacd3c7f1da86e518e91f41024fab4cab9b5918bb1f028870d275d5c7a5c",
+  "device": "Pixel 8 Pro",
+  "source": "TouchScope",
+  "guest_internet": false,
+  "cores": 6,
+  "seconds_requested": 32,
+  "stream_dll_sha256": "5e01303e1a3fd2325f131520e83105c38c5951487e18eda3b7ba4fa27fa2ebec",
+  "runs": [
+    {
+      "mode": {
+        "source": [
+          1496,
+          672
+        ],
+        "output": [
+          1496,
+          672
+        ],
+        "turn": 0,
+        "fps": 120,
+        "mbps": 12,
+        "codec": "hevc",
+        "audio": true,
+        "window": 4,
+        "scope": true,
+        "changes": false
+      },
+      "transport": "Wi-Fi",
+      "surface_tail": {
+        "presents": 63,
+        "span_s": 0.542,
+        "fps": 114.44,
+        "p50_ms": 8.3363,
+        "p90_ms": 8.3747,
+        "p95_ms": 8.3915,
+        "p99_ms": 16.6963,
+        "max_ms": 16.6963
+      },
+      "decoder": "c2.exynos.hevc.decoder",
+      "sessions": [
+        {
+          "intervals": 33,
+          "warmup_intervals": 3,
+          "seconds": 29.994,
+          "touches_total": 0,
+          "encoded": 3600,
+          "capture_fps": 357.47,
+          "encode_fps": 120.02,
+          "skipped": 0,
+          "paced": 7123,
+          "video_mbps": 6.22,
+          "pcm_bytes": 0,
+          "nonzero_pcm_blocks": 0,
+          "encode_ms": {
+            "first_quarter_p50": 0.812,
+            "last_quarter_p50": 1.326,
+            "median_p50": 1.299,
+            "median_p95": 1.817,
+            "worst_p99": 10.019
+          },
+          "send_to_ack_ms": {
+            "first_quarter_p50": 8.43,
+            "last_quarter_p50": 7.89,
+            "median_p50": 8.462,
+            "median_p95": 11.09,
+            "worst_p99": 18.3992
+          },
+          "peak_in_flight_samples": 3,
+          "tcp_retransmit_bytes_total": 0,
+          "median_cpu": 8.0,
+          "median_gpu": 23.0,
+          "unchanged": 0,
+          "unchanged_ms": {
+            "first_quarter_p50": null,
+            "last_quarter_p50": null,
+            "median_p50": null,
+            "median_p95": null,
+            "worst_p99": null
+          },
+          "input_restarts": 0,
+          "input_discarded": 0,
+          "receiver": {
+            "intervals": 33,
+            "seconds": 30.0,
+            "warmup_intervals": 3,
+            "decode_fps": 119.9,
+            "rendered_callbacks_fps": 119.5,
+            "drops": 13,
+            "audio_underruns": 0,
+            "median_decode_p50_ms": 7.737,
+            "median_rtt_ms": 6.908,
+            "worst_interval_p99_ms": 19.64,
+            "median_period_ms": {
+              "p50": 8.367,
+              "p90": 10.169,
+              "p95": 10.889,
+              "p99": 13.732
+            },
+            "max_thermal_status": 0,
+            "display_hz": [
+              120.0
+            ],
+            "hardware": true,
+            "low_latency": true
+          }
+        }
+      ]
+    },
+    {
+      "mode": {
+        "source": [
+          1496,
+          672
+        ],
+        "output": [
+          1496,
+          672
+        ],
+        "turn": 0,
+        "fps": 120,
+        "mbps": 12,
+        "codec": "hevc",
+        "audio": true,
+        "window": 4,
+        "scope": true,
+        "changes": false
+      },
+      "transport": "USB",
+      "surface_tail": {
+        "presents": 63,
+        "span_s": 0.692,
+        "fps": 89.63,
+        "p50_ms": 8.3474,
+        "p90_ms": 16.6981,
+        "p95_ms": 16.7236,
+        "p99_ms": 24.9786,
+        "max_ms": 24.9786
+      },
+      "decoder": "c2.exynos.hevc.decoder",
+      "sessions": [
+        {
+          "intervals": 32,
+          "warmup_intervals": 3,
+          "seconds": 29.001,
+          "touches_total": 0,
+          "encoded": 3478,
+          "capture_fps": 359.26,
+          "encode_fps": 119.93,
+          "skipped": 10,
+          "paced": 6931,
+          "video_mbps": 6.247,
+          "pcm_bytes": 0,
+          "nonzero_pcm_blocks": 0,
+          "encode_ms": {
+            "first_quarter_p50": 1.269,
+            "last_quarter_p50": 1.762,
+            "median_p50": 1.269,
+            "median_p95": 1.767,
+            "worst_p99": 6.9416
+          },
+          "send_to_ack_ms": {
+            "first_quarter_p50": 9.6,
+            "last_quarter_p50": 9.293,
+            "median_p50": 9.326,
+            "median_p95": 14.208,
+            "worst_p99": 48.5895
+          },
+          "peak_in_flight_samples": 3,
+          "tcp_retransmit_bytes_total": 0,
+          "median_cpu": 7,
+          "median_gpu": 23,
+          "unchanged": 0,
+          "unchanged_ms": {
+            "first_quarter_p50": null,
+            "last_quarter_p50": null,
+            "median_p50": null,
+            "median_p95": null,
+            "worst_p99": null
+          },
+          "input_restarts": 0,
+          "input_discarded": 0,
+          "receiver": {
+            "intervals": 32,
+            "seconds": 28.997,
+            "warmup_intervals": 3,
+            "decode_fps": 119.88,
+            "rendered_callbacks_fps": 119.22,
+            "drops": 20,
+            "audio_underruns": 0,
+            "median_decode_p50_ms": 7.695,
+            "median_rtt_ms": 5.072,
+            "worst_interval_p99_ms": 17.802,
+            "median_period_ms": {
+              "p50": 9.668,
+              "p90": 11.397,
+              "p95": 12.091,
+              "p99": 14.697
+            },
+            "max_thermal_status": 0,
+            "display_hz": [
+              120.0
+            ],
+            "hardware": true,
+            "low_latency": true
+          }
+        }
+      ]
+    }
+  ]
+}

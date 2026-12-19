@@ -1,0 +1,46 @@
+{
+  "apk": "native arm64-v8a only",
+  "log": [
+    "AArch64 GLES OpenGL ES 3.1 (4.5.0 NVIDIA 581.42) renderer=Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 4080/PCIe/SSE2) size=2244x1008 setFrameRate=0",
+    "swapCount=120",
+    "swapCount=240",
+    "swapCount=360",
+    "swapCount=480",
+    "swapCount=600",
+    "swapCount=720",
+    "swapCount=840",
+    "swapCount=960",
+    "swapCount=1080",
+    "swapCount=1200",
+    "swapCount=1320",
+    "swapCount=1440",
+    "swapCount=1560",
+    "swapCount=1680",
+    "swapCount=1800",
+    "swapCount=1920",
+    "swapCount=2040",
+    "swapCount=2160"
+  ],
+  "timestats": [
+    {
+      "layerName": "dev.local.armprobe/android.app.NativeActivity#117",
+      "totalFrames": "1860",
+      "droppedFrames": "0",
+      "lateAcquireFrames": "0",
+      "averageFPS": "127.371"
+    }
+  ],
+  "latency": {
+    "dev.local.armprobe/android.app.NativeActivity#117": {
+      "presents": 1854,
+      "span_s": 15.49,
+      "fps": 119.63,
+      "p50_ms": 8.2338,
+      "p90_ms": 9.7099,
+      "p95_ms": 10.2013,
+      "p99_ms": 11.5303,
+      "max_ms": 40.2122,
+      "poll_gaps": 0
+    }
+  }
+}

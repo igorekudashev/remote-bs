@@ -1,0 +1,1966 @@
+{
+  "date": "2026-12-17",
+  "environment": {
+    "cpu": "i9-13900K",
+    "gpu": "RTX 4080",
+    "windows": "10",
+    "vcpu": 8,
+    "ram_mib": 6144,
+    "android": "LineageOS 24.0 x86_64",
+    "translation": "Teto 18e25b04619a",
+    "app": "70.888",
+    "whpx": true,
+    "logical": [
+      2244,
+      1008
+    ],
+    "panel_hz": 240,
+    "stream_fps": 144,
+    "hevc_mbps": 24,
+    "phone": false,
+    "touches_in_game": 0,
+    "host_cache_flushed": false
+  },
+  "host_clock": "perf_counter from runtime.run (excluding program startup); no remote receiver in the repeated runs",
+  "guest_clock": "seconds from Android kernel serial log; named_services counts unique init starts except exec, before shutdown",
+  "menu_rule": "End of first of five consecutive ~1s samples with game_fps>=50, 0<sf_period_hz<80 and >=30 nonzero PCM blocks. Focus and PLAY crop checked after fifth sample.",
+  "pss_excludes": [
+    "com.supercell.brawlstars",
+    "app_process",
+    "dumpsys",
+    "sh"
+  ],
+  "disabled_packages": [
+    "com.android.deskclock",
+    "com.android.devicediagnostics",
+    "com.android.dynsystem",
+    "org.lineageos.updater",
+    "com.stevesoltys.seedvault",
+    "org.calyxos.backup.contacts",
+    "com.android.providers.calendar",
+    "org.lineageos.audiofx",
+    "com.android.federatedcompute.services",
+    "com.android.ondevicepersonalization.services",
+    "com.android.launcher3"
+  ],
+  "internet": {
+    "control": {
+      "medians": {
+        "host_s": {
+          "qemu": 2.713,
+          "adb": 30.97,
+          "boot": 31.007,
+          "wm": 33.842,
+          "gles": 34.8,
+          "net_begin": 34.881,
+          "net_enabled": 35.002,
+          "validated": 43.233,
+          "launch": 43.347,
+          "server": 43.707,
+          "audio": 47.519,
+          "first_present_seen": 53.244,
+          "animated": 60.088,
+          "five_confirmed": 64.239,
+          "app_to_layer": 9.897,
+          "validation_wait": 8.229,
+          "app_to_menu": 16.718
+        },
+        "memory": {
+          "non_game_pss_kib": 1162229,
+          "non_game_processes": 97,
+          "system_server_kib": 248275,
+          "launcher_kib": 74996,
+          "bt_kib": 37479,
+          "external_camera_kib": 3045
+        },
+        "guest_s": {
+          "sigabrt": 7.94,
+          "boot": 19.753,
+          "egl": 8.446,
+          "allocator": 9.348,
+          "named_services": 81
+        }
+      },
+      "runs": [
+        {
+          "session": "stream-whpx-20261217-155942",
+          "host_s": {
+            "qemu": 2.711,
+            "adb": 30.982,
+            "boot": 31.014,
+            "wm": 33.805,
+            "gles": 34.759,
+            "net_begin": 34.838,
+            "net_enabled": 34.969,
+            "validated": 43.198,
+            "launch": 43.314,
+            "server": 43.651,
+            "audio": 47.193,
+            "first_present_seen": 53.313,
+            "animated": 61.193,
+            "five_confirmed": 65.349,
+            "app_to_layer": 9.999,
+            "validation_wait": 8.229,
+            "app_to_menu": 17.879
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              7.745989,
+              12.781157
+            ],
+            "zygote": [
+              7.272318,
+              8.863948
+            ],
+            "sigabrt": 7.940049,
+            "boot": 19.752778,
+            "egl": 8.446042,
+            "allocator": 9.348171,
+            "bootanim": [
+              13.056461
+            ],
+            "named_services": 81,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 689,
+          "memory": {
+            "non_game_pss_kib": 1192382,
+            "non_game_processes": 98,
+            "system_server_kib": 251825,
+            "launcher_kib": 77075,
+            "bt_kib": 37483,
+            "external_camera_kib": 3045
+          },
+          "crash_log_empty": false,
+          "yellow_ratio": 0.6516,
+          "play_visible": true,
+          "menu_samples": [
+            {
+              "s": 61.193,
+              "fps": 58.11,
+              "hz": 74.999,
+              "audio": 49
+            },
+            {
+              "s": 62.237,
+              "fps": 60.19,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 63.271,
+              "fps": 59.84,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 64.316,
+              "fps": 60.94,
+              "hz": 74.999,
+              "audio": 49
+            },
+            {
+              "s": 65.349,
+              "fps": 59.06,
+              "hz": 74.999,
+              "audio": 47
+            }
+          ],
+          "queued_dns": 0,
+          "disabled_in_list": 0
+        },
+        {
+          "session": "stream-whpx-20261217-160122",
+          "host_s": {
+            "qemu": 2.719,
+            "adb": 30.97,
+            "boot": 31.007,
+            "wm": 33.842,
+            "gles": 34.8,
+            "net_begin": 34.881,
+            "net_enabled": 35.002,
+            "validated": 43.233,
+            "launch": 43.347,
+            "server": 43.707,
+            "audio": 47.593,
+            "first_present_seen": 53.244,
+            "animated": 60.065,
+            "five_confirmed": 64.224,
+            "app_to_layer": 9.897,
+            "validation_wait": 8.231,
+            "app_to_menu": 16.718
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              7.777531,
+              12.803764
+            ],
+            "zygote": [
+              7.31714,
+              8.881103
+            ],
+            "sigabrt": 7.985583,
+            "boot": 19.814256,
+            "egl": 8.516109,
+            "allocator": 9.359874,
+            "bootanim": [
+              13.090911
+            ],
+            "named_services": 81,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 689,
+          "memory": {
+            "non_game_pss_kib": 1162229,
+            "non_game_processes": 97,
+            "system_server_kib": 243874,
+            "launcher_kib": 74996,
+            "bt_kib": 37479,
+            "external_camera_kib": 2995
+          },
+          "crash_log_empty": false,
+          "yellow_ratio": 0.6516,
+          "play_visible": true,
+          "menu_samples": [
+            {
+              "s": 60.065,
+              "fps": 57.52,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 61.105,
+              "fps": 61.04,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 62.147,
+              "fps": 60.23,
+              "hz": 74.999,
+              "audio": 49
+            },
+            {
+              "s": 63.184,
+              "fps": 59.99,
+              "hz": 74.999,
+              "audio": 49
+            },
+            {
+              "s": 64.224,
+              "fps": 59.99,
+              "hz": 74.999,
+              "audio": 48
+            }
+          ],
+          "queued_dns": 0,
+          "disabled_in_list": 0
+        },
+        {
+          "session": "stream-whpx-20261217-160245",
+          "host_s": {
+            "qemu": 2.713,
+            "adb": 30.968,
+            "boot": 31.003,
+            "wm": 33.882,
+            "gles": 34.849,
+            "net_begin": 34.919,
+            "net_enabled": 35.035,
+            "validated": 43.264,
+            "launch": 43.379,
+            "server": 43.774,
+            "audio": 47.519,
+            "first_present_seen": 52.974,
+            "animated": 60.088,
+            "five_confirmed": 64.239,
+            "app_to_layer": 9.595,
+            "validation_wait": 8.229,
+            "app_to_menu": 16.709
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              7.605407,
+              12.618553
+            ],
+            "zygote": [
+              7.094082,
+              8.669798
+            ],
+            "sigabrt": 7.77984,
+            "boot": 19.632883,
+            "egl": 8.26187,
+            "allocator": 9.128572,
+            "bootanim": [
+              12.890822
+            ],
+            "named_services": 81,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 698,
+          "memory": {
+            "non_game_pss_kib": 1156512,
+            "non_game_processes": 97,
+            "system_server_kib": 248275,
+            "launcher_kib": 71667,
+            "bt_kib": 21727,
+            "external_camera_kib": 3134
+          },
+          "crash_log_empty": false,
+          "yellow_ratio": 0.6516,
+          "play_visible": true,
+          "menu_samples": [
+            {
+              "s": 60.088,
+              "fps": 59.23,
+              "hz": 74.999,
+              "audio": 49
+            },
+            {
+              "s": 61.129,
+              "fps": 60.01,
+              "hz": 74.999,
+              "audio": 47
+            },
+            {
+              "s": 62.169,
+              "fps": 60.91,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 63.204,
+              "fps": 59.17,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 64.239,
+              "fps": 60.86,
+              "hz": 74.999,
+              "audio": 46
+            }
+          ],
+          "queued_dns": 0,
+          "disabled_in_list": 0
+        }
+      ]
+    },
+    "fast": {
+      "medians": {
+        "host_s": {
+          "qemu": 0.83,
+          "adb": 8.653,
+          "boot": 8.707,
+          "wm": 9.372,
+          "gles": 9.546,
+          "net_begin": 9.623,
+          "net_enabled": 9.742,
+          "validated": 10.095,
+          "launch": 10.214,
+          "server": 10.561,
+          "audio": 14.11,
+          "first_present_seen": 18.564,
+          "animated": 26.99,
+          "five_confirmed": 31.147,
+          "app_to_layer": 8.358,
+          "validation_wait": 0.356,
+          "app_to_menu": 16.784
+        },
+        "memory": {
+          "non_game_pss_kib": 1056446,
+          "non_game_processes": 87,
+          "system_server_kib": 230492,
+          "launcher_kib": 9812,
+          "bt_kib": 15693,
+          "external_camera_kib": 0
+        },
+        "guest_s": {
+          "boot": 5.968,
+          "egl": 2.947,
+          "allocator": 2.993,
+          "named_services": 79
+        }
+      },
+      "runs": [
+        {
+          "session": "stream-whpx-20261217-161543",
+          "host_s": {
+            "qemu": 0.851,
+            "adb": 8.71,
+            "boot": 8.777,
+            "wm": 9.372,
+            "gles": 9.546,
+            "net_begin": 9.623,
+            "net_enabled": 9.742,
+            "validated": 10.095,
+            "launch": 10.206,
+            "server": 10.521,
+            "audio": 14.244,
+            "first_present_seen": 18.564,
+            "animated": 26.99,
+            "five_confirmed": 31.147,
+            "app_to_layer": 8.358,
+            "validation_wait": 0.353,
+            "app_to_menu": 16.784
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              3.106447
+            ],
+            "zygote": [
+              2.935811
+            ],
+            "sigabrt": null,
+            "boot": 5.967908,
+            "egl": 2.947157,
+            "allocator": 2.993298,
+            "bootanim": [],
+            "named_services": 79,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 676,
+          "memory": {
+            "non_game_pss_kib": 1061215,
+            "non_game_processes": 87,
+            "system_server_kib": 231005,
+            "launcher_kib": 10014,
+            "bt_kib": 15764,
+            "external_camera_kib": 0
+          },
+          "crash_log_empty": true,
+          "yellow_ratio": 0.6516,
+          "play_visible": true,
+          "menu_samples": [
+            {
+              "s": 26.99,
+              "fps": 60.17,
+              "hz": 74.999,
+              "audio": 47
+            },
+            {
+              "s": 28.031,
+              "fps": 59.9,
+              "hz": 74.999,
+              "audio": 47
+            },
+            {
+              "s": 29.067,
+              "fps": 59.15,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 30.106,
+              "fps": 60.21,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 31.147,
+              "fps": 59.41,
+              "hz": 74.999,
+              "audio": 49
+            }
+          ],
+          "queued_dns": 2,
+          "disabled_in_list": 11
+        },
+        {
+          "session": "stream-whpx-20261217-161630",
+          "host_s": {
+            "qemu": 0.83,
+            "adb": 8.601,
+            "boot": 8.654,
+            "wm": 9.38,
+            "gles": 9.559,
+            "net_begin": 9.634,
+            "net_enabled": 9.753,
+            "validated": 10.109,
+            "launch": 10.238,
+            "server": 10.577,
+            "audio": 13.887,
+            "first_present_seen": 17.926,
+            "animated": 26.872,
+            "five_confirmed": 31.04,
+            "app_to_layer": 7.688,
+            "validation_wait": 0.356,
+            "app_to_menu": 16.634
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              3.074643
+            ],
+            "zygote": [
+              2.918308
+            ],
+            "sigabrt": null,
+            "boot": 5.929601,
+            "egl": 2.928376,
+            "allocator": 2.969716,
+            "bootanim": [],
+            "named_services": 79,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 683,
+          "memory": {
+            "non_game_pss_kib": 1055401,
+            "non_game_processes": 87,
+            "system_server_kib": 230492,
+            "launcher_kib": 9761,
+            "bt_kib": 15693,
+            "external_camera_kib": 0
+          },
+          "crash_log_empty": true,
+          "yellow_ratio": 0.6516,
+          "play_visible": true,
+          "menu_samples": [
+            {
+              "s": 26.872,
+              "fps": 59.92,
+              "hz": 74.999,
+              "audio": 49
+            },
+            {
+              "s": 27.91,
+              "fps": 60.57,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 28.949,
+              "fps": 59.4,
+              "hz": 74.999,
+              "audio": 47
+            },
+            {
+              "s": 30.0,
+              "fps": 59.98,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 31.04,
+              "fps": 60.91,
+              "hz": 74.999,
+              "audio": 48
+            }
+          ],
+          "queued_dns": 2,
+          "disabled_in_list": 11
+        },
+        {
+          "session": "stream-whpx-20261217-161716",
+          "host_s": {
+            "qemu": 0.825,
+            "adb": 8.653,
+            "boot": 8.707,
+            "wm": 9.345,
+            "gles": 9.516,
+            "net_begin": 9.594,
+            "net_enabled": 9.711,
+            "validated": 10.082,
+            "launch": 10.214,
+            "server": 10.561,
+            "audio": 14.11,
+            "first_present_seen": 18.632,
+            "animated": 27.139,
+            "five_confirmed": 31.292,
+            "app_to_layer": 8.418,
+            "validation_wait": 0.371,
+            "app_to_menu": 16.925
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              3.103921
+            ],
+            "zygote": [
+              2.945508
+            ],
+            "sigabrt": null,
+            "boot": 6.007378,
+            "egl": 2.957691,
+            "allocator": 3.001083,
+            "bootanim": [],
+            "named_services": 79,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 662,
+          "memory": {
+            "non_game_pss_kib": 1056446,
+            "non_game_processes": 87,
+            "system_server_kib": 229624,
+            "launcher_kib": 9812,
+            "bt_kib": 0,
+            "external_camera_kib": 0
+          },
+          "crash_log_empty": true,
+          "yellow_ratio": 0.6516,
+          "play_visible": true,
+          "menu_samples": [
+            {
+              "s": 27.139,
+              "fps": 61.44,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 28.171,
+              "fps": 60.79,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 29.214,
+              "fps": 59.63,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 30.248,
+              "fps": 59.65,
+              "hz": 74.999,
+              "audio": 48
+            },
+            {
+              "s": 31.292,
+              "fps": 59.53,
+              "hz": 74.999,
+              "audio": 49
+            }
+          ],
+          "queued_dns": 2,
+          "disabled_in_list": 11
+        }
+      ]
+    }
+  },
+  "offline": {
+    "control": {
+      "medians": {
+        "host_s": {
+          "qemu": 2.707,
+          "adb": 30.954,
+          "boot": 30.991,
+          "wm": 33.802,
+          "gles": 34.761,
+          "launch": 34.898,
+          "server": 35.259,
+          "audio": 38.847,
+          "first_present_seen": 44.068,
+          "app_to_layer": 9.171
+        },
+        "memory": {
+          "non_game_pss_kib": 1197308,
+          "non_game_processes": 96,
+          "system_server_kib": 240973,
+          "launcher_kib": 76050,
+          "bt_kib": 37654,
+          "external_camera_kib": 3111
+        },
+        "guest_s": {
+          "sigabrt": 7.942,
+          "boot": 19.666,
+          "egl": 8.281,
+          "allocator": 9.276,
+          "named_services": 80
+        }
+      },
+      "runs": [
+        {
+          "session": "stream-whpx-20261217-154308",
+          "host_s": {
+            "qemu": 2.707,
+            "adb": 30.954,
+            "boot": 30.991,
+            "wm": 33.798,
+            "gles": 34.76,
+            "launch": 34.898,
+            "server": 35.259,
+            "audio": 38.847,
+            "first_present_seen": 44.535,
+            "app_to_layer": 9.637
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              7.676459,
+              12.691174
+            ],
+            "zygote": [
+              7.169999,
+              8.819316
+            ],
+            "sigabrt": 7.94177,
+            "boot": 19.665964,
+            "egl": 7.877696,
+            "allocator": 9.275898,
+            "bootanim": [
+              12.950531
+            ],
+            "named_services": 80,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 143,
+          "memory": {
+            "non_game_pss_kib": 1202026,
+            "non_game_processes": 96,
+            "system_server_kib": 241068,
+            "launcher_kib": 76710,
+            "bt_kib": 22274,
+            "external_camera_kib": 3111
+          },
+          "crash_log_empty": false,
+          "disabled_in_list": 0
+        },
+        {
+          "session": "stream-whpx-20261217-154459",
+          "host_s": {
+            "qemu": 2.705,
+            "adb": 30.925,
+            "boot": 30.958,
+            "wm": 33.852,
+            "gles": 34.807,
+            "launch": 34.932,
+            "server": 35.293,
+            "audio": 38.683,
+            "first_present_seen": 43.955,
+            "app_to_layer": 9.023
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              7.535584,
+              12.552358
+            ],
+            "zygote": [
+              7.061422,
+              8.66979
+            ],
+            "sigabrt": 7.733472,
+            "boot": 19.493073,
+            "egl": 8.280535,
+            "allocator": 9.136673,
+            "bootanim": [
+              12.811003
+            ],
+            "named_services": 80,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 151,
+          "memory": {
+            "non_game_pss_kib": 1197308,
+            "non_game_processes": 95,
+            "system_server_kib": 240973,
+            "launcher_kib": 72802,
+            "bt_kib": 37654,
+            "external_camera_kib": 3021
+          },
+          "crash_log_empty": false,
+          "disabled_in_list": 0
+        },
+        {
+          "session": "stream-whpx-20261217-154600",
+          "host_s": {
+            "qemu": 2.719,
+            "adb": 30.977,
+            "boot": 31.011,
+            "wm": 33.802,
+            "gles": 34.761,
+            "launch": 34.897,
+            "server": 35.238,
+            "audio": 38.88,
+            "first_present_seen": 44.068,
+            "app_to_layer": 9.171
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              7.851182,
+              12.876026
+            ],
+            "zygote": [
+              7.359312,
+              8.972224
+            ],
+            "sigabrt": 8.086858,
+            "boot": 19.880407,
+            "egl": 8.568835,
+            "allocator": 9.434362,
+            "bootanim": [
+              13.137225
+            ],
+            "named_services": 80,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 148,
+          "memory": {
+            "non_game_pss_kib": 1194937,
+            "non_game_processes": 96,
+            "system_server_kib": 236426,
+            "launcher_kib": 76050,
+            "bt_kib": 37799,
+            "external_camera_kib": 3115
+          },
+          "crash_log_empty": false,
+          "disabled_in_list": 0
+        }
+      ]
+    },
+    "fast": {
+      "medians": {
+        "host_s": {
+          "qemu": 0.824,
+          "adb": 8.686,
+          "boot": 8.733,
+          "wm": 9.393,
+          "gles": 9.568,
+          "launch": 9.706,
+          "server": 10.031,
+          "audio": 13.566,
+          "first_present_seen": 17.92,
+          "app_to_layer": 8.235
+        },
+        "memory": {
+          "non_game_pss_kib": 1034860,
+          "non_game_processes": 83,
+          "system_server_kib": 227372,
+          "launcher_kib": 9872,
+          "bt_kib": 0,
+          "external_camera_kib": 0
+        },
+        "guest_s": {
+          "boot": 5.979,
+          "egl": 2.931,
+          "allocator": 2.974,
+          "named_services": 78
+        }
+      },
+      "runs": [
+        {
+          "session": "stream-whpx-20261217-161813",
+          "host_s": {
+            "qemu": 0.836,
+            "adb": 8.69,
+            "boot": 8.74,
+            "wm": 9.425,
+            "gles": 9.602,
+            "launch": 9.732,
+            "server": 10.049,
+            "audio": 13.566,
+            "first_present_seen": 17.982,
+            "app_to_layer": 8.25
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              3.072533
+            ],
+            "zygote": [
+              2.921049
+            ],
+            "sigabrt": null,
+            "boot": 5.978861,
+            "egl": 2.930693,
+            "allocator": 2.974264,
+            "bootanim": [],
+            "named_services": 78,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 149,
+          "memory": {
+            "non_game_pss_kib": 1034860,
+            "non_game_processes": 83,
+            "system_server_kib": 233833,
+            "launcher_kib": 9927,
+            "bt_kib": 15564,
+            "external_camera_kib": 0
+          },
+          "crash_log_empty": true,
+          "disabled_in_list": 11
+        },
+        {
+          "session": "stream-whpx-20261217-161850",
+          "host_s": {
+            "qemu": 0.824,
+            "adb": 8.686,
+            "boot": 8.733,
+            "wm": 9.393,
+            "gles": 9.568,
+            "launch": 9.706,
+            "server": 10.031,
+            "audio": 13.394,
+            "first_present_seen": 16.949,
+            "app_to_layer": 7.243
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              3.058707
+            ],
+            "zygote": [
+              2.895385
+            ],
+            "sigabrt": null,
+            "boot": 5.994052,
+            "egl": 2.90809,
+            "allocator": 2.951288,
+            "bootanim": [],
+            "named_services": 78,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 151,
+          "memory": {
+            "non_game_pss_kib": 1036078,
+            "non_game_processes": 83,
+            "system_server_kib": 227012,
+            "launcher_kib": 9872,
+            "bt_kib": 0,
+            "external_camera_kib": 0
+          },
+          "crash_log_empty": true,
+          "disabled_in_list": 11
+        },
+        {
+          "session": "stream-whpx-20261217-161927",
+          "host_s": {
+            "qemu": 0.823,
+            "adb": 8.672,
+            "boot": 8.721,
+            "wm": 9.368,
+            "gles": 9.548,
+            "launch": 9.685,
+            "server": 9.999,
+            "audio": 13.606,
+            "first_present_seen": 17.92,
+            "app_to_layer": 8.235
+          },
+          "guest_s": {
+            "surfaceflinger": [
+              3.077749
+            ],
+            "zygote": [
+              2.93815
+            ],
+            "sigabrt": null,
+            "boot": 5.950994,
+            "egl": 2.947246,
+            "allocator": 2.990969,
+            "bootanim": [],
+            "named_services": 78,
+            "clean": true
+          },
+          "display_hz": 239.96883,
+          "focus": true,
+          "observed_pcm": 152,
+          "memory": {
+            "non_game_pss_kib": 1032343,
+            "non_game_processes": 83,
+            "system_server_kib": 227372,
+            "launcher_kib": 9721,
+            "bt_kib": 0,
+            "external_camera_kib": 0
+          },
+          "crash_log_empty": true,
+          "disabled_in_list": 11
+        }
+      ]
+    }
+  },
+  "pilots": {
+    "before_validation_queue": {
+      "session": "stream-whpx-20261217-161026",
+      "host_s": {
+        "qemu": 0.893,
+        "adb": 8.751,
+        "boot": 8.804,
+        "wm": 9.448,
+        "gles": 9.627,
+        "net_begin": 9.701,
+        "net_enabled": 9.823,
+        "validated": 13.763,
+        "launch": 13.904,
+        "server": 14.224,
+        "audio": 17.716,
+        "first_present_seen": 23.625,
+        "animated": 29.785,
+        "five_confirmed": 33.941,
+        "app_to_layer": 9.721,
+        "validation_wait": 3.94,
+        "app_to_menu": 15.881
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.113627
+        ],
+        "zygote": [
+          2.944684
+        ],
+        "sigabrt": null,
+        "boot": 5.95469,
+        "egl": 2.956283,
+        "allocator": 2.998016,
+        "bootanim": [],
+        "named_services": 79,
+        "clean": true
+      },
+      "display_hz": 239.96883,
+      "focus": true,
+      "observed_pcm": 636,
+      "memory": {
+        "non_game_pss_kib": 1045299,
+        "non_game_processes": 85,
+        "system_server_kib": 233168,
+        "launcher_kib": 9817,
+        "bt_kib": 15764,
+        "external_camera_kib": 0
+      },
+      "crash_log_empty": true,
+      "yellow_ratio": 0.6516,
+      "play_visible": true,
+      "menu_samples": [
+        {
+          "s": 29.785,
+          "fps": 54.09,
+          "hz": 74.999,
+          "audio": 36
+        },
+        {
+          "s": 30.823,
+          "fps": 59.15,
+          "hz": 74.999,
+          "audio": 47
+        },
+        {
+          "s": 31.864,
+          "fps": 59.14,
+          "hz": 74.999,
+          "audio": 47
+        },
+        {
+          "s": 32.898,
+          "fps": 60.74,
+          "hz": 74.999,
+          "audio": 47
+        },
+        {
+          "s": 33.941,
+          "fps": 59.05,
+          "hz": 74.999,
+          "audio": 48
+        }
+      ],
+      "queued_dns": 0,
+      "disabled_in_list": 11
+    },
+    "with_queue": {
+      "session": "stream-whpx-20261217-161201",
+      "host_s": {
+        "qemu": 0.825,
+        "adb": 8.719,
+        "boot": 8.768,
+        "wm": 9.381,
+        "gles": 9.56,
+        "net_begin": 9.637,
+        "net_enabled": 9.752,
+        "validated": 10.117,
+        "launch": 10.26,
+        "server": 10.588,
+        "audio": 13.933,
+        "first_present_seen": 17.723,
+        "animated": 26.331,
+        "five_confirmed": 30.492,
+        "app_to_layer": 7.463,
+        "validation_wait": 0.365,
+        "app_to_menu": 16.071
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.134908
+        ],
+        "zygote": [
+          2.972439
+        ],
+        "sigabrt": null,
+        "boot": 6.030719,
+        "egl": 2.982307,
+        "allocator": 3.02712,
+        "bootanim": [],
+        "named_services": 79,
+        "clean": true
+      },
+      "display_hz": 239.96883,
+      "focus": true,
+      "observed_pcm": 666,
+      "memory": {
+        "non_game_pss_kib": 1063838,
+        "non_game_processes": 87,
+        "system_server_kib": 228445,
+        "launcher_kib": 10007,
+        "bt_kib": 0,
+        "external_camera_kib": 0
+      },
+      "crash_log_empty": true,
+      "yellow_ratio": 0.6516,
+      "play_visible": true,
+      "menu_samples": [
+        {
+          "s": 26.331,
+          "fps": 59.59,
+          "hz": 74.999,
+          "audio": 48
+        },
+        {
+          "s": 27.374,
+          "fps": 59.18,
+          "hz": 74.999,
+          "audio": 47
+        },
+        {
+          "s": 28.416,
+          "fps": 60.12,
+          "hz": 74.999,
+          "audio": 49
+        },
+        {
+          "s": 29.456,
+          "fps": 60.26,
+          "hz": 74.999,
+          "audio": 47
+        },
+        {
+          "s": 30.492,
+          "fps": 60.37,
+          "hz": 74.999,
+          "audio": 49
+        }
+      ],
+      "queued_dns": 2,
+      "disabled_in_list": 11
+    }
+  },
+  "isolated_boot_guest_s": {
+    "original": {
+      "session": "bootlab-scope-20261217-153708",
+      "surfaceflinger": [
+        7.644732,
+        12.659735
+      ],
+      "zygote": [
+        7.087549,
+        8.767361
+      ],
+      "sigabrt": 7.85828,
+      "boot": 19.61652,
+      "egl": 8.381968,
+      "allocator": 9.227105,
+      "bootanim": [
+        12.921601
+      ],
+      "named_services": 80,
+      "clean": true
+    },
+    "early_egl": {
+      "session": "bootlab-scope-20261217-153931",
+      "surfaceflinger": [
+        8.110721
+      ],
+      "zygote": [
+        7.630223
+      ],
+      "sigabrt": null,
+      "boot": 16.010271,
+      "egl": 7.682225,
+      "allocator": 9.099939,
+      "bootanim": [
+        9.349737
+      ],
+      "named_services": 80,
+      "clean": true
+    },
+    "plus_allocator": {
+      "session": "bootlab-scope-20261217-154017",
+      "surfaceflinger": [
+        7.635611
+      ],
+      "zygote": [
+        7.098692
+      ],
+      "sigabrt": null,
+      "boot": 14.815754,
+      "egl": 7.158777,
+      "allocator": 7.361483,
+      "bootanim": [
+        8.093776
+      ],
+      "named_services": 80,
+      "clean": true
+    },
+    "plus_no_animation": {
+      "session": "bootlab-scope-20261217-154133",
+      "surfaceflinger": [
+        7.605875
+      ],
+      "zygote": [
+        7.105371
+      ],
+      "sigabrt": null,
+      "boot": 10.563367,
+      "egl": 7.141954,
+      "allocator": 7.313122,
+      "bootanim": [],
+      "named_services": 79,
+      "clean": true
+    },
+    "camera_server_off": {
+      "session": "bootlab-cam-20261217-154835",
+      "surfaceflinger": [
+        7.762978
+      ],
+      "zygote": [
+        7.203694
+      ],
+      "sigabrt": null,
+      "boot": 10.821535,
+      "egl": 7.263381,
+      "allocator": 7.47142,
+      "bootanim": [],
+      "named_services": 78,
+      "clean": true
+    },
+    "ext_camera_on_demand": {
+      "session": "bootlab-ext-20261217-154908",
+      "surfaceflinger": [
+        7.673916
+      ],
+      "zygote": [
+        7.160522
+      ],
+      "sigabrt": null,
+      "boot": 10.76721,
+      "egl": 7.233311,
+      "allocator": 7.385375,
+      "bootanim": [],
+      "named_services": 78,
+      "clean": true
+    },
+    "bt_hal_off": {
+      "session": "bootlab-bt-20261217-154941",
+      "surfaceflinger": [
+        7.624403
+      ],
+      "zygote": [
+        7.096965
+      ],
+      "sigabrt": null,
+      "boot": 10.653768,
+      "egl": 7.154277,
+      "allocator": 7.328414,
+      "bootanim": [],
+      "named_services": 78,
+      "clean": true
+    },
+    "tablet_off": {
+      "session": "bootlab-tab-20261217-155014",
+      "surfaceflinger": [
+        7.533678
+      ],
+      "zygote": [
+        7.030683
+      ],
+      "sigabrt": null,
+      "boot": 10.614465,
+      "egl": 7.08976,
+      "allocator": 7.270829,
+      "bootanim": [],
+      "named_services": 78,
+      "clean": true
+    },
+    "ext_camera_on_demand_plus_fbcon": {
+      "session": "bootlab-fb-20261217-160915",
+      "surfaceflinger": [
+        3.098123
+      ],
+      "zygote": [
+        2.931849
+      ],
+      "sigabrt": null,
+      "boot": 6.023377,
+      "egl": 2.942822,
+      "allocator": 2.985775,
+      "bootanim": [],
+      "named_services": 78,
+      "clean": true
+    },
+    "final_touchscope": {
+      "session": "bootlab-active1-20261217-161115",
+      "surfaceflinger": [
+        3.040693
+      ],
+      "zygote": [
+        2.892646
+      ],
+      "sigabrt": null,
+      "boot": 5.909382,
+      "egl": 2.901719,
+      "allocator": 2.945346,
+      "bootanim": [],
+      "named_services": 78,
+      "clean": true
+    }
+  },
+  "package_trials": {
+    "quick1": {
+      "session": "stream-whpx-20261217-154743",
+      "memory": {
+        "non_game_pss_kib": 1229795,
+        "non_game_processes": 95,
+        "system_server_kib": 279871,
+        "launcher_kib": 75497,
+        "bt_kib": 37612,
+        "external_camera_kib": 3021
+      },
+      "app_to_layer": 8.736
+    },
+    "apps1": {
+      "session": "stream-whpx-20261217-155139",
+      "memory": {
+        "non_game_pss_kib": 1221986,
+        "non_game_processes": 93,
+        "system_server_kib": 272478,
+        "launcher_kib": 92854,
+        "bt_kib": 15590,
+        "external_camera_kib": 0
+      },
+      "app_to_layer": 8.345
+    },
+    "apps2": {
+      "session": "stream-whpx-20261217-155334",
+      "memory": {
+        "non_game_pss_kib": 1123942,
+        "non_game_processes": 81,
+        "system_server_kib": 266643,
+        "launcher_kib": 72029,
+        "bt_kib": 15901,
+        "external_camera_kib": 0
+      },
+      "app_to_layer": 8.327
+    },
+    "art1": {
+      "session": "stream-whpx-20261217-155457",
+      "memory": {
+        "non_game_pss_kib": 1139581,
+        "non_game_processes": 81,
+        "system_server_kib": 266844,
+        "launcher_kib": 89098,
+        "bt_kib": 0,
+        "external_camera_kib": 0
+      },
+      "app_to_layer": 8.339
+    },
+    "art2": {
+      "session": "stream-whpx-20261217-155540",
+      "memory": {
+        "non_game_pss_kib": 1144912,
+        "non_game_processes": 81,
+        "system_server_kib": 266449,
+        "launcher_kib": 88612,
+        "bt_kib": 14413,
+        "external_camera_kib": 0
+      },
+      "app_to_layer": 8.718
+    },
+    "home1": {
+      "session": "stream-whpx-20261217-155804",
+      "memory": {
+        "non_game_pss_kib": 1107871,
+        "non_game_processes": 83,
+        "system_server_kib": 230125,
+        "launcher_kib": 97353,
+        "bt_kib": 13809,
+        "external_camera_kib": 0
+      },
+      "app_to_layer": 8.675
+    },
+    "home2": {
+      "session": "stream-whpx-20261217-160506",
+      "memory": {
+        "non_game_pss_kib": 1036378,
+        "non_game_processes": 83,
+        "system_server_kib": 233919,
+        "launcher_kib": 9842,
+        "bt_kib": 0,
+        "external_camera_kib": 0
+      },
+      "app_to_layer": 8.234
+    }
+  },
+  "translation_trials": {
+    "control": {
+      "median_s": {
+        "app_to_audio": 3.97,
+        "app_to_present": 8.021,
+        "app_to_motion": 10.607
+      },
+      "runs": [
+        {
+          "config": "control",
+          "session": "bootlab-teto-control-20261217-162134",
+          "env_ok": true,
+          "launch": 9.647,
+          "audio": 13.617,
+          "present": 17.495,
+          "motion": 20.296,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.649,
+          "app_to_present": 7.848,
+          "app_to_audio": 3.97
+        },
+        {
+          "config": "control",
+          "session": "bootlab-teto-control-20261217-162743",
+          "env_ok": true,
+          "launch": 9.672,
+          "audio": 13.585,
+          "present": 17.693,
+          "motion": 20.279,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.607,
+          "app_to_present": 8.021,
+          "app_to_audio": 3.913
+        },
+        {
+          "config": "control",
+          "session": "bootlab-teto-control-20261217-162843",
+          "env_ok": true,
+          "launch": 9.751,
+          "audio": 13.767,
+          "present": 18.041,
+          "motion": 20.31,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.559,
+          "app_to_present": 8.29,
+          "app_to_audio": 4.016
+        }
+      ]
+    },
+    "early": {
+      "median_s": {
+        "app_to_audio": 3.823,
+        "app_to_present": 7.945,
+        "app_to_motion": 10.415
+      },
+      "runs": [
+        {
+          "config": "early",
+          "session": "bootlab-teto-early-20261217-162104",
+          "env_ok": true,
+          "launch": 9.766,
+          "audio": 13.575,
+          "present": 17.711,
+          "motion": 20.181,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.415,
+          "app_to_present": 7.945,
+          "app_to_audio": 3.809
+        },
+        {
+          "config": "early",
+          "session": "bootlab-teto-early-20261217-162813",
+          "env_ok": true,
+          "launch": 9.673,
+          "audio": 13.496,
+          "present": 17.748,
+          "motion": 20.336,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.663,
+          "app_to_present": 8.075,
+          "app_to_audio": 3.823
+        },
+        {
+          "config": "early",
+          "session": "bootlab-teto-early-20261217-162914",
+          "env_ok": true,
+          "launch": 9.66,
+          "audio": 13.51,
+          "present": 17.471,
+          "motion": 20.027,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.367,
+          "app_to_present": 7.811,
+          "app_to_audio": 3.85
+        }
+      ]
+    },
+    "defer": {
+      "median_s": {
+        "app_to_audio": 4.181,
+        "app_to_present": 7.253,
+        "app_to_motion": 11.041
+      },
+      "runs": [
+        {
+          "config": "defer",
+          "session": "bootlab-teto-defer-20261217-162204",
+          "env_ok": true,
+          "launch": 9.797,
+          "audio": 13.978,
+          "present": 16.36,
+          "motion": 20.838,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 11.041,
+          "app_to_present": 6.563,
+          "app_to_audio": 4.181
+        },
+        {
+          "config": "defer",
+          "session": "bootlab-teto-defer-20261217-162712",
+          "env_ok": true,
+          "launch": 9.63,
+          "audio": 13.703,
+          "present": 16.883,
+          "motion": 20.552,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.922,
+          "app_to_present": 7.253,
+          "app_to_audio": 4.073
+        },
+        {
+          "config": "defer",
+          "session": "bootlab-teto-defer-20261217-163013",
+          "env_ok": true,
+          "launch": 9.647,
+          "audio": 13.901,
+          "present": 17.976,
+          "motion": 20.694,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 11.047,
+          "app_to_present": 8.329,
+          "app_to_audio": 4.254
+        }
+      ]
+    },
+    "lite": {
+      "median_s": {
+        "app_to_audio": 3.538,
+        "app_to_present": 7.724,
+        "app_to_motion": 10.335
+      },
+      "runs": [
+        {
+          "config": "lite",
+          "session": "bootlab-teto-lite-20261217-162234",
+          "env_ok": true,
+          "launch": 9.942,
+          "audio": 13.48,
+          "present": 17.302,
+          "motion": 20.277,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.335,
+          "app_to_present": 7.36,
+          "app_to_audio": 3.538
+        },
+        {
+          "config": "lite",
+          "session": "bootlab-teto-lite-20261217-162642",
+          "env_ok": true,
+          "launch": 9.632,
+          "audio": 13.13,
+          "present": 17.531,
+          "motion": 20.073,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.441,
+          "app_to_present": 7.899,
+          "app_to_audio": 3.498
+        },
+        {
+          "config": "lite",
+          "session": "bootlab-teto-lite-20261217-162943",
+          "env_ok": true,
+          "launch": 9.696,
+          "audio": 13.37,
+          "present": 17.42,
+          "motion": 20.001,
+          "focused": true,
+          "crash": false,
+          "app_to_motion": 10.305,
+          "app_to_present": 7.724,
+          "app_to_audio": 3.674
+        }
+      ]
+    }
+  },
+  "loopback": {
+    "scope": {
+      "tls": "TLSv1.3",
+      "seconds": 7.0,
+      "config": {
+        "width": 2244,
+        "height": 1008,
+        "fps": 144,
+        "codec": "hevc",
+        "audio": true,
+        "scope": true,
+        "focus": false
+      },
+      "frames": 1002,
+      "keyframes": 1,
+      "pcm_blocks": 329,
+      "reconnect": {
+        "frames": 1006,
+        "keyframes": 1,
+        "pcm_blocks": 325
+      },
+      "target": "whpxscope",
+      "exe_sha256": "453c74e5bfe6e0793e0821ffb711b1f6accafdca7a4776c4997482fcac7ec659",
+      "stream_dll_sha256": "d1af1fc1ac47177fe00b20f737d390b68d6b9cc596c5f1393358c03f25781ae0",
+      "touches": 0,
+      "session": "stream-whpxscope-20261217-162358",
+      "display": {
+        "hz": 239.96883,
+        "physical": [
+          2248,
+          1008
+        ],
+        "logical": [
+          2244,
+          1008
+        ],
+        "pad_x": 2
+      },
+      "host_seconds": {
+        "session": 0.0036,
+        "image_checked": 0.7762,
+        "qemu_start": 0.8179,
+        "grub_accepted": 2.2789,
+        "android_signal": 8.4166,
+        "adb_ready": 8.5217,
+        "boot_completed": 8.5687,
+        "guest_checked": 8.941,
+        "display_checked": 9.4022,
+        "graphics_checked": 9.4402,
+        "input_ready": 10.1485,
+        "server_listening": 10.1512,
+        "first_nonzero_pcm_sent": 10.3356,
+        "first_video_sent": 10.3758
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.031884
+        ],
+        "zygote": [
+          2.873885
+        ],
+        "sigabrt": null,
+        "boot": 5.825343,
+        "egl": 2.882758,
+        "allocator": 2.925054,
+        "bootanim": [],
+        "named_services": 78,
+        "clean": true
+      }
+    },
+    "scope120": {
+      "tls": "TLSv1.3",
+      "seconds": 6.0,
+      "config": {
+        "width": 2244,
+        "height": 1008,
+        "fps": 120,
+        "codec": "hevc",
+        "audio": true,
+        "scope": true,
+        "focus": false
+      },
+      "frames": 716,
+      "keyframes": 1,
+      "pcm_blocks": 279,
+      "target": "whpxscope",
+      "exe_sha256": "453c74e5bfe6e0793e0821ffb711b1f6accafdca7a4776c4997482fcac7ec659",
+      "stream_dll_sha256": "d1af1fc1ac47177fe00b20f737d390b68d6b9cc596c5f1393358c03f25781ae0",
+      "touches": 0,
+      "session": "stream-whpxscope-20261217-163111",
+      "display": {
+        "hz": 119.948074,
+        "physical": [
+          2248,
+          1008
+        ],
+        "logical": [
+          2244,
+          1008
+        ],
+        "pad_x": 2
+      },
+      "host_seconds": {
+        "session": 0.0038,
+        "image_checked": 0.7777,
+        "qemu_start": 0.9277,
+        "grub_accepted": 2.3878,
+        "android_signal": 8.6166,
+        "adb_ready": 8.7203,
+        "boot_completed": 8.7655,
+        "guest_checked": 9.0923,
+        "display_checked": 9.6528,
+        "graphics_checked": 9.6902,
+        "input_ready": 10.4279,
+        "server_listening": 10.4305,
+        "first_nonzero_pcm_sent": 10.8508,
+        "first_video_sent": 10.8759
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.041952
+        ],
+        "zygote": [
+          2.884788
+        ],
+        "sigabrt": null,
+        "boot": 5.954531,
+        "egl": 2.894814,
+        "allocator": 2.940416,
+        "bootanim": [],
+        "named_services": 78,
+        "clean": true
+      }
+    },
+    "scope75": {
+      "tls": "TLSv1.3",
+      "seconds": 6.0,
+      "config": {
+        "width": 1496,
+        "height": 672,
+        "fps": 120,
+        "codec": "hevc",
+        "audio": true,
+        "scope": true,
+        "focus": false
+      },
+      "frames": 718,
+      "keyframes": 1,
+      "pcm_blocks": 272,
+      "target": "whpxscope",
+      "exe_sha256": "453c74e5bfe6e0793e0821ffb711b1f6accafdca7a4776c4997482fcac7ec659",
+      "stream_dll_sha256": "d1af1fc1ac47177fe00b20f737d390b68d6b9cc596c5f1393358c03f25781ae0",
+      "touches": 0,
+      "session": "stream-whpxscope-20261217-163144",
+      "display": {
+        "hz": 74.99973,
+        "physical": [
+          1496,
+          672
+        ],
+        "logical": [
+          1496,
+          672
+        ],
+        "pad_x": 0
+      },
+      "host_seconds": {
+        "session": 0.0036,
+        "image_checked": 0.7755,
+        "qemu_start": 0.9295,
+        "grub_accepted": 2.3544,
+        "android_signal": 8.5668,
+        "adb_ready": 8.6661,
+        "boot_completed": 8.7092,
+        "guest_checked": 9.053,
+        "display_checked": 9.1876,
+        "graphics_checked": 9.2333,
+        "input_ready": 9.94,
+        "server_listening": 9.9429,
+        "first_nonzero_pcm_sent": 10.3421,
+        "first_video_sent": 10.3645
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.074808
+        ],
+        "zygote": [
+          2.918544
+        ],
+        "sigabrt": null,
+        "boot": 5.854587,
+        "egl": 2.932112,
+        "allocator": 2.974467,
+        "bootanim": [],
+        "named_services": 78,
+        "clean": true
+      }
+    },
+    "offline": {
+      "tls": "TLSv1.3",
+      "seconds": 18.0,
+      "config": {
+        "width": 2244,
+        "height": 1008,
+        "fps": 144,
+        "codec": "hevc",
+        "audio": true,
+        "scope": false,
+        "focus": true
+      },
+      "frames": 2585,
+      "keyframes": 1,
+      "pcm_blocks": 805,
+      "target": "whpx",
+      "exe_sha256": "453c74e5bfe6e0793e0821ffb711b1f6accafdca7a4776c4997482fcac7ec659",
+      "stream_dll_sha256": "d1af1fc1ac47177fe00b20f737d390b68d6b9cc596c5f1393358c03f25781ae0",
+      "touches": 0,
+      "session": "stream-whpx-20261217-162439",
+      "display": {
+        "hz": 239.96883,
+        "physical": [
+          2248,
+          1008
+        ],
+        "logical": [
+          2244,
+          1008
+        ],
+        "pad_x": 2
+      },
+      "host_seconds": {
+        "session": 0.0036,
+        "image_checked": 0.7769,
+        "qemu_start": 0.8196,
+        "grub_accepted": 2.2856,
+        "android_signal": 8.4991,
+        "adb_ready": 8.5925,
+        "boot_completed": 8.6673,
+        "guest_checked": 9.0163,
+        "display_checked": 9.4646,
+        "graphics_checked": 9.5024,
+        "am_start": 9.6496,
+        "input_ready": 9.9472,
+        "server_listening": 9.9496,
+        "first_video_sent": 10.3965,
+        "first_nonzero_pcm_sent": 13.3478,
+        "game_present_observed": 17.4108
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.094537
+        ],
+        "zygote": [
+          2.928696
+        ],
+        "sigabrt": null,
+        "boot": 5.920686,
+        "egl": 2.940455,
+        "allocator": 2.984131,
+        "bootanim": [],
+        "named_services": 78,
+        "clean": true
+      }
+    },
+    "internet": {
+      "tls": "TLSv1.3",
+      "seconds": 24.0,
+      "config": {
+        "width": 2244,
+        "height": 1008,
+        "fps": 144,
+        "codec": "hevc",
+        "audio": true,
+        "scope": false,
+        "focus": true
+      },
+      "frames": 2810,
+      "keyframes": 1,
+      "pcm_blocks": 1041,
+      "target": "whpx",
+      "session": "stream-whpx-20261217-162538",
+      "focus": true,
+      "yellow_ratio": 0.6516,
+      "exe_sha256": "453c74e5bfe6e0793e0821ffb711b1f6accafdca7a4776c4997482fcac7ec659",
+      "host_seconds": {
+        "session": 0.0036,
+        "image_checked": 0.7818,
+        "qemu_start": 0.8233,
+        "grub_accepted": 2.2873,
+        "android_signal": 8.5904,
+        "adb_ready": 8.692,
+        "boot_completed": 8.745,
+        "guest_checked": 9.0777,
+        "display_checked": 9.5357,
+        "graphics_checked": 9.5796,
+        "clock_synced": 9.6543,
+        "network_enabled": 9.7769,
+        "network_validated": 10.141,
+        "am_start": 10.2814,
+        "input_ready": 10.6123,
+        "server_listening": 10.6147,
+        "first_video_sent": 10.8652,
+        "first_nonzero_pcm_sent": 14.2171,
+        "game_present_observed": 18.5011,
+        "menu_estimate": 26.6277,
+        "menu_five_samples": 30.631
+      },
+      "touches": 0,
+      "display": {
+        "hz": 239.96883,
+        "physical": [
+          2248,
+          1008
+        ],
+        "logical": [
+          2244,
+          1008
+        ],
+        "pad_x": 2
+      },
+      "guest_s": {
+        "surfaceflinger": [
+          3.090163
+        ],
+        "zygote": [
+          2.919207
+        ],
+        "sigabrt": null,
+        "boot": 5.961499,
+        "egl": 2.927879,
+        "allocator": 2.971566,
+        "bootanim": [],
+        "named_services": 79,
+        "clean": true
+      }
+    }
+  },
+  "local_sha256": {
+    "dist/PixelStream.apk": "62b922e1ee80139f02b45f681d51dea9011665e4cecda5911afb7f452ca78851",
+    "dist/PixelStream/PixelStream.exe": "453c74e5bfe6e0793e0821ffb711b1f6accafdca7a4776c4997482fcac7ec659",
+    ".local/stream/home.apk": "160329c2eafbeb10571ccb579d32339e9ecf57592011d3f116d3db71ee93006c",
+    ".local/bin/stream.dll": "d1af1fc1ac47177fe00b20f737d390b68d6b9cc596c5f1393358c03f25781ae0",
+    ".local/bliss/qemu/qemu-system-x86_64.exe": "eb707cb52de285593b7c40f86276564520e238b492844e5ddd93b8b569f4240c",
+    ".local/stream/PixelStream-backup-20261217-162332/PixelStream.exe": "79351a137b6a0886e7082c080600fb86b984e8caf74c09d0f06afc8a157c2ff1"
+  },
+  "original_profile_sha256_match": true
+}

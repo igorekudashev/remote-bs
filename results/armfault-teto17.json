@@ -1,0 +1,23 @@
+{
+  "image": "teto17",
+  "package": "dev.local.armfault",
+  "cases": [
+    {
+      "case": "raise(SIGTRAP)",
+      "diagnostic_opcode": null,
+      "returned": false,
+      "fatal_signal": "SIGTRAP",
+      "signal_code": -1
+    },
+    {
+      "case": "AArch64 BRK #1",
+      "diagnostic_opcode": null,
+      "returned": false,
+      "fatal_signal": "SIGTRAP",
+      "signal_code": 1
+    }
+  ],
+  "abi": "primaryCpuAbi=arm64-v8a",
+  "bridge": "libberberis_arm64.so",
+  "build": "userdebug"
+}

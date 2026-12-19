@@ -1,0 +1,518 @@
+{
+  "image": "bliss15",
+  "gpu_mode": "virtio",
+  "vulkan_requested": null,
+  "intent": "MAIN/LAUNCHER",
+  "runs": [
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 470\r\nComplete",
+      "samples": [
+        {
+          "seconds": 0.516,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 0.922,
+          "pid": "3254",
+          "focused": false
+        },
+        {
+          "seconds": 1.312,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 1.719,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 2.109,
+          "pid": "3259",
+          "focused": false
+        },
+        {
+          "seconds": 2.531,
+          "pid": "",
+          "focused": false
+        }
+      ],
+      "present_windows": [],
+      "last_state": "process_absent",
+      "last_exit": "process=com.supercell.brawlstars reason=2 (SIGNALED) subreason=3 (TOO MANY EMPTY PROCS) status=11",
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 30,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 437,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 462,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 22,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 270,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 282,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 20,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 265,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 276,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 28,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 241,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 255,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 19,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 217,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 229,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 14,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 219,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 230,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 30,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 242,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 253,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 34,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 245,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 256,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 21,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 226,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 239,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 22,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 228,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 239,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 25,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 220,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 231,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 14,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 212,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 224,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 20,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 224,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 235,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 30,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        }
+      ]
+    },
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: UNKNOWN (0)\r\nActivity: com.supercell.brawlstars/.GameApp\r\nWaitTime: 362\r\nComplete",
+      "samples": [
+        {
+          "seconds": 0.422,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 0.813,
+          "pid": "3990",
+          "focused": false
+        },
+        {
+          "seconds": 1.219,
+          "pid": "4070",
+          "focused": false
+        },
+        {
+          "seconds": 1.625,
+          "pid": "",
+          "focused": false
+        },
+        {
+          "seconds": 2.016,
+          "pid": "",
+          "focused": false
+        }
+      ],
+      "present_windows": [],
+      "last_state": "process_absent",
+      "last_exit": "process=com.supercell.brawlstars reason=2 (SIGNALED) subreason=3 (TOO MANY EMPTY PROCS) status=11",
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 21,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 347,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 359,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 15,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 274,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 286,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 23,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 230,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 241,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 28,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 228,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 238,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 13,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 229,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 240,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 20,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 213,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 225,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 16,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 214,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 224,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 19,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 220,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 234,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 15,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 209,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 220,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 28,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 223,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 234,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 19,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 212,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 226,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 16,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        },
+        {
+          "ms": 252,
+          "event": "Fatal signal SIGSEGV SEGV_MAPERR"
+        },
+        {
+          "ms": 267,
+          "event": "am_proc_died"
+        },
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 20,
+          "event": "Initialized Houdini 12.0.0a_z.38818.m"
+        }
+      ]
+    }
+  ],
+  "device": {
+    "android": "12",
+    "api": "32",
+    "build_type": "user",
+    "build_tags": "release-keys",
+    "play_store": "package:com.android.vending",
+    "page_bytes": "4096",
+    "abis": "x86_64,arm64-v8a,x86,armeabi-v7a,armeabi",
+    "bridge": "libhoudini.so",
+    "translation": "",
+    "gles": "GLES: Mesa, llvmpipe (LLVM 16.0.6, 256 bits), OpenGL ES 3.2 Mesa 24.0.8",
+    "vulkan": "",
+    "features": "feature:android.hardware.touchscreen.multitouch\r\nfeature:android.hardware.touchscreen.multitouch.distinct\r\nfeature:android.hardware.touchscreen.multitouch.jazzhand\r\nfeature:android.hardware.vulkan.compute\r\nfeature:android.hardware.vulkan.level=1\r\nfeature:android.hardware.vulkan.version=4198400\r\nfeature:android.software.vulkan.deqp.level=132449025",
+    "display": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4632256312697818880\", 1280 x 800, modeId 1, defaultModeId 1, supportedModes [{id=1, width=1280, height=800, fps=74.99385, alternativeRefreshRates=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 160, 101.6 x 101.6 dpi, appVsyncOff 2000000, presDeadline 13334426, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x40491492daea0f}, deviceProductInfo DeviceProductInfo{name=QEMU Monitor, manufacturerPnpId=RHT, productId=4660, modelYear=null, manufactureDate=ManufactureDate{week=42, year=2014}, connectionToSinkType=0}, state ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, FLAG_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS}",
+    "pixels": "Physical size: 1280x800\r\nPhysical density: 160",
+    "network": "Active default network: 100"
+  },
+  "installation": "Success",
+  "package": "primaryCpuAbi=arm64-v8a\r\n    versionCode=70888 minSdk=32 targetSdk=36\r\n    splits=[base, config.arm64_v8a, config.en, config.ru, config.xhdpi, install_time_asset_pack]"
+}

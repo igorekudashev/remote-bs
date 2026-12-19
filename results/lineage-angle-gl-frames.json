@@ -1,0 +1,10 @@
+[
+  {
+    "observation": "1",
+    "layer": "2481bf7 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+    "anr_in_log": true,
+    "gaps": 3,
+    "windows": 38,
+    "continuous_window": null
+  }
+]

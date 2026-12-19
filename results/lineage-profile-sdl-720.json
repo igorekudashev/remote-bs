@@ -1,0 +1,354 @@
+{
+  "virgl": true,
+  "variant": "sdl",
+  "height": 720,
+  "runs": [
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.supercell.brawlstars/.GameApp\r\nTotalTime: 6877\r\nWaitTime: 6922\r\nComplete",
+      "samples": [
+        {
+          "seconds": 7.391,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 9.672,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 12.031,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 14.547,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 16.828,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 18.891,
+          "pid": "2172",
+          "focused": false
+        },
+        {
+          "seconds": 21.453,
+          "pid": "2172",
+          "focused": false
+        },
+        {
+          "seconds": 23.547,
+          "pid": "2172",
+          "focused": false
+        },
+        {
+          "seconds": 25.641,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 27.625,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 29.625,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 31.625,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 33.656,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 35.703,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 37.688,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 39.703,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 41.703,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 43.766,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 45.797,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 47.875,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 50.375,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 52.5,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 54.672,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 56.734,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 58.75,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 60.813,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 62.828,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 64.828,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 66.813,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 68.859,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 70.875,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 72.891,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 75.047,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 77.141,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 79.188,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 81.188,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 83.219,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 85.203,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 87.234,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 89.219,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 91.203,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 93.172,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 95.203,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 97.156,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 99.109,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 101.063,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 103.047,
+          "pid": "2172",
+          "focused": true
+        },
+        {
+          "seconds": 105.063,
+          "pid": "2172",
+          "focused": true
+        }
+      ],
+      "present_windows": [
+        {
+          "seconds": 12.031,
+          "layer": "23226f0 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+          "presents": 63,
+          "span_s": 1.298,
+          "fps": 47.78,
+          "p50_ms": 15.4899,
+          "p90_ms": 39.7878,
+          "p95_ms": 40.8014,
+          "p99_ms": 53.4246,
+          "max_ms": 53.4246
+        },
+        {
+          "seconds": 14.547,
+          "layer": "23226f0 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+          "presents": 56,
+          "span_s": 1.898,
+          "fps": 28.98,
+          "p50_ms": 16.5926,
+          "p90_ms": 40.8014,
+          "p95_ms": 65.8073,
+          "p99_ms": 748.2738,
+          "max_ms": 748.2738
+        },
+        {
+          "seconds": 16.828,
+          "layer": "23226f0 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+          "presents": 54,
+          "span_s": 1.844,
+          "fps": 28.75,
+          "p50_ms": 16.5926,
+          "p90_ms": 39.7878,
+          "p95_ms": 65.8073,
+          "p99_ms": 748.2738,
+          "max_ms": 748.2738
+        },
+        {
+          "seconds": 18.891,
+          "layer": "23226f0 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+          "presents": 33,
+          "span_s": 1.426,
+          "fps": 22.44,
+          "p50_ms": 16.2918,
+          "p90_ms": 51.1657,
+          "p95_ms": 68.6548,
+          "p99_ms": 748.2738,
+          "max_ms": 748.2738
+        },
+        {
+          "seconds": 21.453,
+          "layer": "23226f0 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+          "presents": 16,
+          "span_s": 1.031,
+          "fps": 14.55,
+          "p50_ms": 16.5926,
+          "p90_ms": 51.1657,
+          "p95_ms": 748.2738,
+          "p99_ms": 748.2738,
+          "max_ms": 748.2738
+        },
+        {
+          "seconds": 23.547,
+          "layer": "23226f0 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#115",
+          "presents": 15,
+          "span_s": 1.014,
+          "fps": 13.81,
+          "p50_ms": 16.2918,
+          "p90_ms": 51.1657,
+          "p95_ms": 748.2738,
+          "p99_ms": 748.2738,
+          "max_ms": 748.2738
+        }
+      ],
+      "last_exit": null,
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        }
+      ],
+      "last_state": "alive_needs_visual_check"
+    }
+  ],
+  "device": {
+    "android": "17",
+    "api": "37",
+    "build_type": "user",
+    "build_tags": "test-keys",
+    "play_store": "",
+    "page_bytes": "4096",
+    "abis": "arm64-v8a",
+    "bridge": "0",
+    "translation": "",
+    "gles": "GLES: Mesa, virgl (NVIDIA GeForce RTX 4080/PCIe/SSE2), OpenGL ES 3.2 Mesa 26.2.3",
+    "vulkan": "\"apiVersion\" : 4210688.0,",
+    "features": "feature:android.hardware.touchscreen.multitouch\r\nfeature:android.hardware.touchscreen.multitouch.distinct\r\nfeature:android.hardware.touchscreen.multitouch.jazzhand",
+    "display": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4632256312697818880\", 1280 x 720, modeId 1, renderFrameRate 74.99844, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [74.99844], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1280, height=720, fps=74.99844, vsync=74.99844, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=5120, height=2160, fps=50.0, vsync=50.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=4096, height=2160, fps=50.0, vsync=50.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=4, parentModeId=-1, sfModeId=3, flags=, width=3840, height=2160, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=5, parentModeId=-1, sfModeId=4, flags=, width=3840, height=2160, fps=59.940105, vsync=59.940105, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=6, parentModeId=-1, sfModeId=5, flags=, width=3840, height=2160, fps=50.0, vsync=50.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=7, parentModeId=-1, sfModeId=6, flags=, width=1920, height=1440, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=8, parentModeId=-1, sfModeId=7, flags=, width=2560, height=1080, fps=50.0, vsync=50.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=9, parentModeId=-1, sfModeId=8, flags=, width=1856, height=1392, fps=59.995186, vsync=59.995186, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=10, parentModeId=-1, sfModeId=9, flags=, width=1792, height=1344, fps=59.99979, vsync=59.99979, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=11, parentModeId=-1, sfModeId=10, flags=, width=2048, height=1152, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=12, parentModeId=-1, sfModeId=11, flags=, width=1920, height=1200, fps=59.884605, vsync=59.884605, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=13, parentModeId=-1, sfModeId=12, flags=, width=1920, height=1080, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=14, parentModeId=-1, sfModeId=13, flags=, width=1920, height=1080, fps=50.0, vsync=50.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=15, parentModeId=-1, sfModeId=14, flags=, width=1600, height=1200, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=16, parentModeId=-1, sfModeId=15, flags=, width=1680, height=1050, fps=59.954258, vsync=59.954258, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=17, parentModeId=-1, sfModeId=16, flags=, width=1400, height=1050, fps=59.978443, vsync=59.978443, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=18, parentModeId=-1, sfModeId=17, flags=, width=1280, height=1024, fps=60.01974, vsync=60.01974, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=19, parentModeId=-1, sfModeId=18, flags=, width=1440, height=900, fps=59.88745, vsync=59.88745, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=20, parentModeId=-1, sfModeId=19, flags=, width=1280, height=960, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=21, parentModeId=-1, sfModeId=20, flags=, width=1360, height=768, fps=60.015163, vsync=60.015163, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=22, parentModeId=-1, sfModeId=21, flags=, width=1280, height=768, fps=59.870228, vsync=59.870228, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=23, parentModeId=-1, sfModeId=22, flags=, width=1024, height=768, fps=60.00384, vsync=60.00384, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=24, parentModeId=-1, sfModeId=23, flags=, width=800, height=600, fps=60.316544, vsync=60.316544, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=25, parentModeId=-1, sfModeId=24, flags=, width=640, height=480, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=26, parentModeId=-1, sfModeId=25, flags=, width=640, height=480, fps=59.94048, vsync=59.94048, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 160, 100.03693 x 100.48351 dpi, appVsyncOff 2000000, presDeadline 13333610, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=4632256312697818880, port=0}, deviceProductInfo DeviceProductInfo{name=QEMU Monitor, manufacturerPnpId=RHT, productId=4660, modelYear=null, manufactureDate=ManufactureDate{week=42, year=2014}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{type=2, displayWidth=1280, displayHeight=720, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}",
+    "pixels": "Physical size: 1280x720\r\nPhysical density: 160",
+    "network": "Active default network: 100"
+  },
+  "graphics": "mesa\r\nvirtio",
+  "package": "primaryCpuAbi=arm64-v8a\r\n    versionCode=70888 minSdk=32 targetSdk=36\r\n    splits=[base, config.arm64_v8a, config.ru, config.xxhdpi, install_time_asset_pack]",
+  "graphics_error": "No continuous SurfaceFlinger presentation timestamps"
+}

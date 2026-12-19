@@ -1,0 +1,55 @@
+{
+  "session": "stream-scope-20261217-075515",
+  "mode": {
+    "source": [
+      1008,
+      2244
+    ],
+    "output": [
+      1496,
+      672
+    ],
+    "turn": 1,
+    "fps": 120,
+    "mbps": 18,
+    "codec": "hevc",
+    "audio": true,
+    "window": 4,
+    "scope": true
+  },
+  "sessions": [
+    {
+      "intervals": 13,
+      "warmup_intervals": 2,
+      "seconds": 11.004,
+      "touches_total": 0,
+      "encoded": 1313,
+      "capture_fps": 119.96,
+      "encode_fps": 119.32,
+      "skipped": 1,
+      "paced": 6,
+      "video_mbps": 6.996,
+      "pcm_bytes": 2109488,
+      "nonzero_pcm_blocks": 1021,
+      "encode_ms": {
+        "first_quarter_p50": 2.102,
+        "last_quarter_p50": 1.968,
+        "median_p50": 2.088,
+        "median_p95": 2.577,
+        "worst_p99": 6.2049
+      },
+      "send_to_ack_ms": {
+        "first_quarter_p50": 9.712,
+        "last_quarter_p50": 9.736,
+        "median_p50": 9.672,
+        "median_p95": 15.724,
+        "worst_p99": 26.5117
+      },
+      "peak_in_flight_samples": 2,
+      "tcp_retransmit_bytes_total": 0,
+      "median_cpu": 8,
+      "median_gpu": 23
+    }
+  ],
+  "bridge_restarts": 0
+}

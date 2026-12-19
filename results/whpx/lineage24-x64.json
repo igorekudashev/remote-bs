@@ -1,0 +1,856 @@
+{
+  "image": "lineage24-x64",
+  "gpu_mode": "sdl",
+  "vulkan_requested": null,
+  "intent": "MAIN/LAUNCHER",
+  "runs": [
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.supercell.brawlstars/.GameApp\r\nTotalTime: 2074\r\nWaitTime: 2075\r\nComplete",
+      "samples": [
+        {
+          "seconds": 2.172,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 2.828,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 3.281,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 3.734,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 4.234,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 5.406,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 6.391,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 7.516,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 8.5,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 9.625,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 10.609,
+          "pid": "2283",
+          "focused": true
+        },
+        {
+          "seconds": 11.734,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 12.703,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 13.813,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 14.781,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 15.891,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 16.875,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 17.969,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 18.938,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 20.031,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 21.141,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 22.109,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 23.203,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 24.188,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 25.281,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 26.25,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 27.344,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 28.328,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 29.422,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 30.391,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 31.5,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 32.469,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 33.563,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 34.547,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 35.656,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 36.625,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 37.75,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 38.719,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 39.813,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 40.781,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 41.906,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 42.875,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 43.969,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 44.953,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 46.047,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 47.156,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 48.125,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 49.234,
+          "pid": "2283",
+          "focused": false
+        },
+        {
+          "seconds": 50.219,
+          "pid": "2283",
+          "focused": false
+        }
+      ],
+      "present_windows": [
+        {
+          "seconds": 8.5,
+          "layer": "dd30776 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#117",
+          "presents": 11,
+          "span_s": 0.428,
+          "fps": 23.35,
+          "p50_ms": 13.9331,
+          "p90_ms": 27.1666,
+          "p95_ms": 280.0896,
+          "p99_ms": 280.0896,
+          "max_ms": 280.0896
+        },
+        {
+          "seconds": 10.609,
+          "layer": "dd30776 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#117",
+          "presents": 61,
+          "span_s": 1.255,
+          "fps": 47.81,
+          "p50_ms": 13.9758,
+          "p90_ms": 26.2349,
+          "p95_ms": 34.1946,
+          "p99_ms": 176.491,
+          "max_ms": 176.491
+        }
+      ],
+      "last_exit": null,
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 321,
+          "event": "Initialized Berberis (aarch64)"
+        }
+      ],
+      "last_state": "alive_needs_visual_check",
+      "screen_sha256": "b40b4276625854c61fbd2fa975ffa8ea9a78ec93bc0ed2f6b339875243d98f75"
+    },
+    {
+      "am_start": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.supercell.brawlstars/.GameApp }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.supercell.brawlstars/.GameApp\r\nTotalTime: 1775\r\nWaitTime: 1777\r\nComplete",
+      "samples": [
+        {
+          "seconds": 1.844,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 2.266,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 2.875,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 3.313,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 3.75,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 4.282,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 4.86,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 5.297,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 6.266,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 7.391,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 8.375,
+          "pid": "3717",
+          "focused": true
+        },
+        {
+          "seconds": 9.485,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 10.485,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 11.578,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 12.563,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 13.703,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 14.672,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 15.782,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 16.766,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 17.86,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 18.828,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 19.938,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 20.907,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 22.0,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 23.094,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 24.063,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 25.157,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 26.141,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 27.25,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 28.219,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 29.36,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 30.328,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 31.422,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 32.407,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 33.5,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 34.485,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 35.578,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 36.547,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 37.657,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 38.625,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 39.719,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 40.688,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 41.797,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 42.766,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 43.86,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 44.828,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 45.938,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 46.907,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 48.0,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 49.11,
+          "pid": "3717",
+          "focused": false
+        },
+        {
+          "seconds": 50.078,
+          "pid": "3717",
+          "focused": false
+        }
+      ],
+      "present_windows": [
+        {
+          "seconds": 8.375,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 52,
+          "span_s": 5.563,
+          "fps": 9.17,
+          "p50_ms": 16.6157,
+          "p90_ms": 426.9218,
+          "p95_ms": 532.014,
+          "p99_ms": 720.0151,
+          "max_ms": 720.0151
+        },
+        {
+          "seconds": 10.485,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 24,
+          "span_s": 0.452,
+          "fps": 50.9,
+          "p50_ms": 15.7826,
+          "p90_ms": 29.0764,
+          "p95_ms": 35.2937,
+          "p99_ms": 92.2483,
+          "max_ms": 92.2483
+        },
+        {
+          "seconds": 12.563,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 14.672,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 16.766,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 18.828,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 20.907,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 22.0,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 24.063,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 26.141,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 28.219,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 30.328,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 32.407,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 34.485,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 36.547,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 38.625,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 40.688,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 42.766,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 44.828,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 46.907,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 48.0,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        },
+        {
+          "seconds": 50.078,
+          "layer": "69321e4 SurfaceView[com.supercell.brawlstars/com.supercell.brawlstars.GameApp](BLAST)#161",
+          "presents": 6,
+          "span_s": 0.082,
+          "fps": 60.9,
+          "p50_ms": 13.6533,
+          "p90_ms": 29.0764,
+          "p95_ms": 29.0764,
+          "p99_ms": 29.0764,
+          "max_ms": 29.0764
+        }
+      ],
+      "last_exit": null,
+      "events": [
+        {
+          "ms": 0,
+          "event": "am_proc_start"
+        },
+        {
+          "ms": 73,
+          "event": "Initialized Berberis (aarch64)"
+        }
+      ],
+      "last_state": "alive_needs_visual_check",
+      "screen_sha256": "b40b4276625854c61fbd2fa975ffa8ea9a78ec93bc0ed2f6b339875243d98f75"
+    }
+  ],
+  "device": {
+    "android": "17",
+    "api": "37",
+    "build_type": "user",
+    "build_tags": "test-keys",
+    "play_store": "",
+    "page_bytes": "4096",
+    "abis": "x86_64,arm64-v8a",
+    "zygote": "zygote64",
+    "bridge": "libberberis_arm64.so",
+    "translation": "",
+    "gles": "GLES: Mesa, virgl (NVIDIA GeForce RTX 4080/PCIe/SSE2), OpenGL ES 3.2 Mesa 26.2.3",
+    "vulkan": "\"apiVersion\" : 4210688.0,",
+    "features": "feature:android.hardware.touchscreen.multitouch\r\nfeature:android.hardware.touchscreen.multitouch.distinct\r\nfeature:android.hardware.touchscreen.multitouch.jazzhand",
+    "display": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4632256312697818880\", 1280 x 720, modeId 1, renderFrameRate 74.99844, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [74.99844], defaultModeId 1, userPreferredModeId -1, ",
+    "pixels": "Physical size: 1280x720\r\nPhysical density: 160",
+    "network": "Active default network: 100"
+  },
+  "installation": "Success",
+  "package": "primaryCpuAbi=arm64-v8a\r\n    versionCode=70888 minSdk=32 targetSdk=36\r\n    splits=[base, config.arm64_v8a, config.ru, config.xxhdpi, install_time_asset_pack]"
+}

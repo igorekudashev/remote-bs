@@ -1,0 +1,34 @@
+{
+  "apkm_sha256": "ffa84d5a044db9aa64cc9bffec0054526956e60bc5f324512108a31f0a3adf16",
+  "signer_sha256": "731a29e80b7ca89c7e9b39d381821ee8dccd1b0456782f788650945e7d60d8d3",
+  "files": {
+    "base.apk": {
+      "size": 58209837,
+      "sha256": "a5a8b65661bb7bb4502a788087b58dd05e02ce18741c873f59536e0004f221ef"
+    },
+    "split_config.arm64_v8a.apk": {
+      "size": 100930852,
+      "sha256": "b7c0d191efa972708f517586192bf68cc56ccae18b06a7c47c516883c0547737"
+    },
+    "split_config.ru.apk": {
+      "size": 69842,
+      "sha256": "672914424d819355692088a14985cc0b7b4620412b502e2f60da4647cadad2da"
+    },
+    "split_config.xxhdpi.apk": {
+      "size": 95938,
+      "sha256": "f0c3ec0d0d94ed7e567de8f8961331832185cb9e599e823eefbbd068ac9ef288"
+    },
+    "split_install_time_asset_pack.apk": {
+      "size": 1854795604,
+      "sha256": "cf060c5cea3299148dd86cc7e10be274ef32452edc88f775a24a177dd882b35f"
+    }
+  },
+  "manifest": [
+    "package: name='com.supercell.brawlstars' versionCode='70888' versionName='70.888' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "minSdkVersion:'32'",
+    "targetSdkVersion:'36'",
+    "launchable-activity: name='com.supercell.brawlstars.GameApp'  label='Brawl Stars' icon=''",
+    "uses-gl-es: '0x30000'"
+  ],
+  "aarch64_elf_count": 15
+}

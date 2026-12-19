@@ -1,0 +1,61 @@
+{
+  "session": "stream-armwide-20261217-081247",
+  "mode": {
+    "source": [
+      1496,
+      672
+    ],
+    "output": [
+      1496,
+      672
+    ],
+    "turn": 0,
+    "fps": 120,
+    "mbps": 12,
+    "codec": "hevc",
+    "audio": true,
+    "window": 4,
+    "scope": false
+  },
+  "sessions": [
+    {
+      "intervals": 185,
+      "warmup_intervals": 2,
+      "seconds": 183.006,
+      "touches_total": 60,
+      "encoded": 21951,
+      "capture_fps": 357.33,
+      "encode_fps": 119.95,
+      "skipped": 40,
+      "paced": 43401,
+      "video_mbps": 9.296,
+      "pcm_bytes": 34115584,
+      "nonzero_pcm_blocks": 234,
+      "encode_ms": {
+        "first_quarter_p50": 1.266,
+        "last_quarter_p50": 2.09,
+        "median_p50": 1.579,
+        "median_p95": 3.209,
+        "worst_p99": 9.9163
+      },
+      "send_to_ack_ms": {
+        "first_quarter_p50": 8.198,
+        "last_quarter_p50": 8.399,
+        "median_p50": 8.347,
+        "median_p95": 11.188,
+        "worst_p99": 67.9892
+      },
+      "peak_in_flight_samples": 2,
+      "tcp_retransmit_bytes_total": 58925,
+      "median_cpu": 10,
+      "median_gpu": 27,
+      "game_windows": 169,
+      "median_game_window_fps": 58.05,
+      "slowest_game_window_fps": 1.08,
+      "input_restarts": 0,
+      "input_discarded": 0
+    }
+  ],
+  "bridge_restarts": 0,
+  "offline_network_error_percent": 50
+}

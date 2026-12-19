@@ -1,0 +1,42 @@
+{
+  "apk": "native arm64-v8a only",
+  "log": [
+    "Vulkan createInstance=-3",
+    "AArch64 GLES OpenGL ES 3.2 Mesa 24.0.8 renderer=llvmpipe (LLVM 16.0.6, 256 bits) size=1280x800 setFrameRate=0",
+    "swapCount=120 size=1280x800",
+    "swapCount=240 size=1280x800",
+    "swapCount=360 size=1280x800",
+    "swapCount=480 size=1280x800",
+    "swapCount=600 size=1280x800",
+    "swapCount=720 size=1280x800",
+    "swapCount=840 size=1280x800",
+    "swapCount=960 size=1280x800",
+    "swapCount=1080 size=1280x800",
+    "swapCount=1200 size=1280x800",
+    "swapCount=1320 size=1280x800",
+    "swapCount=1440 size=1280x800",
+    "swapCount=1560 size=1280x800"
+  ],
+  "timestats": [
+    {
+      "layerName": "dev.local.armprobe/android.app.NativeActivity#0",
+      "totalFrames": "1336",
+      "droppedFrames": "0",
+      "lateAcquireFrames": "0",
+      "averageFPS": "90.167"
+    }
+  ],
+  "latency": {
+    "dev.local.armprobe/android.app.NativeActivity#0": {
+      "presents": 1334,
+      "span_s": 15.44,
+      "fps": 86.34,
+      "p50_ms": 12.9903,
+      "p90_ms": 14.1497,
+      "p95_ms": 14.4064,
+      "p99_ms": 15.0693,
+      "max_ms": 15.7516,
+      "poll_gaps": 0
+    }
+  }
+}

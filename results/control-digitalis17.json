@@ -1,0 +1,39 @@
+{
+  "apk": "native arm64-v8a only",
+  "log": [
+    "Vulkan enumerate status=0 count=1",
+    "Vulkan 1.3 Goldfish GFXStream (NVIDIA GeForce RTX 4080)",
+    "AArch64 GLES OpenGL ES 3.1 (4.5.0 NVIDIA 581.42) renderer=Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 4080/PCIe/SSE2) size=2244x1008 setFrameRate=0",
+    "swapCount=120 size=2244x1008",
+    "swapCount=240 size=2244x1008",
+    "swapCount=360 size=2244x1008",
+    "swapCount=480 size=2244x1008",
+    "swapCount=600 size=2244x1008",
+    "swapCount=720 size=2244x1008",
+    "swapCount=840 size=2244x1008",
+    "swapCount=960 size=2244x1008",
+    "swapCount=1080 size=2244x1008"
+  ],
+  "timestats": [
+    {
+      "layerName": "VRI-dev.local.armprobe/android.app.NativeActivity#102",
+      "totalFrames": "785",
+      "droppedFrames": "0",
+      "lateAcquireFrames": "0",
+      "averageFPS": "61.899"
+    }
+  ],
+  "latency": {
+    "VRI-dev.local.armprobe/android.app.NativeActivity#102": {
+      "presents": 829,
+      "span_s": 13.459,
+      "fps": 61.52,
+      "p50_ms": 16.6037,
+      "p90_ms": 18.3346,
+      "p95_ms": 19.2526,
+      "p99_ms": 20.8635,
+      "max_ms": 24.2072,
+      "poll_gaps": 0
+    }
+  }
+}
