@@ -52,6 +52,7 @@ class Mode:
     menu_changes: bool = False
     motion_ms: int = 0
     track_delivery: bool = False
+    native_frames: bool = False
 
     def config(self, *, focus=False):
         return json.dumps(dict(width=self.output[0], height=self.output[1], fps=self.fps,
@@ -346,12 +347,12 @@ class Server:
         measure = bool(self.probe and getattr(self.cap,"window_pid",None))
         enc = Encoder(mode.source, mode.output, mode.turn, mode.fps, mode.mbps, mode.codec,measure=measure)
         try:
-            motion=bool(mode.motion_ms and not measure and getattr(self.cap,"window_pid",None))
+            motion=bool((mode.motion_ms or mode.native_frames) and not measure and getattr(self.cap,"window_pid",None))
             if motion:
                 try:
                     enc.prepare_motion(mode.motion_ms)
                 except (AttributeError,RuntimeError) as error:
-                    print("Motion interpolation unavailable:",error,flush=True)
+                    print("GPU frame selection unavailable:",error,flush=True)
                     motion=False
             while not self.stop.is_set():
                 link = self.link
@@ -360,6 +361,7 @@ class Server:
                     continue
                 last = None
                 due = 0
+                deferred = False
                 pid = getattr(self.cap,"window_pid",None)
                 capture = enc.window(pid) if pid else self.cap.video()
                 compare=bool(pid and mode.changes)
@@ -405,17 +407,29 @@ class Server:
                         if changes:
                             stats.compared += 1
                         refresh=changes and (previous is None or now-previous>=.25)
-                        buf = enc.encode(pixels,key,changes=changes,refresh=refresh)
+                        # Only retry a repeat once, when an extra desktop
+                        # sample can still fit in this 120 Hz delivery slot.
+                        retry=(mode.native_frames and motion and not changes and not key
+                               and not deferred and now<=due+.0007)
+                        buf = enc.encode(pixels,key,changes=changes,refresh=refresh,retry=retry)
                         ms = (time.perf_counter()-now)*1000
                         if buf is None:
                             link.credit.release()
-                            link.status.unchanged.append(ms)
+                            if retry:
+                                deferred=True
+                                link.status.native_retries+=1
+                            else:
+                                link.status.unchanged.append(ms)
                             continue
+                        deferred=False
                         # Only advance the pacing clock on submission. After an unchanged
                         # image the very next desktop update can carry the game's new frame.
                         previous=now
                         sample=enc.motion_sample() if motion and not changes else None
-                        due = max(due + 1/mode.fps, now + (.85 if changes else .5)/mode.fps)
+                        if key and mode.native_frames and not changes:
+                            due = now + 1/mode.fps
+                        else:
+                            due = max(due + 1/mode.fps, now + (.85 if changes else .5)/mode.fps)
                         if measure:
                             self.probe.pixel(None, now, enc)
                         self.loop.call_soon_threadsafe(link.publish, buf, ms, key, now, sample, extra)

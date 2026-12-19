@@ -100,7 +100,7 @@ def verify(proc,seconds,offset,*,ack_delay_ms=0):
 
 
 def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,reconnect=False,performance_cores=False,
-          virgl_poll=False,motion=False,ack_delay_ms=0):
+          virgl_poll=False,motion=False,native_frames=False,ack_delay_ms=0):
     if not 0<=ack_delay_ms<=240 or ack_delay_ms and target!="whpxscope":
         raise ValueError("Delayed ACK test requires WHPX TouchScope with at most 240 ms delay")
     with socket.socket() as test:
@@ -115,6 +115,8 @@ def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,recon
         args.append("--virgl-poll")
     if motion:
         args.append("--motion")
+    if native_frames:
+        args.append("--native-frames")
     startup=sp.STARTUPINFO()
     startup.dwFlags|=sp.STARTF_USESHOWWINDOW
     startup.wShowWindow=sp.SW_HIDE
@@ -132,12 +134,14 @@ def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,recon
             data["reconnect"]={key:again[key] for key in ("frames","keyframes","pcm_blocks")}
         if proc.wait(timeout=100)!=0:
             raise RuntimeError("Bundled app failed to exit cleanly")
-    if motion and target=="whpxscope":
+    if (motion or native_frames) and target=="whpxscope":
         for sample in [data,again] if reconnect else [data]:
             if not any(r.get("motion_slots") for r in sample["host"]):
                 raise RuntimeError("The GPU motion path was not exercised")
             if any(r.get("motion_slots",0)!=r["encoded"] for r in sample["host"]):
                 raise RuntimeError("Motion and encoder sample counts differ")
+            if native_frames and any(r.get("interpolated",0) for r in sample["host"]):
+                raise RuntimeError("Generated frames in native mode")
     if virgl_poll:
         trace,=set(log.parent.glob(pattern))-prior
         states=[json.loads(line) for line in trace.read_text().splitlines()]
@@ -166,12 +170,14 @@ if __name__=="__main__":
     p.add_argument("--seconds",type=int,default=10)
     p.add_argument("--width",type=int,choices=(1496,2244,2992),default=1496)
     p.add_argument("--panel-hz",type=int,choices=(60,75,120,240),default=75)
-    p.add_argument("--cores",type=int,choices=(4,6,8),default=6)
+    p.add_argument("--cores",type=int,choices=(4,5,6,8),default=6)
     p.add_argument("--fps",type=int,choices=(30,60,90,120,144,180),default=120)
     p.add_argument("--reconnect",action="store_true")
     p.add_argument("--performance-cores",action="store_true")
     p.add_argument("--virgl-poll",action="store_true")
-    p.add_argument("--motion",action="store_true")
+    frames=p.add_mutually_exclusive_group()
+    frames.add_argument("--motion",action="store_true")
+    frames.add_argument("--native-frames",action="store_true")
     p.add_argument("--ack-delay-ms",type=int,default=0)
     p.add_argument("--rate",type=int,default=18)
     args=p.parse_args()
@@ -179,4 +185,4 @@ if __name__=="__main__":
         p.error("Duration outside [6,300]")
     check(args.target,args.seconds,args.width,args.panel_hz,args.rate,
           fps=args.fps,cores=args.cores,reconnect=args.reconnect,performance_cores=args.performance_cores,
-          virgl_poll=args.virgl_poll,motion=args.motion,ack_delay_ms=args.ack_delay_ms)
+          virgl_poll=args.virgl_poll,motion=args.motion,native_frames=args.native_frames,ack_delay_ms=args.ack_delay_ms)

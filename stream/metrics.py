@@ -55,6 +55,7 @@ class Stats:
         self.size = self.touches = self.keyframes = 0
         self.capture_restarts = 0
         self.delivery_extra = 0
+        self.native_retries = 0
         self.motion = []
         self.encode = []
         self.unchanged = []
@@ -69,7 +70,7 @@ class Stats:
             motion=dict(motion_slots=len(samples),source_changes=changes,interpolated=warps,
                         source_repeats=repeated,output_repeats=held,motion_hold_us=delay)
         return dict(seconds=round(elapsed, 3), captured=self.cap, encoded=len(self.encode),
-                    **motion,
+                    native_retries=self.native_retries, **motion,
                     capture_fps=round(self.cap/elapsed, 2), encode_fps=round(len(self.encode)/elapsed, 2),
                     skipped=self.skipped, paced=self.paced, seq_gaps=self.missing, encode_ms=quantiles(self.encode),
                     capture_restarts=self.capture_restarts, delivery_extra=self.delivery_extra,

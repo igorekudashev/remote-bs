@@ -118,13 +118,13 @@ class Encoder:
         finally:
             iterator.close()
 
-    def encode(self, pixels, idr=False, *, changes=False, refresh=False):
+    def encode(self, pixels, idr=False, *, changes=False, refresh=False, retry=False):
         if not self.handle:
             raise RuntimeError("Encoder closed")
         if pixels is None:
-            flags=int(idr) | (2 if changes else 0) | (4 if refresh else 0)
+            flags=int(idr) | (2 if changes else 0) | (4 if refresh else 0) | (8 if retry else 0)
             size=self.dll.encode_guest(self.handle,self.index,flags,self.out,len(self.out))
-            if size==0 and changes and not (idr or refresh):
+            if size==0 and (changes or retry) and not (idr or refresh):
                 return None
         else:
             view = c.c_char.from_buffer(pixels)

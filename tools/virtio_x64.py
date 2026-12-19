@@ -131,7 +131,7 @@ def drive(name, *, setup, stock, profile=None, panel_hz=75, size=(1280,720), sel
 
 def command(qmp_port, *, setup=False, stock=False, gpu="virtio", cores=6, profile=None,
             size=(1280,720), panel_hz=75, gate=None, pcm=None, stage=None):
-    if cores not in (4, 6, 8) or gpu not in ("sdl", "virtio"):
+    if cores not in (4, 5, 6, 8) or gpu not in ("sdl", "virtio"):
         raise ValueError("Invalid machine configuration")
     if profile not in (None,"prepare","play","temporary") or profile and (setup or stock or gpu!="sdl"):
         raise ValueError("Invalid x64 profile")

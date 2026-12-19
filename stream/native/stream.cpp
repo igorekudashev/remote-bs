@@ -160,8 +160,8 @@ EXPORT int encode_guest(Stream* stream,int frame,int flags,void* out,UINT cap) {
             if(flags&1) stream->motion->reset();
             stream->resampling=true;
             stream->sample();
-            stream->motion->render(stream->context.Get(),stream->texture.Get(),
-                stream->targetView.Get(),stream->ps.Get(),stream->delay);
+            if(!stream->motion->render(stream->context.Get(),stream->texture.Get(),
+                stream->targetView.Get(),stream->ps.Get(),stream->delay,(flags&8)!=0 && !(flags&1))) return 0;
         } else {
             stream->resampling=false;
             if(stream->motion) stream->motion->reset();

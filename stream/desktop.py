@@ -15,7 +15,7 @@ if not getattr(sys,"frozen",False):
     sys.path[:0]=[str(base/"tools"),str(base/".local/streamdeps"),str(base)]
 from sdk import ROOT, LOCAL
 from stream.pair import credentials, private
-from stream.runtime import supports_motion, whpx_profile
+from stream.runtime import core_choices, supports_motion, whpx_profile
 from stream.runtime import Settings, WIDE_WIDTHS, WIDE, GAMES, SCENES, WHPX, WHPX_WIDTHS, MOVE_RATES, run, stream_rates, menu_filter
 
 SETTINGS=LOCAL/"stream/settings.json"
@@ -131,7 +131,7 @@ def gui(check=False):
                               activeforeground=accent,activebackground=bg,command=lambda:refresh())
         choice.pack(side="left",padx=(0,8))
         access[key]=choice
-    cores=option(14,"cores","Ядра ВМ",(4,6,8),saved.cores)
+    cores=option(14,"cores","Ядра ВМ",core_choices(saved.target),saved.cores)
     moves=option(15,"move_hz","Движение пальцев, Гц",
                  ("Без лимита",*MOVE_RATES[1:]),saved.move_hz or "Без лимита")
     changes=tk.BooleanVar(value=saved.changes)
@@ -147,11 +147,9 @@ def gui(check=False):
     graphics=tk.Checkbutton(root,text="Ускоренный опрос VirGL · 240 Гц · нужна диагностика",variable=virgl_poll,
                             bg=bg,fg=fg,activeforeground=accent,selectcolor=bg,activebackground=bg,anchor="w")
     graphics.grid(row=19,columnspan=2,sticky="ew")
-    motion=tk.BooleanVar(value=saved.motion)
-    interpolation=tk.Checkbutton(root,text="Промежуточные кадры на GPU · 1496 · 240 Гц → 120 FPS",
-                                 variable=motion,bg=bg,fg=fg,activeforeground=accent,selectcolor=bg,
-                                 activebackground=bg,anchor="w")
-    interpolation.grid(row=20,columnspan=2,sticky="ew")
+    frame_choices=("Последний кадр","Отбор кадров без генерации","Промежуточные кадры на GPU")
+    saved_frames=frame_choices[2 if saved.motion else 1 if saved.native_frames else 0]
+    selection=option(20,"frames","Кадры · 240 → 120 Гц",frame_choices,saved_frames)
     hint=tk.StringVar()
     status=tk.StringVar(value="Остановлено")
     notice=tk.Label(root,bg=bg,fg="#aec3d5",textvariable=hint,justify="left",wraplength=430,
@@ -181,11 +179,11 @@ def gui(check=False):
     updates=queue.Queue()
     thread=None
     closing=False
-    preferred={"width":str(saved.width),"fps":str(saved.fps),"panel_hz":str(saved.panel_hz)}
+    preferred={"width":str(saved.width),"fps":str(saved.fps),"panel_hz":str(saved.panel_hz),"cores":str(saved.cores)}
     def select_value(key):
         preferred[key]=values[key].get()
         refresh()
-    for key,field in (("width",width),("fps",fps),("panel_hz",panel)):
+    for key,field in (("width",width),("fps",fps),("panel_hz",panel),("cores",cores)):
         field.bind("<<ComboboxSelected>>",lambda _,key=key:select_value(key))
     def refresh(*_):
         nonlocal game_network, was_game
@@ -208,6 +206,9 @@ def gui(check=False):
         panel.set(requested if available and int(requested) in rates else fallback)
         panel.configure(state="readonly" if available and not active else "disabled")
         key=next(k for k,v in LABELS.items() if v==target.get())
+        counts=core_choices(key)
+        cores.configure(values=counts)
+        cores.set(preferred["cores"] if int(preferred["cores"]) in counts else "6")
         selected_profile=whpx_profile(key,persist.get() and key in GAMES)
         profile.configure(text={"arena-v1":"LineageOS · Арена","fast-v1":"LineageOS · Быстрый",
                                 "profile-play":"LineageOS · Исходный","temporary":"LineageOS · Временный"
@@ -241,7 +242,7 @@ def gui(check=False):
         pcores.configure(state="normal" if whpx and not active else "disabled")
         graphics.configure(state="normal" if whpx and panel.get()=="240" and not active else "disabled")
         allowed=supports_motion(key,int(width.get()),int(panel.get()),int(fps.get()))
-        interpolation.configure(state="normal" if allowed and not active else "disabled")
+        selection.configure(state="readonly" if allowed and not active else "disabled")
         idle_only=menu_filter(key,int(panel.get()))
         skip.configure(state="normal" if arm and not cpu and not active else "disabled",
                        text="Пропускать повторы только в меню · нужна диагностика" if idle_only
@@ -285,7 +286,9 @@ def gui(check=False):
             s.panel_hz=int(panel.get())
             s.performance_cores=performance.get() and s.target in WHPX
             s.virgl_poll=virgl_poll.get() and s.target in WHPX and s.panel_hz==240
-            s.motion=motion.get() and supports_motion(s.target,s.width,s.panel_hz,s.fps)
+            if supports_motion(s.target,s.width,s.panel_hz,s.fps):
+                s.motion=selection.get()==frame_choices[2]
+                s.native_frames=selection.get()==frame_choices[1]
             select_network(s,"off" if pairing else network.get())
             if not pairing:
                 save_settings(s)
@@ -357,7 +360,7 @@ def gui(check=False):
     if check:
         root.update_idletasks()
         assert root.grid_slaves(row=18)==[pcores] and root.grid_slaves(row=21)==[retry]
-        assert root.grid_slaves(row=20)==[interpolation] and motion.get()==saved.motion
+        assert selection in root.grid_slaves(row=20) and selection.get()==saved_frames
         assert root.grid_slaves(row=19)==[graphics] and virgl_poll.get()==saved.virgl_poll
         assert performance.get()==saved.performance_cores
         assert network.get()==default_network(saved.target)
@@ -403,19 +406,21 @@ def gui(check=False):
         refresh()
         assert panel.get()=="240" and fps.get()=="180"
         assert "только в меню" in skip.cget("text")
-        preferred.update(width="1496")
+        preferred.update(width="1496",cores="5")
         refresh()
+        assert cores.get()=="5"
         assert width.get()=="1496" and panel.get()=="240" and fps.get()=="180"
-        assert str(interpolation.cget("state"))=="disabled"
+        assert str(selection.cget("state"))=="disabled"
         preferred.update(fps="120")
         refresh()
-        assert str(interpolation.cget("state"))=="normal"
+        assert str(selection.cget("state"))=="readonly"
         preferred.update(width="2992")
         refresh()
         assert width.get()=="2992" and panel.get()=="120" and fps.get()=="120"
         assert "только в меню" not in skip.cget("text")
         target.set(LABELS["armwide"])
         refresh()
+        assert cores.get()=="6"
         assert str(pcores.cget("state"))=="disabled"
         assert panel.get()=="75"
         preferred.update(width="1496",panel_hz="60")
@@ -435,7 +440,9 @@ def gui(check=False):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--headless",action="store_true")
-    parser.add_argument("--motion",action="store_true")
+    frames=parser.add_mutually_exclusive_group()
+    frames.add_argument("--motion",action="store_true")
+    frames.add_argument("--native-frames",action="store_true")
     parser.add_argument("--check-ui",action="store_true")
     parser.add_argument("--target",choices=list(LABELS),default="scope")
     parser.add_argument("--address",default="127.0.0.1")
@@ -449,7 +456,7 @@ def main():
     network=parser.add_mutually_exclusive_group()
     network.add_argument("--online",action="store_true",help="Allow a filtered game network test without a personal account")
     network.add_argument("--internet",action="store_true",help="Allow public IPv4 Internet on all ports for the entire game VM")
-    parser.add_argument("--cores",type=int,choices=(4,6,8),default=6)
+    parser.add_argument("--cores",type=int,choices=core_choices("whpx"),default=6)
     parser.add_argument("--performance-cores",action="store_true",help="Prefer performance cores for WHPX on hybrid CPUs")
     parser.add_argument("--virgl-poll",action="store_true",help="Poll VirGL during high refresh WHPX play with diagnostics")
     parser.add_argument("--move-hz",type=int,choices=MOVE_RATES,default=0,help="Limit only MOVE samples sent to Android (0 = all)")
@@ -468,7 +475,8 @@ def main():
         signal.signal(signal.SIGINT,lambda *_:stop.set())
         settings=Settings(args.address,args.target,args.codec,args.width,args.fps,args.rate,not args.mute,args.usb,
                           cores=args.cores,saved=args.saved,move_hz=args.move_hz,changes=args.changes,panel_hz=args.panel_hz,
-                          performance_cores=args.performance_cores,virgl_poll=args.virgl_poll,motion=args.motion)
+                          performance_cores=args.performance_cores,virgl_poll=args.virgl_poll,motion=args.motion,
+                          native_frames=args.native_frames)
         select_network(settings,"internet" if args.internet else "game" if args.online else "off")
         run(settings,stop,duration=args.seconds,temporary=args.temporary)
     else:

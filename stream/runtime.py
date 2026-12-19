@@ -37,6 +37,10 @@ def whpx_profile(target, saved):
     return "fast-v1" if whpx.ACTIVE.is_file() else "profile-play"
 
 
+def core_choices(target):
+    return (4,5,6,8) if target in WHPX else (4,6,8)
+
+
 def stream_rates(target,width,panel_hz):
     rates=(30,60,90,120)
     if target in WHPX and width in (1496,2244) and panel_hz==240:
@@ -84,8 +88,12 @@ class Settings:
     performance_cores: bool = False
     virgl_poll: bool = False
     motion: bool = False
+    native_frames: bool = False
 
     def mode(self):
+        if not isinstance(self.native_frames,bool) or (self.native_frames and (self.motion or not supports_motion(
+                self.target,self.width,self.panel_hz,self.fps))):
+            raise ValueError("Отбор кадров требует WHPX, ширины 1496, режима 240 Гц → 120 FPS и выключенной интерполяции.")
         if not isinstance(self.motion,bool) or (self.motion and not supports_motion(
                 self.target,self.width,self.panel_hz,self.fps)):
             raise ValueError("Промежуточные кадры требуют WHPX, ширины 1496, экрана 240 Гц и потока 120 FPS.")
@@ -105,7 +113,7 @@ class Settings:
             raise ValueError("Сравнение кадров требует захвата окна ВМ на GPU.")
         if self.move_hz not in MOVE_RATES:
             raise ValueError("Неизвестный предел частоты MOVE.")
-        if self.cores not in (4,6,8) or self.saved and self.target not in GAMES:
+        if self.cores not in core_choices(self.target) or self.saved and self.target not in GAMES:
             raise ValueError("Проверьте число ядер и тип профиля ВМ.")
         if (not isinstance(self.online,bool) or not isinstance(self.full_internet,bool)
                 or self.full_internet and not self.online):
@@ -127,6 +135,7 @@ class Settings:
             return Mode(size,size,0,self.fps,self.rate,self.codec,self.audio,scope=self.target in SCENES,
                         changes=self.changes and not idle_only,menu_changes=self.changes and idle_only,
                         motion_ms=8 if self.motion else 0,
+                        native_frames=self.native_frames,
                         track_delivery=self.target in WHPX and self.fps==120 and not self.usb)
         return Mode(SOURCE,(self.width,self.width*84//187),1,self.fps,self.rate,self.codec,self.audio,scope=True)
 

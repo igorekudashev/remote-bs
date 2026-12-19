@@ -243,6 +243,14 @@ public class FrameClockTest {
         self.assertTrue(any(s.get("game_fps",0) for s in game["host"]))
         self.assertFalse(any(s["touches"] for s in game["host"]))
 
+    def test_five_cores_requires_whpx(self):
+        from stream.runtime import Settings
+        for target in ("whpx","whpxscope"):
+            self.assertEqual(Settings(target=target,width=1496,cores=5).mode().source,(1496,672))
+        for target,count in (("armwide",5),("scope",5),("whpx",7),("whpxscope",3)):
+            with self.assertRaises(ValueError):
+                Settings(target=target,width=1496,cores=count).mode()
+
     def test_whpx_native_resolution_and_scope(self):
         from stream.runtime import Settings
         for width,height in ((1496,672),(2244,1008),(2992,1344)):
@@ -423,8 +431,9 @@ public class FrameClockTest {
                 now[0]=1+i*.01
                 yield SimpleNamespace(seq=i)
             server.stop.set()
-        def encode(_,key,*,changes,refresh):
+        def encode(_,key,*,changes,refresh,retry):
             self.assertTrue(changes)
+            self.assertFalse(retry)
             if key or refresh:
                 flags.append((round(now[0],3),key))
                 return b"data"
@@ -441,6 +450,37 @@ public class FrameClockTest {
         self.assertTrue(link.credit.acquire(False))
         self.assertTrue(link.credit.acquire(False))
         self.assertFalse(link.credit.acquire(False))
+
+    def test_one_native_retry_per_tick_releases_credit(self):
+        from contextlib import nullcontext
+        from types import SimpleNamespace
+        from stream.runtime import Settings
+        mode=Settings(target="whpx",panel_hz=240,width=1496,fps=120,native_frames=True).mode()
+        server=Server(SimpleNamespace(window_pid=123),None,mode,(None,None,None),ROOT)
+        server.loop=Mock()
+        link=server.link=Link(server,Mock())
+        now=[1.]
+        flags=[]
+        def capture():
+            for i,ms in enumerate((0,3,7,8,11,16,19,28)):
+                now[0]=1+ms/1000
+                yield SimpleNamespace(seq=i)
+            server.stop.set()
+        def encode(_,key,*,changes,refresh,retry):
+            self.assertFalse(changes or refresh)
+            flags.append((round((now[0]-1)*1000),key,retry))
+            return None if retry else b"frame"
+        with patch("stream.server.Encoder") as factory,patch("time.perf_counter",side_effect=lambda:now[0]):
+            enc=factory.return_value
+            enc.window.return_value=nullcontext((capture(),None))
+            enc.encode.side_effect=encode
+            server.video()
+        self.assertEqual(flags,[(0,True,False),(7,False,True),(8,False,False),
+                                (16,False,True),(19,False,False),(28,False,False)])
+        self.assertEqual(link.status.native_retries,2)
+        self.assertEqual(link.status.unchanged,[])
+        self.assertEqual(server.loop.call_soon_threadsafe.call_count,4)
+        self.assertEqual(link.status.skipped,0)
 
     def test_continuous_animation_window(self):
         from stream.tcg_bench import steady_batch

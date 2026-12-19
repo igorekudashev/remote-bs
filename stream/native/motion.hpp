@@ -27,6 +27,7 @@ struct Motion {
     UINT width,height;
     int head=-1,used=0,pending=0;
     bool previous=false,hasDelta=false;
+    double lastNative=0;
     unsigned motionTicks=0;
     float offsetMs=0;
     // New input samples, interpolation attempts, repeated input slots,
@@ -90,6 +91,7 @@ struct Motion {
         head=-1;
         pending=used=0;
         previous=hasDelta=false;
+        lastNative=0;
         motionTicks=0;
         offsetMs=0;
         stats={};
@@ -132,8 +134,43 @@ struct Motion {
         used=std::min(used+1,int(count));
         ++pending;
     }
-    void render(ID3D11DeviceContext* ctx,ID3D11Texture2D* target,ID3D11RenderTargetView* rtv,
-                ID3D11PixelShader* regular,float delay) {
+    // At 120 Hz two changes can land just before one output tick and none
+    // before the next. Take the oldest fresh, unused capture. The bound
+    // is one output period plus a small WGC timestamp tolerance. Never wait
+    // for a capture, return to an earlier image, or synthesize pixels here.
+    bool nativeFrame(ID3D11DeviceContext* ctx,ID3D11Texture2D* target,bool retry) {
+        const auto now=samples[head].time;
+        bool unseen=false;
+        const Sample* selected=nullptr;
+        if(previous) for(int j=0;j<used;j++) {
+            const auto& s=samples[(head+count-j)%count];
+            if(s.time<=lastNative) break;
+            if(!s.changed) continue;
+            unseen=true;
+            if(now-s.time>8.65) break;
+            selected=&s;
+        }
+        // Only defer when desktop capture is faster than the stream. At
+        // 120 Hz or slower a retry would consume the next delivery slot.
+        if(!unseen && previous && retry && used>1 && now-samples[(head+count-1)%count].time<=4.2)
+            return false;
+        if(!selected) selected=&samples[head];
+        lastNative=selected->time;
+        stats[4]=UINT((now-selected->time)*1000);
+        ctx->CopyResource(target,selected->pixels.Get());
+        return true;
+    }
+    void trackOutput(ID3D11DeviceContext* ctx,ID3D11Texture2D* target) {
+        if(previous) {
+            set(ctx,0,outputBit);
+            dispatch(ctx,previousView.Get(),outputView.Get(),detect.Get(),1,flagWrite.Get());
+            hasDelta=true;
+        }
+        ctx->CopyResource(previousOutput.Get(),target);
+        previous=true;
+    }
+    bool render(ID3D11DeviceContext* ctx,ID3D11Texture2D* target,ID3D11RenderTargetView* rtv,
+                ID3D11PixelShader* regular,float delay,bool retry=false) {
         if(!pending) throw std::logic_error("No motion sample");
         ctx->CopyResource(readback.Get(),flags.Get());
         D3D11_MAPPED_SUBRESOURCE mapped{};
@@ -148,8 +185,15 @@ struct Motion {
         stats[2]=previous && !stats[0];
         stats[3]=hasDelta && !bits[outputBit];
         ctx->Unmap(readback.Get(),0);
+        // A retry preserves the comparison flags, including the previous
+        // output's repeat bit, until an image is actually submitted.
+        if(!delay && !nativeFrame(ctx,target,retry)) return false;
         clear(ctx);
         pending=0;
+        if(delay==0) {
+            trackOutput(ctx,target);
+            return true;
+        }
         // An uninterrupted source can already fill every output slot. Use the
         // latest capture directly. Ease the offset in/out to avoid a time jump.
         if(stats[2]) motionTicks=60;
@@ -188,12 +232,7 @@ struct Motion {
             ctx->CopyResource(target,closest.pixels.Get());
             if(&closest!=&samples[head]) stats[4]=UINT((now-closest.time)*1000);
         }
-        if(previous) {
-            set(ctx,0,outputBit);
-            dispatch(ctx,previousView.Get(),outputView.Get(),detect.Get(),1,flagWrite.Get());
-            hasDelta=true;
-        }
-        ctx->CopyResource(previousOutput.Get(),target);
-        previous=true;
+        trackOutput(ctx,target);
+        return true;
     }
 };

@@ -56,6 +56,60 @@ int main() try {
         motion.render(ctx,target,stream.targetView.Get(),stream.ps.Get(),delay);
         return read();
     };
+    {
+        Image a=pattern(0,0),b=pattern(4,2),c=pattern(8,4),d=pattern(12,6);
+        auto native=[&](const Image& image,unsigned hold) {
+            if(draw(0)!=image || motion.stats[1] || motion.stats[4]!=hold)
+                throw std::runtime_error("Native output changed pixels, order or age");
+        };
+        feed(0,a);
+        native(a,0);
+        // Two game frames arrive in one slot followed by an empty slot.
+        feed(2,b); feed(5,b); feed(8,c);
+        native(b,6000);
+        feed(11,c); feed(14,c); feed(16,c);
+        native(c,8000);
+        if(!motion.stats[2]) throw std::runtime_error("Missing input repeat");
+        feed(24,d);
+        native(d,0);
+        if(motion.stats[3]) throw std::runtime_error("False native output repeat");
+        feed(25,a); feed(28,b); feed(32,c);
+        native(a,7000);
+        feed(41,d);
+        native(d,0);
+        feed(42,a); feed(49,b);
+        native(a,7000);
+        feed(50,c); feed(51,d);
+        motion.reset();
+        feed(0,c);
+        native(c,0);
+        feed(50,d);
+        native(d,0);
+        feed(53,d); feed(56,d);
+        if(motion.render(ctx,target,stream.targetView.Get(),stream.ps.Get(),0,true))
+            throw std::runtime_error("Early repeat should wait for next capture");
+        feed(59,a);
+        native(a,0);
+        if(motion.stats[3]) throw std::runtime_error("Retry lost output comparison");
+        feed(61,a); feed(64,a);
+        if(motion.render(ctx,target,stream.targetView.Get(),stream.ps.Get(),0,true))
+            throw std::runtime_error("Expected retry");
+        feed(67,a);
+        native(a,0);
+        feed(75,d);
+        native(d,0);
+        if(!motion.stats[3]) throw std::runtime_error("Missed repeat after retry");
+        feed(84,d);
+        if(!motion.render(ctx,target,stream.targetView.Get(),stream.ps.Get(),0,true) || read()!=d)
+            throw std::runtime_error("Slow capture must not defer an output");
+        feed(85,a); feed(95,a);
+        native(a,0);
+        for(int i=1;i<=30;i++) {
+            const auto& image=i%2 ? b:c;
+            feed(95+i*8.33,image);
+            native(image,0);
+        }
+    }
     for(auto [dx,dy]:{std::pair{8,0},{0,6},{-4,2},{12,-8},{2,0}}) {
         auto first=pattern(-dx,-dy),prev=pattern(0,0),now=pattern(dx,dy),half=pattern(dx/2,dy/2);
         motion.reset();

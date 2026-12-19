@@ -26,7 +26,13 @@ def motion_summary(samples):
         "motion_slots", "source_changes", "source_repeats", "interpolated",
         "output_repeats", "motion_hold_us")}
     slots = counters["motion_slots"]
+    # Source changes include captures between submissions. changed_in_per_s
+    # counts submission slots that saw a change, at most one per slot.
+    retry = {}
+    if all("native_retries" in s for s in covered):
+        retry["native_retries"] = sum(s["native_retries"] for s in covered)
     return dict(intervals=len(covered), seconds=round(seconds, 3), **counters,
+                **retry, capture_changes_per_s=round(counters["source_changes"]/seconds, 3),
                 hold_ms=round(counters["motion_hold_us"] / (1000 * slots), 3),
                 changed_in_per_s=round((slots - counters["source_repeats"]) / seconds, 3),
                 changed_out_per_s=round((slots - counters["output_repeats"]) / seconds, 3))
@@ -78,6 +84,13 @@ def summarize(rows, warm=2):
     if rates:
         result.update(game_windows=len(rates),median_game_window_fps=med(rates),
                       slowest_game_window_fps=min(rates))
+    # Keep low-rate menus and the encoder's output rate out of the 240 Hz
+    # game-layer distribution. Windows are reports, not a count of seconds.
+    game=sorted(s["game_fps"] for s in samples if s.get("game_fps") is not None
+                and (s.get("sf_period_hz") or 0)>210)
+    if game:
+        result["game_240hz"]=dict(windows=len(game),below_120_fps=sum(v<120 for v in game),
+                                  p05_fps=game[int(.05*len(game))],median_fps=med(game))
     for field in ("input_restarts","input_discarded"):
         if field in rows[-1]:
             result[field]=rows[-1][field]

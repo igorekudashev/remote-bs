@@ -14,6 +14,19 @@ def mode(**overrides):
 
 
 class MotionSettings(unittest.TestCase):
+    def test_native_selection_never_interpolates(self):
+        selected=mode(native_frames=True)
+        self.assertTrue(selected.native_frames)
+        self.assertEqual(selected.motion_ms,0)
+        self.assertTrue(selected.menu_changes)
+        self.assertFalse(mode().native_frames)
+        self.assertFalse(mode(motion=True).native_frames)
+
+    def test_native_selection_requires_matching_source_and_rate(self):
+        for change in (dict(motion=True),dict(fps=180),dict(width=2244),dict(panel_hz=120),dict(target="armwide")):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                mode(native_frames=True,**change)
+
     def test_motion_is_optional_and_independent_of_menu_filter(self):
         self.assertEqual(mode().motion_ms,0)
         self.assertEqual(mode(motion=True).motion_ms,8)
@@ -66,6 +79,20 @@ class MotionSettings(unittest.TestCase):
         s.motion=[(1,1,0,0,8000),(0,0,1,0,0)]
         m=summarize([dict(s.data(),seconds=.02,outstanding=0)],0)["gpu_motion"]
         self.assertEqual((m["changed_in_per_s"],m["changed_out_per_s"]),(50,100))
+
+    def test_native_report_separates_capture_game_and_output(self):
+        s=Stats()
+        s.encode=[1.0,1.0]
+        s.native_retries=1
+        s.motion=[(3,0,0,0,6000),(0,0,1,0,2000)]
+        row=dict(s.data(),seconds=.02,outstanding=0)
+        game=[dict(row,sf_period_hz=239.9,game_fps=x) for x in (93,120,164)]
+        report=summarize([dict(row,sf_period_hz=75,game_fps=60),*game],0)
+        self.assertEqual(report["game_240hz"],dict(windows=3,below_120_fps=1,p05_fps=93,median_fps=120))
+        m=report["gpu_motion"]
+        self.assertEqual((m["capture_changes_per_s"],m["changed_in_per_s"],m["changed_out_per_s"]),(150,50,100))
+        self.assertEqual(m["native_retries"],4)
+        self.assertEqual(m["interpolated"],0)
 
 
 class DeliveryTests(unittest.TestCase):
