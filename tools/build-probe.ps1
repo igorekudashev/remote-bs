@@ -1,4 +1,4 @@
-param([switch]$MarkerOnly)
+param([switch]$MarkerOnly, [switch]$MotionOnly)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
@@ -14,6 +14,13 @@ try {
     $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
     if (!$vs) { throw 'MSVC x64 build tools not found' }
     $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+    if ($MotionOnly) {
+        & cmd.exe /d /c "call `"$vcvars`" && cl.exe /nologo /EHsc /std:c++20 /permissive- /bigobj /W4 /O2 /MT /I.local\include tools\motion_probe.cpp /Fo.local\bin\motion_probe.obj /Fe.local\bin\motion_probe.exe d3d11.lib d3dcompiler.lib dxgi.lib windowsapp.lib dwmapi.lib user32.lib"
+        if ($LASTEXITCODE) { throw "Motion test build failed ($LASTEXITCODE)" }
+        & .\.local\bin\motion_probe.exe
+        if ($LASTEXITCODE) { throw "Motion test failed ($LASTEXITCODE)" }
+        return
+    }
     if ($MarkerOnly) {
         & cmd.exe /d /c "call `"$vcvars`" && cl.exe /nologo /EHsc /std:c++20 /permissive- /bigobj /W4 /O2 /MT /LD /I.local\include stream\native\window_probe.cpp /Fo.local\bin\window_probe.obj /Fe.local\bin\window_probe.dll d3d11.lib d3dcompiler.lib dxgi.lib windowsapp.lib dwmapi.lib user32.lib /link /IMPLIB:.local\bin\window_probe.lib"
         if ($LASTEXITCODE) { throw "Marker DLL build failed ($LASTEXITCODE)" }

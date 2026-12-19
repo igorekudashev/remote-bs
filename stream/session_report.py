@@ -14,6 +14,24 @@ def split(rows):
     return groups
 
 
+def motion_summary(samples):
+    # Menu transitions may have a mix of direct and resampled frames. Only
+    # calculate rates when counters cover the whole reporting interval.
+    covered = [s for s in samples if s.get("motion_slots", 0) > 0
+               and s["motion_slots"] == s["encoded"] and s["seconds"] > 0]
+    if not covered:
+        return None
+    seconds = sum(s["seconds"] for s in covered)
+    counters = {k: sum(s[k] for s in covered) for k in (
+        "motion_slots", "source_changes", "source_repeats", "interpolated",
+        "output_repeats", "motion_hold_us")}
+    slots = counters["motion_slots"]
+    return dict(intervals=len(covered), seconds=round(seconds, 3), **counters,
+                hold_ms=round(counters["motion_hold_us"] / (1000 * slots), 3),
+                changed_in_per_s=round((slots - counters["source_repeats"]) / seconds, 3),
+                changed_out_per_s=round((slots - counters["output_repeats"]) / seconds, 3))
+
+
 def summarize(rows, warm=2):
     if warm < 0:
         raise ValueError("Negative warmup")
@@ -51,6 +69,11 @@ def summarize(rows, warm=2):
         result.update(unchanged=total("unchanged"),unchanged_ms=phases("unchanged_ms"))
     if all("capture_restarts" in x for x in samples):
         result["capture_restarts"]=total("capture_restarts")
+    if all("delivery_extra" in x for x in samples):
+        result["delivery_extra"]=total("delivery_extra")
+    motion=motion_summary(samples)
+    if motion:
+        result["gpu_motion"]=motion
     rates = [x["game_fps"] for x in samples if x.get("game_fps") is not None]
     if rates:
         result.update(game_windows=len(rates),median_game_window_fps=med(rates),

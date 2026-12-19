@@ -46,6 +46,22 @@ class Encoder:
         self.index = 0
         self.rate = mbps
 
+    def prepare_motion(self, delay_ms):
+        if not self.handle or not 0 <= delay_ms <= 8:
+            raise ValueError("Invalid motion delay")
+        d = self.dll
+        d.prepare_motion.argtypes = [c.c_void_p, c.c_uint]
+        d.prepare_motion.restype = c.c_int
+        d.motion_stats.argtypes = [c.c_void_p, c.POINTER(c.c_uint)]
+        d.motion_stats.restype = None
+        self.motion = (c.c_uint * 5)()
+        if d.prepare_motion(self.handle, delay_ms):
+            raise RuntimeError(d.last_error().decode())
+
+    def motion_sample(self):
+        self.dll.motion_stats(self.handle, self.motion)
+        return tuple(self.motion)
+
     def bitrate(self, mbps):
         if not self.handle or not 1 <= mbps <= 100:
             raise ValueError("Invalid live encoder or rate")

@@ -41,7 +41,7 @@ def read(f,size):
     return data
 
 
-def verify(proc,seconds,offset):
+def verify(proc,seconds,offset,*,ack_delay_ms=0):
     ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     ctx.minimum_version=ssl.TLSVersion.TLSv1_3
     ctx.check_hostname=False
@@ -64,6 +64,8 @@ def verify(proc,seconds,offset):
             stats=[]
             lengths=set()
             keys=0
+            held=[]
+            delayed=0
             while time.monotonic()-start<seconds:
                 kind,length=struct.unpack("!cI",read(f,5))
                 if length>4194313:
@@ -74,21 +76,33 @@ def verify(proc,seconds,offset):
                     seq,encode,key=struct.unpack("!IIB",data[:9])
                     if seq!=counts[kind] or not encode or length<=9 or seq==1 and not key:
                         raise ValueError("Invalid frame")
-                    tls.sendall(b"R\0\0\0\4"+data[:4])
+                    ack=b"R\0\0\0\4"+data[:4]
+                    if 2 <= time.monotonic()-start < 2+ack_delay_ms/1000:
+                        held.append(ack)
+                        delayed+=1
+                    else:
+                        tls.sendall(b"".join(held)+ack)
+                        held.clear()
                     keys+=key
                     lengths.add(length)
                 elif kind==b"S":
                     stats.append(json.loads(data))
                 elif kind!=b"A" or not length or length%4:
                     raise ValueError("Unexpected audio or packet")
+                if held and time.monotonic()-start>=2+ack_delay_ms/1000:
+                    tls.sendall(b"".join(held))
+                    held.clear()
             if counts[b"V"]<20 or counts[b"S"]<4 or len(lengths)<4:
                 raise RuntimeError("Insufficient media")
             return dict(tls=tls.version(),seconds=round(time.monotonic()-start,3),config=cfg,
+                        delayed_acks=delayed,ack_delay_ms=ack_delay_ms,
                         host=stats,frames=counts[b"V"],keyframes=keys,pcm_blocks=counts[b"A"])
 
 
 def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,reconnect=False,performance_cores=False,
-          virgl_poll=False):
+          virgl_poll=False,motion=False,ack_delay_ms=0):
+    if not 0<=ack_delay_ms<=240 or ack_delay_ms and target!="whpxscope":
+        raise ValueError("Delayed ACK test requires WHPX TouchScope with at most 240 ms delay")
     with socket.socket() as test:
         test.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
         test.bind(ADDRESS)
@@ -99,6 +113,8 @@ def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,recon
         args.append("--performance-cores")
     if virgl_poll:
         args.append("--virgl-poll")
+    if motion:
+        args.append("--motion")
     startup=sp.STARTUPINFO()
     startup.dwFlags|=sp.STARTF_USESHOWWINDOW
     startup.wShowWindow=sp.SW_HIDE
@@ -107,7 +123,7 @@ def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,recon
     pattern=f"stream-{target}-*/virgl.jsonl"
     prior=set(log.parent.glob(pattern)) if virgl_poll else set()
     with sp.Popen(args,cwd=ROOT,startupinfo=startup,creationflags=sp.CREATE_NO_WINDOW) as proc:
-        data=verify(proc,duration,offset)
+        data=verify(proc,duration,offset,ack_delay_ms=ack_delay_ms)
         if reconnect:
             time.sleep(.8)
             again=verify(proc,duration,offset)
@@ -116,6 +132,12 @@ def check(target,duration,width=1496,panel_hz=75,mbps=18,*,fps=120,cores=6,recon
             data["reconnect"]={key:again[key] for key in ("frames","keyframes","pcm_blocks")}
         if proc.wait(timeout=100)!=0:
             raise RuntimeError("Bundled app failed to exit cleanly")
+    if motion and target=="whpxscope":
+        for sample in [data,again] if reconnect else [data]:
+            if not any(r.get("motion_slots") for r in sample["host"]):
+                raise RuntimeError("The GPU motion path was not exercised")
+            if any(r.get("motion_slots",0)!=r["encoded"] for r in sample["host"]):
+                raise RuntimeError("Motion and encoder sample counts differ")
     if virgl_poll:
         trace,=set(log.parent.glob(pattern))-prior
         states=[json.loads(line) for line in trace.read_text().splitlines()]
@@ -149,10 +171,12 @@ if __name__=="__main__":
     p.add_argument("--reconnect",action="store_true")
     p.add_argument("--performance-cores",action="store_true")
     p.add_argument("--virgl-poll",action="store_true")
+    p.add_argument("--motion",action="store_true")
+    p.add_argument("--ack-delay-ms",type=int,default=0)
     p.add_argument("--rate",type=int,default=18)
     args=p.parse_args()
     if not 6<=args.seconds<=300:
         p.error("Duration outside [6,300]")
     check(args.target,args.seconds,args.width,args.panel_hz,args.rate,
           fps=args.fps,cores=args.cores,reconnect=args.reconnect,performance_cores=args.performance_cores,
-          virgl_poll=args.virgl_poll)
+          virgl_poll=args.virgl_poll,motion=args.motion,ack_delay_ms=args.ack_delay_ms)

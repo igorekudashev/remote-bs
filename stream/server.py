@@ -50,6 +50,8 @@ class Mode:
     scope: bool = False
     changes: bool = False
     menu_changes: bool = False
+    motion_ms: int = 0
+    track_delivery: bool = False
 
     def config(self, *, focus=False):
         return json.dumps(dict(width=self.output[0], height=self.output[1], fps=self.fps,
@@ -79,11 +81,57 @@ class Feedback:
         return self.rate
 
 
+class DeliveryWindow:
+    """Absorb short reverse-path stalls, then require evidence of TCP progress."""
+    def __init__(self, mode, writer):
+        self.base = mode.window
+        # This is an upper bound on outstanding ACKs, never a playback queue.
+        self.burst = max(self.base, min(10, mode.fps // 12))
+        self.maximum = max(self.burst, min(30, mode.fps // 4))
+        self.byte_limit = min(65536, 3 * mode.mbps * 125000 // mode.fps)
+        self.socket = writer.get_extra_info("socket")
+        self.lock = threading.Lock()
+        self.used = 0
+        self.delivered = None
+        self.reserved = False
+        self.queued = False
+
+    def acquire(self, blocking):
+        if blocking:
+            raise ValueError("Video credit must never block the capture thread")
+        with self.lock:
+            self.reserved = False
+            if self.used >= self.maximum:
+                return False
+            if self.used >= self.base and self.queued:
+                return False
+            if self.used >= self.burst:
+                tcp = tcp_counters(self.socket)
+                if not tcp or tcp["tcp_inflight_bytes"] > self.byte_limit:
+                    return False
+                delivered = tcp["tcp_sent_bytes"] - tcp["tcp_inflight_bytes"]
+                if delivered <= (self.delivered or 0):
+                    return False
+                self.delivered = delivered
+            self.reserved = self.used >= self.base
+            self.used += 1
+            return True
+
+    def release(self):
+        with self.lock:
+            if self.used < 1:
+                raise ValueError("Unexpected video credit")
+            self.used -= 1
+            if self.used < self.burst:
+                self.delivered = None
+
+
 class Link:
     def __init__(self, host, writer):
         self.host = host
         self.writer = writer
-        self.credit = threading.BoundedSemaphore(host.mode.window)
+        self.credit = (DeliveryWindow(host.mode, writer) if host.mode.track_delivery
+                       else threading.BoundedSemaphore(host.mode.window))
         self.pending = deque()
         self.status = Stats()
         self.feedback = Feedback(host.mode)
@@ -120,7 +168,7 @@ class Link:
         if self.active and not self.writer.is_closing():
             self.writer.write(struct.pack("!cI", kind, len(payload)) + payload)
 
-    def publish(self, buf, elapsed, idr, start):
+    def publish(self, buf, elapsed, idr, start, motion=None, extra=False):
         if not self.active:
             return
         if not self.sequence:
@@ -131,9 +179,14 @@ class Link:
         if self.trace:
             self.trace.publish(self.sequence,start,elapsed,sent)
         self.status.encode.append(elapsed)
+        if motion is not None:
+            self.status.motion.append(motion)
+        self.status.delivery_extra += int(extra)
         self.status.size += len(buf)
         self.status.keyframes += int(idr)
         self.send(b"V", struct.pack("!IIB", self.sequence, round(elapsed*1000), idr) + buf)
+        if self.host.mode.track_delivery:
+            self.credit.queued = self.writer.transport.get_write_buffer_size() > 0
 
     def pcm(self, buf):
         if self.active and self.writer.transport.get_write_buffer_size() < 65536:
@@ -293,6 +346,13 @@ class Server:
         measure = bool(self.probe and getattr(self.cap,"window_pid",None))
         enc = Encoder(mode.source, mode.output, mode.turn, mode.fps, mode.mbps, mode.codec,measure=measure)
         try:
+            motion=bool(mode.motion_ms and not measure and getattr(self.cap,"window_pid",None))
+            if motion:
+                try:
+                    enc.prepare_motion(mode.motion_ms)
+                except (AttributeError,RuntimeError) as error:
+                    print("Motion interpolation unavailable:",error,flush=True)
+                    motion=False
             while not self.stop.is_set():
                 link = self.link
                 if not link:
@@ -334,6 +394,7 @@ class Server:
                         if not link.credit.acquire(False):
                             stats.skipped += 1
                             continue
+                        extra=mode.track_delivery and link.credit.reserved
                         key = link.force_idr
                         link.force_idr = False
                         if enc.rate != link.feedback.rate:
@@ -353,10 +414,11 @@ class Server:
                         # Only advance the pacing clock on submission. After an unchanged
                         # image the very next desktop update can carry the game's new frame.
                         previous=now
+                        sample=enc.motion_sample() if motion and not changes else None
                         due = max(due + 1/mode.fps, now + (.85 if changes else .5)/mode.fps)
                         if measure:
                             self.probe.pixel(None, now, enc)
-                        self.loop.call_soon_threadsafe(link.publish, buf, ms, key, now)
+                        self.loop.call_soon_threadsafe(link.publish, buf, ms, key, now, sample, extra)
                     else:
                         if not self.stop.is_set():
                             raise RuntimeError("Display capture lost")

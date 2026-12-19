@@ -54,16 +54,25 @@ class Stats:
         self.cap = self.skipped = self.paced = self.missing = self.audio = self.audible = self.compared = 0
         self.size = self.touches = self.keyframes = 0
         self.capture_restarts = 0
+        self.delivery_extra = 0
+        self.motion = []
         self.encode = []
         self.unchanged = []
         self.ack = []
 
     def data(self):
         elapsed = time.perf_counter() - self.start
+        motion={}
+        if self.motion:
+            samples=self.motion[:]
+            changes,warps,repeated,held,delay=map(sum,zip(*samples))
+            motion=dict(motion_slots=len(samples),source_changes=changes,interpolated=warps,
+                        source_repeats=repeated,output_repeats=held,motion_hold_us=delay)
         return dict(seconds=round(elapsed, 3), captured=self.cap, encoded=len(self.encode),
+                    **motion,
                     capture_fps=round(self.cap/elapsed, 2), encode_fps=round(len(self.encode)/elapsed, 2),
                     skipped=self.skipped, paced=self.paced, seq_gaps=self.missing, encode_ms=quantiles(self.encode),
-                    capture_restarts=self.capture_restarts,
+                    capture_restarts=self.capture_restarts, delivery_extra=self.delivery_extra,
                     compared=self.compared, unchanged=len(self.unchanged), unchanged_ms=quantiles(self.unchanged),
                     ack_ms=quantiles(self.ack), video_mbps=round(8*self.size/1e6/elapsed, 3),
                     audio_bytes=self.audio, nonzero_pcm=self.audible, touches=self.touches, idr=self.keyframes)

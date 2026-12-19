@@ -37,6 +37,10 @@ def menu_filter(target,panel_hz):
     return target=="whpx" and panel_hz==240
 
 
+def supports_motion(target, width, panel_hz, fps):
+    return target in WHPX and width==1496 and panel_hz==240 and fps==120
+
+
 def stream_status(row):
     if row.get("window_paused"):
         return "Захват приостановлен. Восстановите окно QEMU в исходном размере."
@@ -68,8 +72,12 @@ class Settings:
     full_internet: bool = False
     performance_cores: bool = False
     virgl_poll: bool = False
+    motion: bool = False
 
     def mode(self):
+        if not isinstance(self.motion,bool) or (self.motion and not supports_motion(
+                self.target,self.width,self.panel_hz,self.fps)):
+            raise ValueError("Промежуточные кадры требуют WHPX, ширины 1496, экрана 240 Гц и потока 120 FPS.")
         if not isinstance(self.performance_cores,bool) or self.performance_cores and self.target not in WHPX:
             raise ValueError("Выбор производительных ядер доступен только для WHPX.")
         if not isinstance(self.virgl_poll,bool) or self.virgl_poll and (self.target not in WHPX or self.panel_hz!=240):
@@ -106,7 +114,9 @@ class Settings:
             size=(wide,wide*84//187) if self.target in WIDE else (1280,720)
             idle_only=menu_filter(self.target,self.panel_hz)
             return Mode(size,size,0,self.fps,self.rate,self.codec,self.audio,scope=self.target in SCENES,
-                        changes=self.changes and not idle_only,menu_changes=self.changes and idle_only)
+                        changes=self.changes and not idle_only,menu_changes=self.changes and idle_only,
+                        motion_ms=8 if self.motion else 0,
+                        track_delivery=self.target in WHPX and self.fps==120 and not self.usb)
         return Mode(SOURCE,(self.width,self.width*84//187),1,self.fps,self.rate,self.codec,self.audio,scope=True)
 
 

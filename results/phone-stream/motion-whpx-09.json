@@ -1,0 +1,2442 @@
+{
+  "date": "2026-12-19",
+  "active": {
+    "session": "stream-whpx-20261219-141558",
+    "epoch": 1,
+    "first": 68,
+    "last": 1866,
+    "last_seconds": 1799.059,
+    "reports": 1441,
+    "guest": {
+      "intervals": 146454,
+      "seconds": 1441.065,
+      "fps": 101.63,
+      "p50_ms": 9.2421,
+      "p95_ms": 15.7807,
+      "p99_ms": 19.6054,
+      "p999_ms": 30.8285,
+      "max_ms": 69.696,
+      "over_16_67ms": 4896,
+      "over_16_67ms_per_min": 203.85,
+      "over_21ms": 943,
+      "over_21ms_per_min": 39.26,
+      "over_33_33ms": 94,
+      "over_33_33ms_per_min": 3.91,
+      "history_gaps": 0,
+      "over_50ms": 12,
+      "over_100ms": 0
+    },
+    "host": {
+      "intervals": 1441,
+      "warmup_intervals": 0,
+      "seconds": 1441.036,
+      "touches_total": 235723,
+      "encoded": 172912,
+      "capture_fps": 359.93,
+      "encode_fps": 119.99,
+      "skipped": 37,
+      "paced": 345728,
+      "video_mbps": 13.595,
+      "pcm_bytes": 276688896,
+      "nonzero_pcm_blocks": 67032,
+      "encode_ms": {
+        "first_quarter_p50": 1.415,
+        "last_quarter_p50": 1.427,
+        "median_p50": 1.425,
+        "median_p95": 2.403,
+        "worst_p99": 7.0735
+      },
+      "send_to_ack_ms": {
+        "first_quarter_p50": 8.982,
+        "last_quarter_p50": 8.834,
+        "median_p50": 8.893,
+        "median_p95": 11.867,
+        "worst_p99": 45.9135
+      },
+      "peak_in_flight_samples": 3,
+      "tcp_retransmit_bytes_total": 2896,
+      "median_cpu": 9,
+      "median_gpu": 37,
+      "unchanged": 0,
+      "unchanged_ms": {
+        "first_quarter_p50": null,
+        "last_quarter_p50": null,
+        "median_p50": null,
+        "median_p95": null,
+        "worst_p99": null
+      },
+      "capture_restarts": 0,
+      "game_windows": 1441,
+      "median_game_window_fps": 100.72,
+      "slowest_game_window_fps": 67.46,
+      "input_restarts": 0,
+      "input_discarded": 0
+    },
+    "client": {
+      "intervals": 1441,
+      "seconds": 1441.026,
+      "warmup_intervals": 0,
+      "decode_fps": 119.99,
+      "rendered_callbacks_fps": 119.98,
+      "drops": 4,
+      "median_decode_p50_ms": 8.123,
+      "median_rtt_ms": 6.077,
+      "worst_interval_p99_ms": 38.814,
+      "median_period_ms": {
+        "p50": 8.33,
+        "p90": 8.366,
+        "p95": 8.38,
+        "p99": 8.383
+      },
+      "max_thermal_status": 0,
+      "display_hz": [
+        120.0
+      ],
+      "hardware": true,
+      "low_latency": true,
+      "audio_underruns_counter_end": 26
+    },
+    "selection": {
+      "sf_period_hz_gt": 210,
+      "touches_gt": 15,
+      "udp_sent_delta_gt": 4
+    },
+    "trace": {
+      "capture_gap": {
+        "n": 172912,
+        "p50_ms": 8.332,
+        "p95_ms": 10.6,
+        "p99_ms": 11.153,
+        "max_ms": 25.021,
+        "over_21ms": 3,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "encode": {
+        "n": 172912,
+        "p50_ms": 1.423,
+        "p95_ms": 2.455,
+        "p99_ms": 2.879,
+        "max_ms": 9.849,
+        "over_21ms": 0,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "publish_delay": {
+        "n": 172912,
+        "p50_ms": 0.058,
+        "p95_ms": 0.117,
+        "p99_ms": 0.163,
+        "max_ms": 7.714,
+        "over_21ms": 0,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "send_gap": {
+        "n": 172912,
+        "p50_ms": 8.337,
+        "p95_ms": 10.575,
+        "p99_ms": 11.404,
+        "max_ms": 24.875,
+        "over_21ms": 3,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "ack": {
+        "n": 172912,
+        "p50_ms": 8.896,
+        "p95_ms": 12.011,
+        "p99_ms": 14.612,
+        "max_ms": 46.853,
+        "over_21ms": 158,
+        "over_33ms": 19,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "receive_gap": {
+        "n": 172912,
+        "p50_ms": 8.339,
+        "p95_ms": 11.099,
+        "p99_ms": 13.018,
+        "max_ms": 43.036,
+        "over_21ms": 25,
+        "over_33ms": 3,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "input_wait": {
+        "n": 172896,
+        "p50_ms": 0.56,
+        "p95_ms": 1.67,
+        "p99_ms": 2.569,
+        "max_ms": 23.523,
+        "over_21ms": 1,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "decode": {
+        "n": 172896,
+        "p50_ms": 8.128,
+        "p95_ms": 12.367,
+        "p99_ms": 17.079,
+        "max_ms": 85.027,
+        "over_21ms": 707,
+        "over_33ms": 82,
+        "over_50ms": 16,
+        "over_100ms": 0
+      },
+      "submit_gap": {
+        "n": 172896,
+        "p50_ms": 8.289,
+        "p95_ms": 13.338,
+        "p99_ms": 16.969,
+        "max_ms": 54.855,
+        "over_21ms": 464,
+        "over_33ms": 28,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "callback_gap": {
+        "n": 172896,
+        "p50_ms": 8.33,
+        "p95_ms": 8.383,
+        "p99_ms": 8.384,
+        "max_ms": 40.92,
+        "over_21ms": 16,
+        "over_33ms": 5,
+        "over_50ms": 0,
+        "over_100ms": 0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "session": "stream-whpx-20261219-141558",
+      "epoch": 3,
+      "measurement": "trialgame-145948",
+      "first": 477,
+      "last": 551,
+      "cores": 8,
+      "mode": "stock8",
+      "motion_ms": 0,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 6367,
+        "seconds": 68.4799,
+        "fps": 92.98,
+        "p50_ms": 10.6973,
+        "p95_ms": 16.5284,
+        "p99_ms": 19.8072,
+        "p999_ms": 28.9016,
+        "max_ms": 36.4437,
+        "over_16_67ms": 292,
+        "over_16_67ms_per_min": 255.84,
+        "over_21ms": 30,
+        "over_21ms_per_min": 26.29,
+        "over_33_33ms": 3,
+        "over_33_33ms_per_min": 2.63
+      },
+      "ready": {
+        "n": 6367,
+        "p50_ms": 10.3509,
+        "p95_ms": 14.5119,
+        "p99_ms": 17.9238,
+        "max_ms": 35.7932,
+        "over_21ms": 21
+      },
+      "ready_to_present": {
+        "n": 6367,
+        "p50_ms": 3.3064,
+        "p95_ms": 7.174,
+        "p99_ms": 8.6721,
+        "max_ms": 13.3658,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 75.005,
+        "encoded": 8999,
+        "encode_fps": 119.98,
+        "skipped": 0,
+        "capture_restarts": 0,
+        "capture_fps": 358.32,
+        "video_mbps": 13.312,
+        "delivery_extra": 0
+      },
+      "guest": {
+        "intervals": 6971,
+        "seconds": 75.0389,
+        "fps": 92.9,
+        "p50_ms": 10.7091,
+        "p95_ms": 16.568,
+        "p99_ms": 19.9633,
+        "p999_ms": 31.401,
+        "max_ms": 63.106,
+        "over_16_67ms": 323,
+        "over_16_67ms_per_min": 258.27,
+        "over_21ms": 36,
+        "over_21ms_per_min": 28.79,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 3.2,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 74.999,
+        "decode_fps": 120.0,
+        "rendered_callbacks_fps": 120.0,
+        "drops": 0,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 7,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8999,
+          "p50_ms": 8.333,
+          "p95_ms": 9.083,
+          "p99_ms": 12.125,
+          "max_ms": 12.79,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 8999,
+          "p50_ms": 1.38,
+          "p95_ms": 2.242,
+          "p99_ms": 2.653,
+          "max_ms": 4.406,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8999,
+          "p50_ms": 0.08,
+          "p95_ms": 0.129,
+          "p99_ms": 0.17,
+          "max_ms": 8.541,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8999,
+          "p50_ms": 8.345,
+          "p95_ms": 9.439,
+          "p99_ms": 12.155,
+          "max_ms": 17.373,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 8999,
+          "p50_ms": 9.124,
+          "p95_ms": 11.873,
+          "p99_ms": 14.62,
+          "max_ms": 28.223,
+          "over_21ms": 6,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 8999,
+          "p50_ms": 8.34,
+          "p95_ms": 10.503,
+          "p99_ms": 13.095,
+          "max_ms": 22.547,
+          "over_21ms": 2,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 8999,
+          "p50_ms": 0.551,
+          "p95_ms": 1.609,
+          "p99_ms": 2.504,
+          "max_ms": 7.261,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8999,
+          "p50_ms": 8.107,
+          "p95_ms": 13.292,
+          "p99_ms": 18.271,
+          "max_ms": 43.292,
+          "over_21ms": 44,
+          "over_33ms": 6,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8999,
+          "p50_ms": 8.164,
+          "p95_ms": 13.907,
+          "p99_ms": 17.945,
+          "max_ms": 43.189,
+          "over_21ms": 27,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 8999,
+          "p50_ms": 8.327,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 22.829,
+          "over_21ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "pixel_surface": {
+        "intervals": 8840,
+        "seconds": 74.2446,
+        "fps": 119.07,
+        "p50_ms": 8.3348,
+        "p95_ms": 8.4108,
+        "p99_ms": 8.5752,
+        "p999_ms": 16.7288,
+        "max_ms": 33.3317,
+        "over_16_67ms": 41,
+        "over_16_67ms_per_min": 33.13,
+        "over_21ms": 6,
+        "over_21ms_per_min": 4.85,
+        "over_33_33ms": 0,
+        "over_33_33ms_per_min": 0.0
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-150223",
+      "epoch": 1,
+      "measurement": "trialgame-150302",
+      "first": 81,
+      "last": 155,
+      "cores": 8,
+      "mode": "lite8",
+      "motion_ms": 0,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 6374,
+        "seconds": 68.4892,
+        "fps": 93.07,
+        "p50_ms": 10.4637,
+        "p95_ms": 15.4025,
+        "p99_ms": 19.8426,
+        "p999_ms": 30.0614,
+        "max_ms": 75.9584,
+        "over_16_67ms": 188,
+        "over_16_67ms_per_min": 164.7,
+        "over_21ms": 41,
+        "over_21ms_per_min": 35.92,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.38
+      },
+      "ready": {
+        "n": 6374,
+        "p50_ms": 10.455,
+        "p95_ms": 15.4032,
+        "p99_ms": 19.2313,
+        "max_ms": 70.7838,
+        "over_21ms": 31
+      },
+      "ready_to_present": {
+        "n": 6374,
+        "p50_ms": 2.1732,
+        "p95_ms": 4.4256,
+        "p99_ms": 5.7428,
+        "max_ms": 14.1561,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 74.995,
+        "encoded": 8997,
+        "encode_fps": 119.97,
+        "skipped": 11,
+        "capture_restarts": 0,
+        "capture_fps": 357.32,
+        "video_mbps": 13.527,
+        "delivery_extra": 0
+      },
+      "guest": {
+        "intervals": 6978,
+        "seconds": 74.9049,
+        "fps": 93.16,
+        "p50_ms": 10.4822,
+        "p95_ms": 15.3142,
+        "p99_ms": 19.3956,
+        "p999_ms": 30.0614,
+        "max_ms": 75.9584,
+        "over_16_67ms": 195,
+        "over_16_67ms_per_min": 156.2,
+        "over_21ms": 41,
+        "over_21ms_per_min": 32.84,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.01,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 74.997,
+        "decode_fps": 119.98,
+        "rendered_callbacks_fps": 119.96,
+        "drops": 0,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 14,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8997,
+          "p50_ms": 8.334,
+          "p95_ms": 10.976,
+          "p99_ms": 11.484,
+          "max_ms": 30.619,
+          "over_21ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 8997,
+          "p50_ms": 1.395,
+          "p95_ms": 2.343,
+          "p99_ms": 2.798,
+          "max_ms": 3.912,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8997,
+          "p50_ms": 0.08,
+          "p95_ms": 0.13,
+          "p99_ms": 0.168,
+          "max_ms": 0.535,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8997,
+          "p50_ms": 8.347,
+          "p95_ms": 10.844,
+          "p99_ms": 11.761,
+          "max_ms": 30.707,
+          "over_21ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 8997,
+          "p50_ms": 9.015,
+          "p95_ms": 11.973,
+          "p99_ms": 15.897,
+          "max_ms": 51.836,
+          "over_21ms": 17,
+          "over_33ms": 5,
+          "over_50ms": 1,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 8997,
+          "p50_ms": 8.346,
+          "p95_ms": 11.41,
+          "p99_ms": 13.54,
+          "max_ms": 46.591,
+          "over_21ms": 3,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 8997,
+          "p50_ms": 0.54,
+          "p95_ms": 1.641,
+          "p99_ms": 2.654,
+          "max_ms": 24.47,
+          "over_21ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8997,
+          "p50_ms": 7.984,
+          "p95_ms": 13.915,
+          "p99_ms": 20.232,
+          "max_ms": 64.561,
+          "over_21ms": 79,
+          "over_33ms": 16,
+          "over_50ms": 2,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8997,
+          "p50_ms": 8.146,
+          "p95_ms": 14.258,
+          "p99_ms": 19.023,
+          "max_ms": 49.131,
+          "over_21ms": 56,
+          "over_33ms": 6,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 8997,
+          "p50_ms": 8.327,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 43.471,
+          "over_21ms": 6,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "pixel_surface": {
+        "intervals": 8838,
+        "seconds": 74.2772,
+        "fps": 118.99,
+        "p50_ms": 8.3351,
+        "p95_ms": 8.411,
+        "p99_ms": 8.5958,
+        "p999_ms": 24.9442,
+        "max_ms": 41.6508,
+        "over_16_67ms": 34,
+        "over_16_67ms_per_min": 27.46,
+        "over_21ms": 10,
+        "over_21ms_per_min": 8.08,
+        "over_33_33ms": 2,
+        "over_33_33ms_per_min": 1.62
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-150550",
+      "epoch": 1,
+      "measurement": "trialgame-150618",
+      "first": 71,
+      "last": 144,
+      "cores": 8,
+      "mode": "mesa8",
+      "motion_ms": 0,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 6915,
+        "seconds": 68.435,
+        "fps": 101.04,
+        "p50_ms": 9.0954,
+        "p95_ms": 15.8148,
+        "p99_ms": 19.8622,
+        "p999_ms": 30.0473,
+        "max_ms": 65.8271,
+        "over_16_67ms": 218,
+        "over_16_67ms_per_min": 191.13,
+        "over_21ms": 44,
+        "over_21ms_per_min": 38.58,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 3.51
+      },
+      "ready": {
+        "n": 6915,
+        "p50_ms": 9.522,
+        "p95_ms": 13.7988,
+        "p99_ms": 17.9054,
+        "max_ms": 68.1453,
+        "over_21ms": 30
+      },
+      "ready_to_present": {
+        "n": 6915,
+        "p50_ms": 3.1807,
+        "p95_ms": 7.4749,
+        "p99_ms": 9.2178,
+        "max_ms": 15.7139,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 74.005,
+        "encoded": 8837,
+        "encode_fps": 119.41,
+        "skipped": 180,
+        "capture_restarts": 0,
+        "capture_fps": 359.0,
+        "video_mbps": 13.509,
+        "delivery_extra": 0
+      },
+      "guest": {
+        "intervals": 7472,
+        "seconds": 74.0039,
+        "fps": 100.97,
+        "p50_ms": 9.1127,
+        "p95_ms": 15.8375,
+        "p99_ms": 19.8413,
+        "p999_ms": 29.6414,
+        "max_ms": 65.8271,
+        "over_16_67ms": 235,
+        "over_16_67ms_per_min": 190.53,
+        "over_21ms": 46,
+        "over_21ms_per_min": 37.3,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 3.24,
+        "history_gaps": 0,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 74.009,
+        "decode_fps": 119.4,
+        "rendered_callbacks_fps": 119.39,
+        "drops": 0,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 12,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8837,
+          "p50_ms": 8.335,
+          "p95_ms": 11.001,
+          "p99_ms": 11.951,
+          "max_ms": 83.314,
+          "over_21ms": 14,
+          "over_33ms": 7,
+          "over_50ms": 2,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 8837,
+          "p50_ms": 1.35,
+          "p95_ms": 2.075,
+          "p99_ms": 2.76,
+          "max_ms": 4.335,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8837,
+          "p50_ms": 0.082,
+          "p95_ms": 0.133,
+          "p99_ms": 0.173,
+          "max_ms": 4.802,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8837,
+          "p50_ms": 8.34,
+          "p95_ms": 10.954,
+          "p99_ms": 12.051,
+          "max_ms": 83.306,
+          "over_21ms": 14,
+          "over_33ms": 6,
+          "over_50ms": 2,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 8837,
+          "p50_ms": 9.216,
+          "p95_ms": 13.295,
+          "p99_ms": 23.461,
+          "max_ms": 120.611,
+          "over_21ms": 106,
+          "over_33ms": 48,
+          "over_50ms": 24,
+          "over_100ms": 3
+        },
+        "receive_gap": {
+          "n": 8837,
+          "p50_ms": 8.342,
+          "p95_ms": 11.595,
+          "p99_ms": 14.304,
+          "max_ms": 68.331,
+          "over_21ms": 16,
+          "over_33ms": 8,
+          "over_50ms": 3,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 8837,
+          "p50_ms": 0.545,
+          "p95_ms": 1.614,
+          "p99_ms": 2.775,
+          "max_ms": 11.769,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8837,
+          "p50_ms": 8.06,
+          "p95_ms": 13.936,
+          "p99_ms": 19.551,
+          "max_ms": 40.538,
+          "over_21ms": 65,
+          "over_33ms": 3,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8837,
+          "p50_ms": 8.133,
+          "p95_ms": 14.383,
+          "p99_ms": 19.423,
+          "max_ms": 74.266,
+          "over_21ms": 53,
+          "over_33ms": 8,
+          "over_50ms": 4,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 8837,
+          "p50_ms": 8.333,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 64.03,
+          "over_21ms": 8,
+          "over_33ms": 3,
+          "over_50ms": 2,
+          "over_100ms": 0
+        }
+      },
+      "pixel_surface": {
+        "intervals": 8682,
+        "seconds": 74.0197,
+        "fps": 117.29,
+        "p50_ms": 8.3352,
+        "p95_ms": 8.4287,
+        "p99_ms": 16.67,
+        "p999_ms": 33.3249,
+        "max_ms": 83.2023,
+        "over_16_67ms": 93,
+        "over_16_67ms_per_min": 75.39,
+        "over_21ms": 17,
+        "over_21ms_per_min": 13.78,
+        "over_33_33ms": 7,
+        "over_33_33ms_per_min": 5.67
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-150905",
+      "epoch": 1,
+      "measurement": "trialgame-150933",
+      "first": 85,
+      "last": 159,
+      "cores": 6,
+      "mode": "stock6",
+      "motion_ms": 0,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 7075,
+        "seconds": 68.476,
+        "fps": 103.32,
+        "p50_ms": 8.9987,
+        "p95_ms": 13.5716,
+        "p99_ms": 17.5424,
+        "p999_ms": 29.6271,
+        "max_ms": 62.6181,
+        "over_16_67ms": 115,
+        "over_16_67ms_per_min": 100.77,
+        "over_21ms": 24,
+        "over_21ms_per_min": 21.03,
+        "over_33_33ms": 6,
+        "over_33_33ms_per_min": 5.26
+      },
+      "ready": {
+        "n": 7075,
+        "p50_ms": 9.1885,
+        "p95_ms": 14.3486,
+        "p99_ms": 17.6604,
+        "max_ms": 64.6101,
+        "over_21ms": 30
+      },
+      "ready_to_present": {
+        "n": 7075,
+        "p50_ms": 2.2346,
+        "p95_ms": 4.8674,
+        "p99_ms": 6.1377,
+        "max_ms": 12.6404,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 75.0,
+        "encoded": 8972,
+        "encode_fps": 119.63,
+        "skipped": 132,
+        "capture_restarts": 0,
+        "capture_fps": 358.6,
+        "video_mbps": 14.025,
+        "delivery_extra": 0
+      },
+      "guest": {
+        "intervals": 7778,
+        "seconds": 75.0326,
+        "fps": 103.66,
+        "p50_ms": 8.9814,
+        "p95_ms": 13.5422,
+        "p99_ms": 17.4926,
+        "p999_ms": 29.6271,
+        "max_ms": 62.6181,
+        "over_16_67ms": 122,
+        "over_16_67ms_per_min": 97.56,
+        "over_21ms": 27,
+        "over_21ms_per_min": 21.59,
+        "over_33_33ms": 6,
+        "over_33_33ms_per_min": 4.8,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 75.002,
+        "decode_fps": 119.57,
+        "rendered_callbacks_fps": 119.58,
+        "drops": 1,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 8,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8972,
+          "p50_ms": 8.334,
+          "p95_ms": 11.081,
+          "p99_ms": 11.917,
+          "max_ms": 36.099,
+          "over_21ms": 15,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 8972,
+          "p50_ms": 1.372,
+          "p95_ms": 2.391,
+          "p99_ms": 2.737,
+          "max_ms": 4.07,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8972,
+          "p50_ms": 0.079,
+          "p95_ms": 0.13,
+          "p99_ms": 0.166,
+          "max_ms": 0.522,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8972,
+          "p50_ms": 8.347,
+          "p95_ms": 11.109,
+          "p99_ms": 12.23,
+          "max_ms": 36.402,
+          "over_21ms": 15,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 8972,
+          "p50_ms": 8.824,
+          "p95_ms": 12.967,
+          "p99_ms": 24.817,
+          "max_ms": 58.354,
+          "over_21ms": 126,
+          "over_33ms": 47,
+          "over_50ms": 4,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 8972,
+          "p50_ms": 8.344,
+          "p95_ms": 11.655,
+          "p99_ms": 14.001,
+          "max_ms": 39.142,
+          "over_21ms": 19,
+          "over_33ms": 3,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 8969,
+          "p50_ms": 0.515,
+          "p95_ms": 1.587,
+          "p99_ms": 2.452,
+          "max_ms": 15.076,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8969,
+          "p50_ms": 7.877,
+          "p95_ms": 13.826,
+          "p99_ms": 20.548,
+          "max_ms": 57.875,
+          "over_21ms": 84,
+          "over_33ms": 9,
+          "over_50ms": 1,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8969,
+          "p50_ms": 8.175,
+          "p95_ms": 14.315,
+          "p99_ms": 20.601,
+          "max_ms": 53.912,
+          "over_21ms": 83,
+          "over_33ms": 12,
+          "over_50ms": 1,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 8969,
+          "p50_ms": 8.336,
+          "p95_ms": 8.384,
+          "p99_ms": 8.384,
+          "max_ms": 38.401,
+          "over_21ms": 4,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "pixel_surface": {
+        "intervals": 8624,
+        "seconds": 74.0197,
+        "fps": 116.51,
+        "p50_ms": 8.3356,
+        "p95_ms": 8.4449,
+        "p99_ms": 16.6862,
+        "p999_ms": 33.2507,
+        "max_ms": 50.0376,
+        "over_16_67ms": 135,
+        "over_16_67ms_per_min": 109.43,
+        "over_21ms": 30,
+        "over_21ms_per_min": 24.32,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.05
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-151340",
+      "epoch": 1,
+      "measurement": "trialgame-151415",
+      "first": 70,
+      "last": 144,
+      "cores": 4,
+      "mode": "motion4",
+      "motion_ms": 6,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 6865,
+        "seconds": 68.4549,
+        "fps": 100.29,
+        "p50_ms": 9.1948,
+        "p95_ms": 14.3856,
+        "p99_ms": 18.3561,
+        "p999_ms": 33.8608,
+        "max_ms": 67.5311,
+        "over_16_67ms": 165,
+        "over_16_67ms_per_min": 144.62,
+        "over_21ms": 37,
+        "over_21ms_per_min": 32.43,
+        "over_33_33ms": 7,
+        "over_33_33ms_per_min": 6.14
+      },
+      "ready": {
+        "n": 6865,
+        "p50_ms": 9.5225,
+        "p95_ms": 15.235,
+        "p99_ms": 19.0867,
+        "max_ms": 66.0226,
+        "over_21ms": 37
+      },
+      "ready_to_present": {
+        "n": 6865,
+        "p50_ms": 2.3644,
+        "p95_ms": 5.2791,
+        "p99_ms": 6.3402,
+        "max_ms": 13.7638,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 75.002,
+        "encoded": 8897,
+        "encode_fps": 118.62,
+        "skipped": 389,
+        "capture_restarts": 0,
+        "capture_fps": 357.22,
+        "video_mbps": 14.837,
+        "delivery_extra": 0
+      },
+      "guest": {
+        "intervals": 7525,
+        "seconds": 74.9377,
+        "fps": 100.42,
+        "p50_ms": 9.1817,
+        "p95_ms": 14.4147,
+        "p99_ms": 18.5605,
+        "p999_ms": 33.2872,
+        "max_ms": 67.5311,
+        "over_16_67ms": 185,
+        "over_16_67ms_per_min": 148.12,
+        "over_21ms": 40,
+        "over_21ms_per_min": 32.03,
+        "over_33_33ms": 7,
+        "over_33_33ms_per_min": 5.6,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 75.003,
+        "decode_fps": 118.62,
+        "rendered_callbacks_fps": 118.62,
+        "drops": 0,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 19,
+        "audio_underruns_delta": 1
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8897,
+          "p50_ms": 8.336,
+          "p95_ms": 11.074,
+          "p99_ms": 12.107,
+          "max_ms": 208.321,
+          "over_21ms": 29,
+          "over_33ms": 12,
+          "over_50ms": 4,
+          "over_100ms": 1
+        },
+        "encode": {
+          "n": 8897,
+          "p50_ms": 1.555,
+          "p95_ms": 2.296,
+          "p99_ms": 2.611,
+          "max_ms": 4.844,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8897,
+          "p50_ms": 0.088,
+          "p95_ms": 0.136,
+          "p99_ms": 0.178,
+          "max_ms": 7.612,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8897,
+          "p50_ms": 8.328,
+          "p95_ms": 11.124,
+          "p99_ms": 12.237,
+          "max_ms": 207.924,
+          "over_21ms": 28,
+          "over_33ms": 12,
+          "over_50ms": 4,
+          "over_100ms": 1
+        },
+        "ack": {
+          "n": 8897,
+          "p50_ms": 9.017,
+          "p95_ms": 13.48,
+          "p99_ms": 35.591,
+          "max_ms": 231.276,
+          "over_21ms": 197,
+          "over_33ms": 103,
+          "over_50ms": 48,
+          "over_100ms": 4
+        },
+        "receive_gap": {
+          "n": 8897,
+          "p50_ms": 8.323,
+          "p95_ms": 11.637,
+          "p99_ms": 14.591,
+          "max_ms": 208.357,
+          "over_21ms": 29,
+          "over_33ms": 15,
+          "over_50ms": 6,
+          "over_100ms": 1
+        },
+        "input_wait": {
+          "n": 8897,
+          "p50_ms": 0.546,
+          "p95_ms": 1.668,
+          "p99_ms": 2.513,
+          "max_ms": 8.596,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8897,
+          "p50_ms": 8.013,
+          "p95_ms": 13.222,
+          "p99_ms": 18.887,
+          "max_ms": 45.642,
+          "over_21ms": 56,
+          "over_33ms": 9,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8897,
+          "p50_ms": 8.176,
+          "p95_ms": 14.275,
+          "p99_ms": 19.791,
+          "max_ms": 209.58,
+          "over_21ms": 64,
+          "over_33ms": 18,
+          "over_50ms": 6,
+          "over_100ms": 1
+        },
+        "callback_gap": {
+          "n": 8897,
+          "p50_ms": 8.333,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 193.348,
+          "over_21ms": 18,
+          "over_33ms": 6,
+          "over_50ms": 4,
+          "over_100ms": 1
+        }
+      },
+      "motion": {
+        "motion_slots": 8882,
+        "source_changes": 7415,
+        "source_repeats": 1805,
+        "interpolated": 5632,
+        "output_repeats": 272,
+        "motion_hold_us": 34031118,
+        "hold_ms": 3.831,
+        "changed_out_per_s": 114.797,
+        "changed_in_per_s": 94.357
+      },
+      "pixel_surface": {
+        "intervals": 8708,
+        "seconds": 74.3521,
+        "fps": 117.12,
+        "p50_ms": 8.3355,
+        "p95_ms": 8.4191,
+        "p99_ms": 16.657,
+        "p999_ms": 41.6684,
+        "max_ms": 208.2985,
+        "over_16_67ms": 76,
+        "over_16_67ms_per_min": 61.33,
+        "over_21ms": 32,
+        "over_21ms_per_min": 25.82,
+        "over_33_33ms": 15,
+        "over_33_33ms_per_min": 12.1
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-151800",
+      "epoch": 1,
+      "measurement": "trialgame-151833",
+      "first": 60,
+      "last": 134,
+      "cores": 6,
+      "mode": "motion6",
+      "motion_ms": 8,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 7031,
+        "seconds": 68.6907,
+        "fps": 102.36,
+        "p50_ms": 9.1181,
+        "p95_ms": 16.2904,
+        "p99_ms": 19.7143,
+        "p999_ms": 29.084,
+        "max_ms": 66.9654,
+        "over_16_67ms": 301,
+        "over_16_67ms_per_min": 262.92,
+        "over_21ms": 46,
+        "over_21ms_per_min": 40.18,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 3.49
+      },
+      "ready": {
+        "n": 7031,
+        "p50_ms": 9.5012,
+        "p95_ms": 14.0027,
+        "p99_ms": 17.5395,
+        "max_ms": 62.2327,
+        "over_21ms": 21
+      },
+      "ready_to_present": {
+        "n": 7031,
+        "p50_ms": 3.2777,
+        "p95_ms": 7.8108,
+        "p99_ms": 9.618,
+        "max_ms": 18.2497,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 75.01,
+        "encoded": 8984,
+        "encode_fps": 119.77,
+        "skipped": 78,
+        "capture_restarts": 0,
+        "capture_fps": 358.06,
+        "video_mbps": 14.926,
+        "delivery_extra": 13
+      },
+      "guest": {
+        "intervals": 7674,
+        "seconds": 75.0266,
+        "fps": 102.28,
+        "p50_ms": 9.1257,
+        "p95_ms": 16.3437,
+        "p99_ms": 19.9016,
+        "p999_ms": 29.7012,
+        "max_ms": 66.9654,
+        "over_16_67ms": 332,
+        "over_16_67ms_per_min": 265.51,
+        "over_21ms": 54,
+        "over_21ms_per_min": 43.18,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.0,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 75.004,
+        "decode_fps": 119.78,
+        "rendered_callbacks_fps": 119.77,
+        "drops": 0,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 12,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8984,
+          "p50_ms": 8.331,
+          "p95_ms": 10.681,
+          "p99_ms": 12.056,
+          "max_ms": 44.4,
+          "over_21ms": 3,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 8984,
+          "p50_ms": 1.548,
+          "p95_ms": 2.248,
+          "p99_ms": 2.598,
+          "max_ms": 4.86,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8984,
+          "p50_ms": 0.092,
+          "p95_ms": 0.145,
+          "p99_ms": 0.184,
+          "max_ms": 5.97,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8984,
+          "p50_ms": 8.3215,
+          "p95_ms": 10.544,
+          "p99_ms": 11.946,
+          "max_ms": 44.563,
+          "over_21ms": 3,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 8984,
+          "p50_ms": 9.1015,
+          "p95_ms": 12.974,
+          "p99_ms": 24.231,
+          "max_ms": 76.632,
+          "over_21ms": 126,
+          "over_33ms": 41,
+          "over_50ms": 4,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 8984,
+          "p50_ms": 8.332,
+          "p95_ms": 11.235,
+          "p99_ms": 13.585,
+          "max_ms": 42.944,
+          "over_21ms": 7,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 8984,
+          "p50_ms": 0.553,
+          "p95_ms": 1.624,
+          "p99_ms": 2.506,
+          "max_ms": 7.962,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8984,
+          "p50_ms": 8.0095,
+          "p95_ms": 12.665,
+          "p99_ms": 19.236,
+          "max_ms": 39.812,
+          "over_21ms": 58,
+          "over_33ms": 6,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8984,
+          "p50_ms": 8.2405,
+          "p95_ms": 13.683,
+          "p99_ms": 18.043,
+          "max_ms": 45.156,
+          "over_21ms": 36,
+          "over_33ms": 4,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 8984,
+          "p50_ms": 8.335,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 30.072,
+          "over_21ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "motion": {
+        "motion_slots": 8973,
+        "source_changes": 7496,
+        "source_repeats": 2237,
+        "interpolated": 5455,
+        "output_repeats": 294,
+        "motion_hold_us": 51086557,
+        "hold_ms": 5.693,
+        "changed_out_per_s": 115.705,
+        "changed_in_per_s": 89.801
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-152127",
+      "epoch": 1,
+      "measurement": "trialgame-152203",
+      "first": 61,
+      "last": 135,
+      "cores": 6,
+      "mode": "mesa_motion6",
+      "motion_ms": 6,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 6548,
+        "seconds": 68.5131,
+        "fps": 95.57,
+        "p50_ms": 10.0881,
+        "p95_ms": 16.662,
+        "p99_ms": 20.3536,
+        "p999_ms": 29.8499,
+        "max_ms": 81.5421,
+        "over_16_67ms": 326,
+        "over_16_67ms_per_min": 285.49,
+        "over_21ms": 49,
+        "over_21ms_per_min": 42.91,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.38
+      },
+      "ready": {
+        "n": 6548,
+        "p50_ms": 10.0953,
+        "p95_ms": 14.7672,
+        "p99_ms": 18.9187,
+        "max_ms": 76.688,
+        "over_21ms": 30
+      },
+      "ready_to_present": {
+        "n": 6548,
+        "p50_ms": 3.1582,
+        "p95_ms": 7.3734,
+        "p99_ms": 8.9579,
+        "max_ms": 15.4363,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 74.995,
+        "encoded": 8999,
+        "encode_fps": 119.99,
+        "skipped": 0,
+        "capture_restarts": 0,
+        "capture_fps": 356.77,
+        "video_mbps": 14.765,
+        "delivery_extra": 63
+      },
+      "guest": {
+        "intervals": 7180,
+        "seconds": 75.0011,
+        "fps": 95.73,
+        "p50_ms": 10.0451,
+        "p95_ms": 16.6354,
+        "p99_ms": 20.3954,
+        "p999_ms": 30.5644,
+        "max_ms": 81.5421,
+        "over_16_67ms": 351,
+        "over_16_67ms_per_min": 280.8,
+        "over_21ms": 57,
+        "over_21ms_per_min": 45.6,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.0,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 74.994,
+        "decode_fps": 120.01,
+        "rendered_callbacks_fps": 120.01,
+        "drops": 0,
+        "max_thermal_status": 0,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 19,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 8999,
+          "p50_ms": 8.331,
+          "p95_ms": 8.812,
+          "p99_ms": 12.268,
+          "max_ms": 12.73,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 8999,
+          "p50_ms": 1.59,
+          "p95_ms": 2.383,
+          "p99_ms": 2.723,
+          "max_ms": 4.664,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 8999,
+          "p50_ms": 0.095,
+          "p95_ms": 0.137,
+          "p99_ms": 0.171,
+          "max_ms": 0.497,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 8999,
+          "p50_ms": 8.319,
+          "p95_ms": 9.426,
+          "p99_ms": 12.664,
+          "max_ms": 13.867,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 8999,
+          "p50_ms": 9.042,
+          "p95_ms": 12.411,
+          "p99_ms": 25.621,
+          "max_ms": 77.016,
+          "over_21ms": 130,
+          "over_33ms": 51,
+          "over_50ms": 12,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 8999,
+          "p50_ms": 8.324,
+          "p95_ms": 10.814,
+          "p99_ms": 13.741,
+          "max_ms": 40.821,
+          "over_21ms": 10,
+          "over_33ms": 4,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 8999,
+          "p50_ms": 0.556,
+          "p95_ms": 1.616,
+          "p99_ms": 2.377,
+          "max_ms": 19.001,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 8999,
+          "p50_ms": 7.919,
+          "p95_ms": 12.347,
+          "p99_ms": 17.317,
+          "max_ms": 43.35,
+          "over_21ms": 41,
+          "over_33ms": 6,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 8999,
+          "p50_ms": 8.212,
+          "p95_ms": 13.575,
+          "p99_ms": 17.18,
+          "max_ms": 46.884,
+          "over_21ms": 36,
+          "over_33ms": 6,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 8999,
+          "p50_ms": 8.326,
+          "p95_ms": 8.381,
+          "p99_ms": 8.384,
+          "max_ms": 30.18,
+          "over_21ms": 3,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "motion": {
+        "motion_slots": 8988,
+        "source_changes": 7066,
+        "source_repeats": 2406,
+        "interpolated": 4999,
+        "output_repeats": 493,
+        "motion_hold_us": 30257114,
+        "hold_ms": 3.366,
+        "changed_out_per_s": 113.274,
+        "changed_in_per_s": 87.766
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-152614",
+      "epoch": 1,
+      "measurement": "trialgame-152652",
+      "first": 63,
+      "last": 137,
+      "cores": 6,
+      "mode": "long_build",
+      "motion_ms": 8,
+      "slots": 10,
+      "guest_slots": {
+        "intervals": 7061,
+        "seconds": 68.5495,
+        "fps": 103.01,
+        "p50_ms": 9.041,
+        "p95_ms": 16.1009,
+        "p99_ms": 19.8296,
+        "p999_ms": 29.4087,
+        "max_ms": 66.0674,
+        "over_16_67ms": 254,
+        "over_16_67ms_per_min": 222.32,
+        "over_21ms": 45,
+        "over_21ms_per_min": 39.39,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.38
+      },
+      "ready": {
+        "n": 7061,
+        "p50_ms": 9.353,
+        "p95_ms": 13.7232,
+        "p99_ms": 17.6154,
+        "max_ms": 65.5087,
+        "over_21ms": 24
+      },
+      "ready_to_present": {
+        "n": 7061,
+        "p50_ms": 3.2963,
+        "p95_ms": 7.6299,
+        "p99_ms": 9.2878,
+        "max_ms": 15.9388,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 75.004,
+        "encoded": 9000,
+        "encode_fps": 119.99,
+        "skipped": 0,
+        "capture_restarts": 0,
+        "capture_fps": 359.26,
+        "video_mbps": 15.085,
+        "delivery_extra": 33
+      },
+      "guest": {
+        "intervals": 7744,
+        "seconds": 74.9342,
+        "fps": 103.34,
+        "p50_ms": 9.0135,
+        "p95_ms": 16.0632,
+        "p99_ms": 19.7593,
+        "p999_ms": 29.9744,
+        "max_ms": 66.0674,
+        "over_16_67ms": 273,
+        "over_16_67ms_per_min": 218.59,
+        "over_21ms": 49,
+        "over_21ms_per_min": 39.23,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 4.0,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 75.003,
+        "decode_fps": 119.98,
+        "rendered_callbacks_fps": 119.98,
+        "drops": 0,
+        "max_thermal_status": 1,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 12,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 9000,
+          "p50_ms": 8.333,
+          "p95_ms": 11.027,
+          "p99_ms": 11.351,
+          "max_ms": 12.574,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 9000,
+          "p50_ms": 1.629,
+          "p95_ms": 2.394,
+          "p99_ms": 2.758,
+          "max_ms": 4.752,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 9000,
+          "p50_ms": 0.089,
+          "p95_ms": 0.137,
+          "p99_ms": 0.176,
+          "max_ms": 7.474,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 9000,
+          "p50_ms": 8.326,
+          "p95_ms": 11.174,
+          "p99_ms": 11.903,
+          "max_ms": 15.939,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 9000,
+          "p50_ms": 9.012,
+          "p95_ms": 13.47,
+          "p99_ms": 21.216,
+          "max_ms": 51.097,
+          "over_21ms": 93,
+          "over_33ms": 28,
+          "over_50ms": 1,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 9000,
+          "p50_ms": 8.293,
+          "p95_ms": 11.854,
+          "p99_ms": 15.293,
+          "max_ms": 40.306,
+          "over_21ms": 12,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 9000,
+          "p50_ms": 0.545,
+          "p95_ms": 1.709,
+          "p99_ms": 2.665,
+          "max_ms": 11.115,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 9000,
+          "p50_ms": 7.999,
+          "p95_ms": 13.166,
+          "p99_ms": 20.629,
+          "max_ms": 45.212,
+          "over_21ms": 86,
+          "over_33ms": 16,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 9000,
+          "p50_ms": 8.1465,
+          "p95_ms": 14.266,
+          "p99_ms": 19.596,
+          "max_ms": 47.095,
+          "over_21ms": 63,
+          "over_33ms": 7,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 9000,
+          "p50_ms": 8.326,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 25.838,
+          "over_21ms": 4,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "motion": {
+        "motion_slots": 8980,
+        "source_changes": 7597,
+        "source_repeats": 2217,
+        "interpolated": 6717,
+        "output_repeats": 185,
+        "motion_hold_us": 53736000,
+        "hold_ms": 5.984,
+        "changed_out_per_s": 117.26,
+        "changed_in_per_s": 90.169
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-152614",
+      "epoch": 1,
+      "measurement": "trialgame-152652",
+      "first": 63,
+      "last": 287,
+      "cores": 6,
+      "mode": "long_build",
+      "motion_ms": 8,
+      "slots": 30,
+      "guest_slots": {
+        "intervals": 20789,
+        "seconds": 205.464,
+        "fps": 101.18,
+        "p50_ms": 9.1881,
+        "p95_ms": 16.1552,
+        "p99_ms": 19.8142,
+        "p999_ms": 30.8194,
+        "max_ms": 66.0674,
+        "over_16_67ms": 777,
+        "over_16_67ms_per_min": 226.9,
+        "over_21ms": 123,
+        "over_21ms_per_min": 35.92,
+        "over_33_33ms": 14,
+        "over_33_33ms_per_min": 4.09
+      },
+      "ready": {
+        "n": 20789,
+        "p50_ms": 9.5695,
+        "p95_ms": 14.018,
+        "p99_ms": 17.7342,
+        "max_ms": 65.5087,
+        "over_21ms": 67
+      },
+      "ready_to_present": {
+        "n": 20789,
+        "p50_ms": 3.2463,
+        "p95_ms": 7.5841,
+        "p99_ms": 9.2428,
+        "max_ms": 16.2383,
+        "over_21ms": 0
+      },
+      "stream": {
+        "seconds": 225.007,
+        "encoded": 27000,
+        "encode_fps": 120.0,
+        "skipped": 0,
+        "capture_restarts": 0,
+        "capture_fps": 359.25,
+        "video_mbps": 15.541,
+        "delivery_extra": 79
+      },
+      "guest": {
+        "intervals": 22827,
+        "seconds": 224.9433,
+        "fps": 101.48,
+        "p50_ms": 9.1506,
+        "p95_ms": 16.1055,
+        "p99_ms": 19.7866,
+        "p999_ms": 30.5195,
+        "max_ms": 66.0674,
+        "over_16_67ms": 832,
+        "over_16_67ms_per_min": 221.92,
+        "over_21ms": 138,
+        "over_21ms_per_min": 36.81,
+        "over_33_33ms": 14,
+        "over_33_33ms_per_min": 3.73,
+        "history_gaps": 0,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 225.004,
+        "decode_fps": 120.0,
+        "rendered_callbacks_fps": 119.99,
+        "drops": 0,
+        "max_thermal_status": 1,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 12,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 27000,
+          "p50_ms": 8.334,
+          "p95_ms": 10.172,
+          "p99_ms": 11.15,
+          "max_ms": 12.681,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 27000,
+          "p50_ms": 1.628,
+          "p95_ms": 2.376,
+          "p99_ms": 2.682,
+          "max_ms": 5.173,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 27000,
+          "p50_ms": 0.089,
+          "p95_ms": 0.136,
+          "p99_ms": 0.174,
+          "max_ms": 7.838,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 27000,
+          "p50_ms": 8.327,
+          "p95_ms": 10.155,
+          "p99_ms": 11.598,
+          "max_ms": 15.939,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 27000,
+          "p50_ms": 9.051,
+          "p95_ms": 12.902,
+          "p99_ms": 20.368,
+          "max_ms": 70.273,
+          "over_21ms": 245,
+          "over_33ms": 66,
+          "over_50ms": 9,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 27000,
+          "p50_ms": 8.321,
+          "p95_ms": 11.205,
+          "p99_ms": 14.201,
+          "max_ms": 40.306,
+          "over_21ms": 20,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 27000,
+          "p50_ms": 0.558,
+          "p95_ms": 1.685,
+          "p99_ms": 2.62,
+          "max_ms": 17.623,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 27000,
+          "p50_ms": 8.0015,
+          "p95_ms": 13.065,
+          "p99_ms": 20.218,
+          "max_ms": 65.245,
+          "over_21ms": 224,
+          "over_33ms": 29,
+          "over_50ms": 2,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 27000,
+          "p50_ms": 8.208,
+          "p95_ms": 13.82,
+          "p99_ms": 18.674,
+          "max_ms": 47.095,
+          "over_21ms": 150,
+          "over_33ms": 10,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 27000,
+          "p50_ms": 8.327,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 26.97,
+          "over_21ms": 7,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "motion": {
+        "motion_slots": 26953,
+        "source_changes": 22462,
+        "source_repeats": 6548,
+        "interpolated": 20098,
+        "output_repeats": 447,
+        "motion_hold_us": 160784000,
+        "hold_ms": 5.965,
+        "changed_out_per_s": 117.801,
+        "changed_in_per_s": 90.686
+      }
+    },
+    {
+      "session": "stream-whpx-20261219-153809",
+      "epoch": 1,
+      "first": 76,
+      "last": 255,
+      "cores": 6,
+      "mode": "release",
+      "motion_ms": 8,
+      "stream": {
+        "seconds": 180.005,
+        "encoded": 21596,
+        "encode_fps": 119.97,
+        "skipped": 14,
+        "capture_restarts": 0,
+        "capture_fps": 359.07,
+        "video_mbps": 15.313,
+        "delivery_extra": 48
+      },
+      "guest": {
+        "intervals": 18121,
+        "seconds": 179.9211,
+        "fps": 100.72,
+        "p50_ms": 9.4223,
+        "p95_ms": 15.939,
+        "p99_ms": 19.1697,
+        "p999_ms": 30.9663,
+        "max_ms": 62.5135,
+        "over_16_67ms": 586,
+        "over_16_67ms_per_min": 195.42,
+        "over_21ms": 79,
+        "over_21ms_per_min": 26.34,
+        "over_33_33ms": 11,
+        "over_33_33ms_per_min": 3.67,
+        "history_gaps": 0,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "client": {
+        "seconds": 180.005,
+        "decode_fps": 119.97,
+        "rendered_callbacks_fps": 119.97,
+        "drops": 0,
+        "max_thermal_status": 1,
+        "display_hz": [
+          120.0
+        ],
+        "audio_underruns_counter_end": 12,
+        "audio_underruns_delta": 0
+      },
+      "stages": {
+        "capture_gap": {
+          "n": 21596,
+          "p50_ms": 8.009,
+          "p95_ms": 12.155,
+          "p99_ms": 12.238,
+          "max_ms": 27.986,
+          "over_21ms": 2,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "encode": {
+          "n": 21596,
+          "p50_ms": 1.526,
+          "p95_ms": 2.206,
+          "p99_ms": 2.488,
+          "max_ms": 3.025,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "publish_delay": {
+          "n": 21596,
+          "p50_ms": 0.092,
+          "p95_ms": 0.146,
+          "p99_ms": 0.186,
+          "max_ms": 3.35,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "send_gap": {
+          "n": 21596,
+          "p50_ms": 7.769,
+          "p95_ms": 12.28,
+          "p99_ms": 12.911,
+          "max_ms": 28.364,
+          "over_21ms": 2,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 21596,
+          "p50_ms": 8.883,
+          "p95_ms": 12.48,
+          "p99_ms": 17.724,
+          "max_ms": 90.019,
+          "over_21ms": 136,
+          "over_33ms": 44,
+          "over_50ms": 18,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 21596,
+          "p50_ms": 7.916,
+          "p95_ms": 12.748,
+          "p99_ms": 14.374,
+          "max_ms": 43.859,
+          "over_21ms": 10,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "input_wait": {
+          "n": 21596,
+          "p50_ms": 0.531,
+          "p95_ms": 1.532,
+          "p99_ms": 2.487,
+          "max_ms": 12.081,
+          "over_21ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "decode": {
+          "n": 21596,
+          "p50_ms": 8.165,
+          "p95_ms": 13.157,
+          "p99_ms": 19.901,
+          "max_ms": 52.675,
+          "over_21ms": 166,
+          "over_33ms": 13,
+          "over_50ms": 1,
+          "over_100ms": 0
+        },
+        "submit_gap": {
+          "n": 21596,
+          "p50_ms": 7.887,
+          "p95_ms": 14.722,
+          "p99_ms": 18.809,
+          "max_ms": 45.265,
+          "over_21ms": 122,
+          "over_33ms": 6,
+          "over_50ms": 0,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 21596,
+          "p50_ms": 8.331,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 31.958,
+          "over_21ms": 4,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "motion": {
+        "motion_slots": 21596,
+        "source_changes": 17528,
+        "source_repeats": 5761,
+        "interpolated": 17141,
+        "output_repeats": 270,
+        "motion_hold_us": 137128000,
+        "hold_ms": 6.35,
+        "changed_out_per_s": 118.474,
+        "changed_in_per_s": 87.97
+      }
+    }
+  ],
+  "probe": {
+    "shift_px": [
+      [
+        8,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        -4,
+        2
+      ],
+      [
+        12,
+        -8
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "mae_reference": [
+      37.6624,
+      23.3196,
+      24.8689,
+      66.9445,
+      9.42979
+    ],
+    "mae_interpolation": [
+      0,
+      0.925531,
+      1.10493,
+      1.73224,
+      0.006213
+    ],
+    "static_hud_exact": true
+  },
+  "long_build": {
+    "exe_sha256": "7622dc879bfc513b0edf2404230965eb3e98bceca6db664e258c35c90054049c",
+    "dll_sha256": "c2e7a6ec7e9fa4ad6bf4cd882517ffb531fe3ec9169a2c823700cb3482bc9110"
+  },
+  "release": {
+    "exe_sha256": "32272285978e5b3b79ccd525e781f88eae26a2e3a15f952cfb3ae109331e64a8",
+    "dll_sha256": "a177fb7b6584705684c8329a94ea0fb815e9b40eb0049f83709ed56b2ab34bf7"
+  },
+  "touchscope": [
+    {
+      "seconds": 7.0,
+      "frames": 778,
+      "delayed_acks": 28,
+      "ack_delay_ms": 230,
+      "pcm_blocks": 327,
+      "reconnect": {
+        "frames": 833,
+        "keyframes": 1,
+        "pcm_blocks": 328
+      },
+      "exe_sha256": "32272285978e5b3b79ccd525e781f88eae26a2e3a15f952cfb3ae109331e64a8",
+      "stream_dll_sha256": "c2e7a6ec7e9fa4ad6bf4cd882517ffb531fe3ec9169a2c823700cb3482bc9110",
+      "steady": [
+        {
+          "epoch": 1,
+          "first": 2,
+          "last": 7,
+          "seconds": 6.001,
+          "encoded": 720,
+          "skipped": 0,
+          "motion_slots": 720,
+          "source_repeats": 0,
+          "output_repeats": 16,
+          "delivery_extra": 25
+        },
+        {
+          "epoch": 2,
+          "first": 2,
+          "last": 7,
+          "seconds": 5.999,
+          "encoded": 720,
+          "skipped": 0,
+          "motion_slots": 720,
+          "source_repeats": 0,
+          "output_repeats": 32,
+          "delivery_extra": 0
+        }
+      ]
+    },
+    {
+      "seconds": 7.0,
+      "frames": 778,
+      "delayed_acks": 28,
+      "ack_delay_ms": 230,
+      "pcm_blocks": 324,
+      "reconnect": {
+        "frames": 834,
+        "keyframes": 1,
+        "pcm_blocks": 327
+      },
+      "exe_sha256": "32272285978e5b3b79ccd525e781f88eae26a2e3a15f952cfb3ae109331e64a8",
+      "stream_dll_sha256": "a177fb7b6584705684c8329a94ea0fb815e9b40eb0049f83709ed56b2ab34bf7",
+      "steady": [
+        {
+          "epoch": 1,
+          "first": 2,
+          "last": 7,
+          "seconds": 6.002,
+          "encoded": 720,
+          "skipped": 0,
+          "motion_slots": 720,
+          "source_repeats": 1,
+          "output_repeats": 2,
+          "delivery_extra": 25
+        },
+        {
+          "epoch": 2,
+          "first": 2,
+          "last": 7,
+          "seconds": 6.0,
+          "encoded": 721,
+          "skipped": 0,
+          "motion_slots": 721,
+          "source_repeats": 0,
+          "output_repeats": 4,
+          "delivery_extra": 0
+        }
+      ]
+    }
+  ],
+  "ack_stall": {
+    "session": "stream-whpx-20261219-151340",
+    "epoch": 1,
+    "interval": 72,
+    "seq_first": 7030,
+    "seq_last": 7034,
+    "first_four_receive_gap_ms": [
+      11.477,
+      7.657,
+      5.607,
+      12.515
+    ],
+    "first_four_ack_ms": [
+      231.276,
+      223.52,
+      217.542,
+      206.657
+    ],
+    "next_send_gap_ms": 207.924,
+    "next_receive_gap_ms": 208.357,
+    "pixel_surface_max_ms": 208.2985
+  }
+}

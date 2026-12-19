@@ -16,6 +16,7 @@ static void check(long status, const char* call) {
 #define CHECK(expr) check((expr), #expr)
 #include "../../tools/encoder.hpp"
 #include "changed.hpp"
+#include "motion.hpp"
 
 struct Stream {
     ComPtr<ID3D11Device> device;
@@ -32,6 +33,16 @@ struct Stream {
     std::unique_ptr<WindowFrames::Apartment> apartment;
     std::unique_ptr<WindowFrames> window;
     std::unique_ptr<ImageChange> changes;
+    std::unique_ptr<Motion> motion;
+    double captureTime=0;
+    float delay=0;
+    bool resampling=false;
+
+    void sample() {
+        motion->ingest(context.Get(),captureTime,[&](ID3D11Texture2D* image) {
+            window->copy(context.Get(),image);
+        });
+    }
 
     Stream(UINT sw, UINT sh, UINT w, UINT h, int angle, UINT fps, UINT bitrate, int codec)
         : width(sw), height(sh) {
@@ -97,7 +108,25 @@ EXPORT Stream* create_stream(UINT sw,UINT sh,UINT w,UINT h,int angle,UINT fps,UI
 }
 EXPORT void destroy_stream(Stream* stream) { delete stream; }
 EXPORT void detach_guest(Stream* stream) {
-    if(stream) stream->window.reset();
+    if(stream) {
+        stream->window.reset();
+        stream->resampling=false;
+        if(stream->motion) stream->motion->reset();
+    }
+}
+EXPORT int prepare_motion(Stream* stream,UINT milliseconds) {
+    try {
+        if(!stream || milliseconds>8) throw std::invalid_argument("Invalid motion delay");
+        stream->motion=std::make_unique<Motion>(stream->device.Get(),stream->texture.Get());
+        stream->delay=float(milliseconds);
+        return 0;
+    } catch (const std::exception& e) { error=e.what(); return -1; }
+}
+EXPORT void motion_stats(Stream* stream,UINT* result) {
+    if(stream && stream->motion && result) {
+        const auto& data=stream->motion->stats;
+        std::copy(data.begin(),data.end(),result);
+    }
 }
 EXPORT int attach_guest(Stream* stream,DWORD pid) {
     try {
@@ -115,14 +144,29 @@ EXPORT int attach_guest(Stream* stream,DWORD pid) {
 EXPORT int wait_guest(Stream* stream) {
     try {
         if(!stream || !stream->window) throw std::runtime_error("Missing guest capture");
-        return stream->window->next();
+        // Pacing may skip desktop refreshes. Preserve their timing for motion estimation.
+        if(stream->resampling && stream->window->frame) stream->sample();
+        int next=stream->window->next();
+        if(next && stream->motion)
+            stream->captureTime=stream->window->frame.SystemRelativeTime().count()/10000.0;
+        return next;
     } catch (const winrt::hresult_error& e) { error=winrt::to_string(e.message()); return -1; }
       catch (const std::exception& e) { error=e.what(); return -1; }
 }
 EXPORT int encode_guest(Stream* stream,int frame,int flags,void* out,UINT cap) {
     try {
         if(!stream || !stream->window || !out || !cap) throw std::runtime_error("Invalid capture target");
-        stream->window->copy(stream->context.Get(),stream->texture.Get());
+        if(stream->motion && !(flags&2)) {
+            if(flags&1) stream->motion->reset();
+            stream->resampling=true;
+            stream->sample();
+            stream->motion->render(stream->context.Get(),stream->texture.Get(),
+                stream->targetView.Get(),stream->ps.Get(),stream->delay);
+        } else {
+            stream->resampling=false;
+            if(stream->motion) stream->motion->reset();
+            stream->window->copy(stream->context.Get(),stream->texture.Get());
+        }
         if(flags&2) {
             if(!stream->changes)
                 stream->changes=std::make_unique<ImageChange>(stream->device.Get(),stream->texture.Get());

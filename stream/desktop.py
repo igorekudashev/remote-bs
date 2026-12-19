@@ -15,6 +15,7 @@ if not getattr(sys,"frozen",False):
     sys.path[:0]=[str(base/"tools"),str(base/".local/streamdeps"),str(base)]
 from sdk import ROOT, LOCAL
 from stream.pair import credentials, private
+from stream.runtime import supports_motion
 from stream.runtime import Settings, WIDE_WIDTHS, WIDE, GAMES, SCENES, WHPX, WHPX_WIDTHS, MOVE_RATES, run, stream_rates, menu_filter
 
 SETTINGS=LOCAL/"stream/settings.json"
@@ -144,6 +145,11 @@ def gui(check=False):
     graphics=tk.Checkbutton(root,text="Ускоренный опрос VirGL · 240 Гц · нужна диагностика",variable=virgl_poll,
                             bg=bg,fg=fg,activeforeground=accent,selectcolor=bg,activebackground=bg,anchor="w")
     graphics.grid(row=19,columnspan=2,sticky="ew")
+    motion=tk.BooleanVar(value=saved.motion)
+    interpolation=tk.Checkbutton(root,text="Промежуточные кадры на GPU · 1496 · 240 Гц → 120 FPS",
+                                 variable=motion,bg=bg,fg=fg,activeforeground=accent,selectcolor=bg,
+                                 activebackground=bg,anchor="w")
+    interpolation.grid(row=20,columnspan=2,sticky="ew")
     hint=tk.StringVar()
     status=tk.StringVar(value="Остановлено")
     notice=tk.Label(root,bg=bg,fg="#aec3d5",textvariable=hint,justify="left",wraplength=430,
@@ -228,6 +234,8 @@ def gui(check=False):
         cores.configure(state="readonly" if arm and not active else "disabled")
         pcores.configure(state="normal" if whpx and not active else "disabled")
         graphics.configure(state="normal" if whpx and panel.get()=="240" and not active else "disabled")
+        allowed=supports_motion(key,int(width.get()),int(panel.get()),int(fps.get()))
+        interpolation.configure(state="normal" if allowed and not active else "disabled")
         idle_only=menu_filter(key,int(panel.get()))
         skip.configure(state="normal" if arm and not cpu and not active else "disabled",
                        text="Пропускать повторы только в меню · нужна диагностика" if idle_only
@@ -271,6 +279,7 @@ def gui(check=False):
             s.panel_hz=int(panel.get())
             s.performance_cores=performance.get() and s.target in WHPX
             s.virgl_poll=virgl_poll.get() and s.target in WHPX and s.panel_hz==240
+            s.motion=motion.get() and supports_motion(s.target,s.width,s.panel_hz,s.fps)
             select_network(s,"off" if pairing else network.get())
             if not pairing:
                 save_settings(s)
@@ -309,7 +318,7 @@ def gui(check=False):
     pair=ttk.Button(root,text="Передать настройки на Pixel по USB",command=lambda:start(True))
     pair.grid(row=13,columnspan=2,sticky="ew",pady=(8,0))
     retry=ttk.Button(root,text="Вернуть фокус · при зависании перезапустить игру",command=restart.set)
-    retry.grid(row=20,columnspan=2,sticky="ew",pady=(5,0))
+    retry.grid(row=21,columnspan=2,sticky="ew",pady=(5,0))
     def poll():
         nonlocal thread
         while not updates.empty():
@@ -341,7 +350,8 @@ def gui(check=False):
     root.protocol("WM_DELETE_WINDOW",close)
     if check:
         root.update_idletasks()
-        assert root.grid_slaves(row=18)==[pcores] and root.grid_slaves(row=20)==[retry]
+        assert root.grid_slaves(row=18)==[pcores] and root.grid_slaves(row=21)==[retry]
+        assert root.grid_slaves(row=20)==[interpolation] and motion.get()==saved.motion
         assert root.grid_slaves(row=19)==[graphics] and virgl_poll.get()==saved.virgl_poll
         assert performance.get()==saved.performance_cores
         assert network.get()==default_network(saved.target)
@@ -390,6 +400,10 @@ def gui(check=False):
         preferred.update(width="1496")
         refresh()
         assert width.get()=="1496" and panel.get()=="240" and fps.get()=="180"
+        assert str(interpolation.cget("state"))=="disabled"
+        preferred.update(fps="120")
+        refresh()
+        assert str(interpolation.cget("state"))=="normal"
         preferred.update(width="2992")
         refresh()
         assert width.get()=="2992" and panel.get()=="120" and fps.get()=="120"
@@ -415,6 +429,7 @@ def gui(check=False):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--headless",action="store_true")
+    parser.add_argument("--motion",action="store_true")
     parser.add_argument("--check-ui",action="store_true")
     parser.add_argument("--target",choices=list(LABELS),default="scope")
     parser.add_argument("--address",default="127.0.0.1")
@@ -447,7 +462,7 @@ def main():
         signal.signal(signal.SIGINT,lambda *_:stop.set())
         settings=Settings(args.address,args.target,args.codec,args.width,args.fps,args.rate,not args.mute,args.usb,
                           cores=args.cores,saved=args.saved,move_hz=args.move_hz,changes=args.changes,panel_hz=args.panel_hz,
-                          performance_cores=args.performance_cores,virgl_poll=args.virgl_poll)
+                          performance_cores=args.performance_cores,virgl_poll=args.virgl_poll,motion=args.motion)
         select_network(settings,"internet" if args.internet else "game" if args.online else "off")
         run(settings,stop,duration=args.seconds,temporary=args.temporary)
     else:
