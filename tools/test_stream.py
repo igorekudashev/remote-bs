@@ -259,6 +259,8 @@ public class FrameClockTest {
             self.assertEqual(Settings(target=target,width=2244,panel_hz=240,fps=144).mode().fps,144)
             high=Settings(target=target,width=2244,panel_hz=240,fps=180).mode()
             self.assertEqual((high.fps,high.window),(180,4))
+            small=Settings(target=target,width=1496,panel_hz=240,fps=180,virgl_poll=True).mode()
+            self.assertEqual((small.source,small.output,small.fps),((1496,672),(1496,672),180))
         for cfg in [Settings(target="whpx",width=2992,panel_hz=240),
                     Settings(target="whpx",width=2244,panel_hz=120,fps=144),
                     Settings(target="whpx",width=2244,panel_hz=240,fps=192),
@@ -831,6 +833,13 @@ public class FrameClockTest {
         frame=bytearray(packet("8.8.8.8",443))
         frame[29]=5
         self.assertEqual(opened(bytes(frame)),"deny-src")
+
+    def test_desktop_game_network_default(self):
+        from stream import desktop
+        for key in desktop.LABELS:
+            expected="internet" if key in ("whpx","armwide","arm64") else "off"
+            self.assertEqual(desktop.default_network(key),expected)
+        self.assertFalse(desktop.Settings(target="whpx").online)
 
     def test_network_mode_is_session_only(self):
         from stream import desktop

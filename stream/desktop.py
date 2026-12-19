@@ -46,6 +46,10 @@ def save_settings(s):
     SETTINGS.write_text(json.dumps(data,indent=2))
 
 
+def default_network(target):
+    return "internet" if target in GAMES else "off"
+
+
 def select_network(s,choice):
     if choice not in NETWORKS:
         raise ValueError("Выберите режим сети Android.")
@@ -112,7 +116,9 @@ def gui(check=False):
     tunnel=flag("USB через ADB · Pixel 8 Pro",usb)
     persist=tk.BooleanVar(value=saved.saved)
     keep=flag("Сохранять ВМ",persist)
-    network=tk.StringVar(value="off")
+    network=tk.StringVar(value=default_network(saved.target))
+    game_network="internet"
+    was_game=saved.target in GAMES
     modes=tk.Frame(controls,bg=bg)
     modes.pack(fill="x",pady=(3,0))
     tk.Label(modes,text="Сеть ВМ",fg=fg,bg=bg).pack(side="left",padx=(3,12))
@@ -174,6 +180,7 @@ def gui(check=False):
     for key,field in (("width",width),("fps",fps),("panel_hz",panel)):
         field.bind("<<ComboboxSelected>>",lambda _,key=key:select_value(key))
     def refresh(*_):
+        nonlocal game_network, was_game
         active=thread is not None
         arm=target.get()!=LABELS["scope"]
         cpu=target.get()==LABELS["armcpu"]
@@ -186,7 +193,7 @@ def gui(check=False):
         available=wide and width.get()=="1496" or whpx and width.get() in ("2244","2992")
         rates=(75,60)
         if whpx:
-            rates={"2244":(240,120,75),"1496":(120,75,60)}.get(width.get(),(120,75))
+            rates={"2244":(240,120,75),"1496":(240,120,75,60)}.get(width.get(),(120,75))
         panel.configure(values=rates)
         requested=preferred["panel_hz"]
         fallback="120" if available and whpx and requested=="240" else "75"
@@ -202,9 +209,12 @@ def gui(check=False):
         for field in [target,ip,codec,width,fps,rate]:
             state=active or (arm and not wide and field==width) or (cpu and field==fps) or (field==ip and usb.get())
             field.configure(state="disabled" if state else "readonly")
-        supported=target.get() in {LABELS[k] for k in GAMES}
-        if not supported:
-            network.set("off")
+        supported=key in GAMES
+        if supported!=was_game:
+            if was_game:
+                game_network=network.get()
+            network.set(game_network if supported else "off")
+            was_game=supported
         offline=supported and network.get()=="off"
         full=network.get()=="internet"
         notice.configure(fg="#ffce80" if offline or full else "#aec3d5")
@@ -334,6 +344,7 @@ def gui(check=False):
         assert root.grid_slaves(row=18)==[pcores] and root.grid_slaves(row=20)==[retry]
         assert root.grid_slaves(row=19)==[graphics] and virgl_poll.get()==saved.virgl_poll
         assert performance.get()==saved.performance_cores
+        assert network.get()==default_network(saved.target)
         for key in LABELS:
             target.set(LABELS[key])
             refresh()
@@ -345,6 +356,8 @@ def gui(check=False):
         target.set(LABELS["whpx"])
         preferred.update(width="1496",panel_hz="120")
         refresh()
+        assert network.get()=="internet" and "полным интернетом" in button.cget("text")
+        access["off"].invoke()
         assert network.get()=="off" and "без сети" in button.cget("text") and "50 %" in hint.get()
         access["game"].invoke()
         assert network.get()=="game" and button.cget("text")=="Запустить с сетью игры"
@@ -354,6 +367,12 @@ def gui(check=False):
         refresh()
         assert network.get()=="off" and button.cget("text")=="Запустить"
         assert all(str(field.cget("state"))=="disabled" for field in access.values())
+        target.set(LABELS["whpx"])
+        refresh()
+        assert network.get()=="internet" and "полным интернетом" in button.cget("text")
+        access["off"].invoke()
+        target.set(LABELS["whpxscope"])
+        refresh()
         target.set(LABELS["whpx"])
         refresh()
         assert network.get()=="off" and "без сети" in button.cget("text")
@@ -368,6 +387,9 @@ def gui(check=False):
         refresh()
         assert panel.get()=="240" and fps.get()=="180"
         assert "только в меню" in skip.cget("text")
+        preferred.update(width="1496")
+        refresh()
+        assert width.get()=="1496" and panel.get()=="240" and fps.get()=="180"
         preferred.update(width="2992")
         refresh()
         assert width.get()=="2992" and panel.get()=="120" and fps.get()=="120"

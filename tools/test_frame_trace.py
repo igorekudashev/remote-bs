@@ -12,6 +12,22 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class TraceTests(unittest.TestCase):
+    def test_pixel_surface_metrics_exclude_anchor_and_invalid_ready(self):
+        from stream.pixel_present import display_stats
+        ticks=[10_000_000,20_000_000,51_000_000,60_000_000]
+        frames={ticks[0]:(1,1),ticks[1]:(1,12_000_000),ticks[2]:(1,39_000_000),ticks[3]:(1,2**63-1)}
+        self.assertEqual(display_stats(ticks,frames),dict(count=2,ready_to_present_p50_ms=10,
+                         ready_to_present_p95_ms=12,over_21ms=1))
+        self.assertIsNone(display_stats(ticks,{}))
+
+    @unittest.skipUnless(shutil.which("javac") and shutil.which("java"),"Requires a local JDK")
+    def test_android_surface_clock(self):
+        with tempfile.TemporaryDirectory() as work:
+            subprocess.run(["javac","-d",work,ROOT/"stream/client/SurfaceClock.java",
+                            ROOT/"tools/SurfaceClockTest.java"],check=True,timeout=25)
+            subprocess.run(["java","-ea","-cp",work,"dev.local.pixelstream.SurfaceClockTest"],
+                           check=True,timeout=15)
+
     def test_submit_delays_cover_discarded_inputs_but_not_missing_sequences(self):
         samples=[dict(epoch=1,seq=5,encoded=5)]
         def row(seq,decode,submit):

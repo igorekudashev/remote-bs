@@ -23,9 +23,11 @@ final class Playback implements AutoCloseable {
     private final AtomicInteger soundBytes = new AtomicInteger(), drops = new AtomicInteger();
     private final Samples decodeTime = new Samples(), periods = new Samples(), holds = new Samples();
     private final FrameClock clock;
+    private final SurfaceClock surfaceClock;
     final FrameTrace trace;
     private final BooleanSupplier smooth;
     private volatile boolean closed, failed;
+    private volatile boolean menu;
     private volatile int underruns;
     private long previous;
     private boolean waitingForKey=true;
@@ -50,10 +52,11 @@ final class Playback implements AutoCloseable {
     }
 
     Playback(Surface target, String kind, int width, int height, int fps, boolean audio,
-             boolean lab, BooleanSupplier smooth, Runnable abort, boolean tracing) throws Exception {
+             boolean lab, BooleanSupplier smooth, Runnable abort, boolean tracing, int leadMs) throws Exception {
         this.smooth=smooth;
         trace=tracing?new FrameTrace():null;
         clock=new FrameClock(fps);
+        surfaceClock=new SurfaceClock(fps,leadMs);
         if(width<16 || height<16 || width>4096 || height>4096 || fps<1 || fps>240)
             throw new IOException("Format");
         int mode=Arrays.asList("h264","hevc","av1").indexOf(kind);
@@ -134,6 +137,8 @@ final class Playback implements AutoCloseable {
         return true;
     }
 
+    void menuRate(boolean enabled){menu=enabled;}
+
     private void drain(){
         Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY);
         MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();
@@ -144,10 +149,19 @@ final class Playback implements AutoCloseable {
                 decoded.incrementAndGet();
                 long pts=info.presentationTimeUs,ready=System.nanoTime()/1000;
                 decodeTime.add((ready-pts)/1000.);
+                if(surfaceClock.active() && smooth.getAsBoolean()){
+                    long now=System.nanoTime();
+                    long due=surfaceClock.schedule(now,menu);
+                    holds.add((due-now)/1e6);
+                    codec.releaseOutputBuffer(cur,due);
+                    if(trace!=null) trace.output(pts,ready,now/1000);
+                    break;
+                }
+                surfaceClock.reset();
                 int newer=codec.dequeueOutputBuffer(info,0);
                 if(newer<0) {
                     long now=System.nanoTime();
-                    long due=clock.deadline(now,smooth.getAsBoolean());
+                    long due=clock.deadline(now,!surfaceClock.active() && smooth.getAsBoolean());
                     if(due>now) LockSupport.parkNanos(due-now);
                     long submit=System.nanoTime();
                     holds.add((submit-now)/1e6);

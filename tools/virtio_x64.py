@@ -126,8 +126,8 @@ def command(qmp_port, *, setup=False, stock=False, gpu="virtio", cores=6, profil
     if size not in ((1280,720),(1496,672),(1122,504),MID,PADDED,(2992,1344)) or panel_hz not in (60,75,120,240) or (
             panel_hz!=75 and size not in ((1496,672),MID,PADDED,(2992,1344))) or panel_hz>=120 and profile not in ("play","temporary"):
         raise ValueError("Unsupported display mode")
-    if panel_hz==240 and size!=MID:
-        raise ValueError("240 Hz requires 2244x1008")
+    if panel_hz==240 and size not in ((1496,672),MID):
+        raise ValueError("240 Hz requires 1496x672 or 2244x1008")
     padded=size==MID and panel_hz>=120
     title="PixelStreamARM64-WHPX" + ("-Pad2" if padded else "")
     if padded:

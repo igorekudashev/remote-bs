@@ -15,6 +15,7 @@ import compat
 import guest
 import pixel_sample
 from stream import pixel
+from stream.layer_timing import timestamps
 from stream.session_report import read
 
 
@@ -33,6 +34,17 @@ def merge(batches):
     if len(ticks)<2:
         raise RuntimeError("No new Pixel Stream buffers")
     return ticks
+
+
+def display_stats(ticks, frames):
+    """Measure latch timing on the phone independently of codec callbacks."""
+    waits=sorted((t-frames[t][1])/1e6 for t in ticks[1:]
+                 if t in frames and 0<frames[t][1]<=t)
+    if not waits:
+        return None
+    return dict(count=len(waits),ready_to_present_p50_ms=round(median(waits),3),
+                ready_to_present_p95_ms=round(waits[(95*len(waits)-1)//100],3),
+                over_21ms=sum(b-a>21000000 for a,b in zip(ticks,ticks[1:])))
 
 
 def active():
@@ -60,7 +72,7 @@ def attach():
 
 def diagnostics():
     out=pixel_sample.read(f"dumpsys activity {pixel.PACKAGE} | grep -E 'PSPREF |PSTIME '",check=False)
-    flags={k:v=="true" for k,v in re.findall(r"(hud|smooth|visible)=(true|false)",out)}
+    flags={k:v=="true" for k,v in re.findall(r"(hud|smooth|visible|sync120)=(true|false)",out)}
     return flags,pixel.parse_metrics(out)[0]
 
 
@@ -95,11 +107,14 @@ def sample(seconds):
     command="dumpsys SurfaceFlinger --latency "+shlex.quote(layers[0])
     before,start_rx=diagnostics()
     start=len(read(folder/"stream.jsonl"))
+    frames={}
     def batches():
         end=time.monotonic()+seconds
         while time.monotonic()<end:
-            yield compat.present_times(pixel_sample.read(command))
-            time.sleep(.29)
+            raw=pixel_sample.read(command)
+            frames.update(timestamps(raw))
+            yield compat.present_times(raw)
+            time.sleep(.22)
     ticks=merge(batches())
     rows=read(folder/"stream.jsonl")
     after,end_rx=diagnostics()
@@ -110,14 +125,14 @@ def sample(seconds):
     if stats["span_s"]<seconds*.8:
         raise RuntimeError("Insufficient SurfaceView coverage")
     data=dict(app_sha256=digest,client=[],gaps=0,actual_present_ns=ticks,
-              first=start+1,last=len(rows),settings=before,surface=stats)
+              first=start+1,last=len(rows),settings=before,surface=stats,display=display_stats(ticks,frames))
     rx=receive_stats(start_rx,end_rx)
     if rx is not None:
         data["receive"]=rx
     file=folder/time.strftime("pixel-%H%M%S.json")
     with file.open("x",encoding="utf-8") as out:
         json.dump(data,out)
-    print(json.dumps(dict(surface=stats,settings=before,receive=rx)))
+    print(json.dumps(dict(surface=stats,settings=before,receive=rx,display=data["display"])))
     print("python stream/phone_report.py",folder.relative_to(ROOT),"--phone",file.name,
           "--start",start+1,"--end",len(rows))
 

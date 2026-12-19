@@ -20,6 +20,7 @@ IO = vm.BASE / "qemu-io.exe"
 IO_HASH = "f42f7edd1c7be4f71bb2a89897815ea88503d1dad8244ff206d17015321d81ba"
 OPTIONS = {
     "cvt": "video=Virtual-1:1496x672M@120e",
+    "cvt240": "video=Virtual-1:1496x672M@240e",
     "mid": "video=Virtual-1:2248x1008M@120e",
     "mid240": "video=Virtual-1:2248x1008M@240e",
     "full": "video=Virtual-1:2992x1344M@120e",
@@ -80,8 +81,8 @@ def panel_disk(parent, enabled, size, hz=120):
         raise ValueError("Unexpected VirtIO disk")
     fast=parent.parent.parent==vm.FAST
     option={(1496,672):"cvt",(2248,1008):"mid",(2992,1344):"full"}.get(size)
-    if hz==240 and option=="mid":
-        option="mid240"
+    if hz==240 and option in ("mid","cvt"):
+        option+="240"
     elif enabled and hz!=120:
         raise ValueError("Unsupported VirtIO display rate")
     if not enabled and not saved and not fast:

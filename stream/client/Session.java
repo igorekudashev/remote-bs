@@ -19,7 +19,7 @@ final class Session implements Runnable {
     private final Surface surface;
     private final Player owner;
     private volatile Socket raw;
-    private volatile boolean closed;
+    private volatile boolean closed, panelTiming;
     private volatile Uplink uplink;
     private volatile Uplink focusChannel;
     private volatile boolean restoring;
@@ -82,6 +82,7 @@ final class Session implements Runnable {
     }
 
     boolean connected(){return !closed && uplink!=null;}
+    boolean panelTiming(){return panelTiming;}
 
     void refocus(){
         Uplink tx=focusChannel;
@@ -178,10 +179,13 @@ final class Session implements Runnable {
         String codec=cfg.getString("codec");
         preferLowLatency(socket);
         owner.resize(this,w,h);
+        boolean timed=fps>=120 && fps<=180 && owner.supports120();
+        panelTiming=timed;
         Uplink tx=new Uplink(socket);
         try(Playback player=new Playback(surface,codec,w,h,fps,cfg.getBoolean("audio"),owner.lab(),
-                                         owner::smoothPlayback,()->shut(socket),
-                                         owner.measurements() && cfg.optInt("frame_trace")==1)){
+                                         timed?owner::panelPlayback:owner::smoothPlayback,()->shut(socket),
+                                         owner.measurements() && cfg.optInt("frame_trace")==1,
+                                         timed?20:0)){
             if(owner.lab()) Log.i("PixelStream","decoder="+player.name+" hw="+player.hardware+" ll="+player.lowLatency);
             tx.out.write(new byte[]{66,0,0,0,0});
             tx.start();
@@ -256,6 +260,10 @@ final class Session implements Runnable {
 
     private void stats(JSONObject s, Playback player,Uplink tx,VideoPacket video) throws Exception {
         long now=System.nanoTime();
+        double guestHz=s.optDouble("sf_period_hz",0);
+        double sent=s.optDouble("encode_fps",0);
+        // Only the host's confirmed low-refresh menu filter can select 60 Hz.
+        player.menuRate(s.optInt("compared",0)>0 && guestHz>0 && guestHz<=80 && sent>=45 && sent<=75);
         double dt=(now-started)/1e9;
         started=now;
         Playback.Metrics m=player.metrics();
@@ -307,7 +315,7 @@ final class Session implements Runnable {
         if(!owner.showingStats()) return;
         ManualTiming clock=timing;
         owner.status(this,String.format(Locale.US,
-            "%s  •  %.1f Мбит/с  •  RTT %.1f мс  •  T%d\nЗахват %.0f   Код %.0f   Дек %.0f   Показ %.0f\nКод %.2f мс   Дек %.2f мс   В пути %d   Звук %d\nИнтервал P50 / 90 / 95 / 99   %.1f / %.1f / %.1f / %.1f мс\nCPU %s%%   GPU %s%%   Пропуски захвата %d   Сброс %d\nИгра %s FPS   Интервал %s мс   Повтор TCP %s Б",
+            "%s  •  %.1f Мбит/с  •  RTT %.1f мс  •  T%d\nЗахват %.0f   Код %.0f   Дек %.0f   Выход %.0f\nКод %.2f мс   Дек %.2f мс   В пути %d   Звук %d\nИнтервал P50 / 90 / 95 / 99   %.1f / %.1f / %.1f / %.1f мс\nCPU %s%%   GPU %s%%   Пропуски захвата %d   Сброс %d\nИгра %s FPS   Интервал %s мс   Повтор TCP %s Б",
             player.name,s.getDouble("video_mbps"),rtt,heat,s.getDouble("capture_fps"),
             s.getDouble("encode_fps"),m.decoded/dt,m.rendered/dt,encode,m.dt[0],s.getInt("outstanding"),m.queued,
             m.frame[0],m.frame[1],m.frame[2],m.frame[3],s.optString("cpu","—"),s.optString("gpu","—"),

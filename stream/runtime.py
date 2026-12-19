@@ -28,7 +28,7 @@ WHPX_WIDTHS = (*WIDE_WIDTHS,2244,2992)
 
 def stream_rates(target,width,panel_hz):
     rates=(30,60,90,120)
-    if target in WHPX and width==2244 and panel_hz==240:
+    if target in WHPX and width in (1496,2244) and panel_hz==240:
         return (*rates,144,180)
     return rates
 
@@ -74,8 +74,8 @@ class Settings:
             raise ValueError("Выбор производительных ядер доступен только для WHPX.")
         if not isinstance(self.virgl_poll,bool) or self.virgl_poll and (self.target not in WHPX or self.panel_hz!=240):
             raise ValueError("Ускоренный опрос VirGL доступен только для WHPX при 240 Гц.")
-        if self.panel_hz==240 and (self.target not in WHPX or self.width!=2244):
-            raise ValueError("Для 240 Гц выберите WHPX и ширину 2244.")
+        if self.panel_hz==240 and (self.target not in WHPX or self.width not in (1496,2244)):
+            raise ValueError("Для 240 Гц выберите WHPX и ширину 1496 или 2244.")
         if (self.panel_hz not in (60,75,120,240) or
                 self.panel_hz==60 and (self.target not in WIDE or self.width!=1496) or
                 self.panel_hz==120 and (self.target not in WHPX or self.width not in (1496,2244,2992))):

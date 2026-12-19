@@ -18,7 +18,7 @@ public class Player extends Activity {
     private CheckBox show, resume;
     private String host, code;
     private boolean foreground, playing, statMessage;
-    private volatile boolean overlay, diagnostics, smooth;
+    private volatile boolean overlay, diagnostics, smooth, sync120;
     protected SurfaceView view;
     private Session session;
     private Surface surface;
@@ -27,6 +27,16 @@ public class Player extends Activity {
     boolean measurements(){return diagnostics;}
     boolean showingStats(){return overlay;}
     boolean smoothPlayback(){return smooth;}
+    boolean panelPlayback(){return sync120;}
+
+    boolean supports120(){
+        Display display=getDisplay();
+        if(display==null) return false;
+        for(Display.Mode mode:display.getSupportedModes()){
+            if(Math.abs(mode.getRefreshRate()-120)<1) return true;
+        }
+        return false;
+    }
 
     protected void onCreate(Bundle b){
         super.onCreate(b);
@@ -40,6 +50,7 @@ public class Player extends Activity {
         diagnostics=prefs.getBoolean("stats",false);
         overlay=prefs.getBoolean("hud",diagnostics);
         smooth=prefs.getBoolean("smooth",false);
+        sync120=prefs.getBoolean("sync120",true);
         if(this instanceof UsbSetup) ((UsbSetup)this).receive();
         else if(!lab() && prefs.getBoolean("auto",false) && !code.isEmpty()) open(host,code,diagnostics);
         else menu();
@@ -53,7 +64,8 @@ public class Player extends Activity {
 
     @Override public void dump(String prefix,java.io.FileDescriptor fd,java.io.PrintWriter out,String[] args){
         if(diagnostics && session!=null){
-            out.println("PSPREF hud="+overlay+" visible="+(hud.getVisibility()==View.VISIBLE)+" smooth="+smooth);
+            out.println("PSPREF hud="+overlay+" visible="+(hud.getVisibility()==View.VISIBLE)
+                    +" smooth="+(session.panelTiming()?sync120:smooth)+" sync120="+(session.panelTiming() && sync120));
             session.diagnostics(out);
         }
     }
@@ -197,14 +209,19 @@ public class Player extends Activity {
         Session current=session;
         if(current==null || !current.connected()){menu();return;}
         current.cancel();
+        boolean high=current.panelTiming();
         AlertDialog.Builder options=new AlertDialog.Builder(this).setTitle("Pixel Stream")
-                .setMultiChoiceItems(new String[]{"Показывать метрики поверх игры","Ровный показ кадров"},
-                        new boolean[]{overlay,smooth},(d,which,on)->{
+                .setMultiChoiceItems(new String[]{"Показывать метрики поверх игры",
+                                high?"Ровный показ · 120 Гц":"Ровный показ кадров"},
+                        new boolean[]{overlay,high?sync120:smooth},(d,which,on)->{
                     if(session!=current) return;
                     if(which==0){
                         overlay=on;
                         prefs.edit().putBoolean("hud",on).apply();
                         if(statMessage) updateHud();
+                    }else if(high){
+                        sync120=on;
+                        prefs.edit().putBoolean("sync120",on).apply();
                     }else{
                         smooth=on;
                         prefs.edit().putBoolean("smooth",on).apply();
