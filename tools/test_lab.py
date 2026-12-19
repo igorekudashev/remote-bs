@@ -60,7 +60,7 @@ class Analysis(unittest.TestCase):
                 root=Path(tmp)
                 (root/"disk.json").write_text("{}")
                 with patch.object(vm,"BASE",root),patch.object(vm,"READY",root/"disk.json"), \
-                        patch.object(vm,"ACTIVE",root/"inactive.json"):
+                        patch.object(vm,"ARENA",root/"arena"),patch.object(vm,"ACTIVE",root/"inactive.json"):
                     cmd=vm.command(51234,gpu="sdl",profile="play",size=(2992,1344),panel_hz=120,
                                    gate=Mock(args=["-object","filtered"]))
                     self.assertIn("filtered",cmd)

@@ -15,7 +15,7 @@ if not getattr(sys,"frozen",False):
     sys.path[:0]=[str(base/"tools"),str(base/".local/streamdeps"),str(base)]
 from sdk import ROOT, LOCAL
 from stream.pair import credentials, private
-from stream.runtime import supports_motion
+from stream.runtime import supports_motion, whpx_profile
 from stream.runtime import Settings, WIDE_WIDTHS, WIDE, GAMES, SCENES, WHPX, WHPX_WIDTHS, MOVE_RATES, run, stream_rates, menu_filter
 
 SETTINGS=LOCAL/"stream/settings.json"
@@ -95,6 +95,8 @@ def gui(check=False):
         field.grid(row=r,column=1,sticky="ew",pady=4)
         return field
     label(0,"Pixel Stream",18,accent)
+    profile=tk.Label(root,bg=bg,fg=accent,anchor="e",font=("Segoe UI",10))
+    profile.grid(row=0,column=1,sticky="e")
     target=option(1,"target","Источник Android",list(LABELS.values()),LABELS[saved.target])
     ips=addresses()
     ip=option(2,"address","IPv4 этого ПК",ips,saved.address if saved.address in ips else ips[0])
@@ -206,6 +208,10 @@ def gui(check=False):
         panel.set(requested if available and int(requested) in rates else fallback)
         panel.configure(state="readonly" if available and not active else "disabled")
         key=next(k for k,v in LABELS.items() if v==target.get())
+        selected_profile=whpx_profile(key,persist.get() and key in GAMES)
+        profile.configure(text={"arena-v1":"LineageOS · Арена","fast-v1":"LineageOS · Быстрый",
+                                "profile-play":"LineageOS · Исходный","temporary":"LineageOS · Временный"
+                                }.get(selected_profile,""))
         stream_options=stream_rates(key,int(width.get()),int(panel.get()))
         fps.configure(values=stream_options)
         fitted=preferred["fps"] if int(preferred["fps"]) in stream_options else "120"

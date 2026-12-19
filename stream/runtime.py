@@ -26,6 +26,17 @@ WHPX = ("whpx","whpxscope")
 WHPX_WIDTHS = (*WIDE_WIDTHS,2244,2992)
 
 
+def whpx_profile(target, saved):
+    if target not in WHPX:
+        return None
+    if not saved:
+        return "temporary"
+    import virtio_x64 as whpx
+    if (whpx.ARENA/"active.json").is_file():
+        return "arena-v1"
+    return "fast-v1" if whpx.ACTIVE.is_file() else "profile-play"
+
+
 def stream_rates(target,width,panel_hz):
     rates=(30,60,90,120)
     if target in WHPX and width in (1496,2244) and panel_hz==240:
@@ -265,7 +276,9 @@ def run(settings, stop, update=print, duration=0, temporary=False, restart=None,
     print("Logs:",logdir,flush=True)
     (logdir/"mode.json").write_text(json.dumps(mode.__dict__, indent=2))
     if settings.target!="scope":
+        profile=whpx_profile(settings.target,settings.saved)
         (logdir/"machine.json").write_text(json.dumps(dict(cores=settings.cores,online=settings.online,
+                                                          whpx_profile=profile,
                                                           full_internet=settings.full_internet,
                                                           saved=settings.saved,move_hz=settings.move_hz,
                                                           panel_hz=settings.panel_hz,performance_cores=settings.performance_cores,
@@ -294,7 +307,8 @@ def run(settings, stop, update=print, duration=0, temporary=False, restart=None,
             whpx=settings.target in WHPX
             if not whpx and not (LOCAL/"lineage/profile-cpu/vdb.qcow2.overlay").is_file():
                 raise RuntimeError("Профиль ARM64 ещё не подготовлен. См. docs/arm64.md.")
-            update("Запускаю LineageOS x86-64 с WHPX и Teto." if whpx else
+            update("Запускаю LineageOS · Арена с WHPX и Teto." if profile=="arena-v1" else
+                   "Запускаю LineageOS x86-64 с WHPX и Teto." if whpx else
                    "Запускаю ARM64. Холодная загрузка занимает несколько минут.")
             gpu=settings.target!="armcpu"
             cap=stack.enter_context(machine(logdir,stop=stop,gpu=gpu,window=gpu,

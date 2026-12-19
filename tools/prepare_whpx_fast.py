@@ -209,6 +209,8 @@ def prepare():
 
 
 def select(fast):
+    if (vm.ARENA/"active.json").exists():
+        raise RuntimeError("Return to fast-v1 with prepare_whpx_arena.py fast first")
     ready=vm.FAST/"ready.json"
     if fast:
         if not ready.is_file() or vm.ACTIVE.exists():

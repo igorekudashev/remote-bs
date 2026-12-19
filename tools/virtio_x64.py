@@ -26,6 +26,7 @@ PREPARED = BASE / "game"
 SAVED = BASE / "profile-play"
 FAST = BASE / "fast-v1"
 ACTIVE = FAST / "active.json"
+ARENA = BASE / "arena-v1"
 READY = PREPARED / "installed.json"
 MID = (2244,1008)
 PADDED = (2248,1008)
@@ -62,11 +63,31 @@ def overlay(folder, name, path, fmt, create):
     return target
 
 
+def arena_disk(marker):
+    """Resolve the single-game disks as a unit. Never recreate a missing member."""
+    location=ARENA/"play"
+    if marker not in (ARENA/"ready.json",ARENA/"active.json") or marker.resolve()!=marker:
+        raise ValueError("Invalid Arena profile marker")
+    if json.loads(marker.read_text())!={"version":1,"profile":"arena","base":json.loads(READY.read_text())}:
+        raise ValueError("Unexpected Arena profile manifest")
+    for name in ("vda","vda-cvt","vdb","efi"):
+        disk=location/(name+".qcow2")
+        if not disk.is_file() or disk.resolve()!=disk:
+            raise FileNotFoundError("Missing or redirected Arena disk")
+    return location
+
+
 def disk_set(profile, stage=None):
+    if profile=="play" and stage=="arena":
+        if (ARENA/"active.json").exists() or (ARENA/"ready.json").exists():
+            raise ValueError("Cannot stage a completed Arena profile")
+        return ARENA/"play"
     if stage is not None:
         if stage not in ("temporary","play") or stage!=profile or ACTIVE.exists():
             raise ValueError("Invalid offline staging profile")
         return FAST / stage
+    if profile=="play" and (ARENA/"active.json").exists():
+        return arena_disk(ARENA/"active.json")
     if profile in ("temporary","play") and ACTIVE.exists():
         if json.loads(ACTIVE.read_text())!={"version":1,"base":json.loads(READY.read_text())}:
             raise ValueError("Unexpected WHPX profile manifest")

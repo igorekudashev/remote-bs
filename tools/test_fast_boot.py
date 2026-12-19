@@ -133,7 +133,7 @@ class FastBoot(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
             with patch.object(vm,"FAST",root),patch.object(vm,"ACTIVE",root/"active.json"), \
-                    patch.object(vm,"READY",root/"base.json"):
+                    patch.object(vm,"ARENA",root/"arena"),patch.object(vm,"READY",root/"base.json"):
                 vm.READY.write_text('{"host":1}')
                 self.assertIsNone(vm.disk_set("play"))
                 self.assertEqual(vm.disk_set("temporary","temporary"),root/"temporary")
@@ -170,7 +170,7 @@ class FastBoot(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work).resolve()
             with patch.object(vm,"FAST",root),patch.object(vm,"ACTIVE",root/"active.json"), \
-                    patch.object(vm,"READY",root/"installed.json"):
+                    patch.object(vm,"ARENA",root/"arena"),patch.object(vm,"READY",root/"installed.json"):
                 vm.READY.write_text("{}")
                 (root/"ready.json").write_text('{"version":1,"base":{}}')
                 with self.assertRaises(ValueError):

@@ -1,0 +1,719 @@
+{
+  "date": "2026-12-19",
+  "profile": "arena-v1",
+  "game_version": "70.888",
+  "stream_version": "0.9",
+  "setup": {
+    "host_cpu": "i9-13900K",
+    "gpu": "RTX 4080",
+    "phone": "Pixel 8 Pro",
+    "transport": "Wi-Fi",
+    "vcpus": 6,
+    "guest_mib": 6144,
+    "virgl_poll": true,
+    "panel_hz": 240,
+    "size": [
+      1496,
+      672
+    ],
+    "codec": "hevc",
+    "mbps": 18,
+    "stream_fps": 120,
+    "audio": true
+  },
+  "protocol": {
+    "replay_seconds": 241,
+    "speed": 1,
+    "camera": "fixed player",
+    "nominal_game_timer_start": "7:30",
+    "trials": "One matched 90 s window per configuration in order. Interpolation only for release.",
+    "guest": "Game layer present times in guest SurfaceFlinger, not a count of unique images.",
+    "callback": "MediaCodec render callback timing, not physical panel timestamps.",
+    "extended": "Release 180 s window includes the release 90 s trial."
+  },
+  "build_sha256": {
+    "server": "97b5a57c51b2ba960c73b08996351132adbd72266a5fc9b152da35834fd05549",
+    "guest_home": "b2914dced5fd6b429b3f6211955af0790522d88412fd894e566436fb8935a289"
+  },
+  "startup_seconds": {
+    "offline_boot_completed": [
+      8.7362,
+      8.6581
+    ],
+    "release_boot_completed": 9.0929,
+    "release_menu_estimate": 26.7175
+  },
+  "trials": [
+    {
+      "name": "fast",
+      "session": "stream-whpx-20261219-155516",
+      "epoch": 1,
+      "first": 68,
+      "last": 157,
+      "motion_ms": 0,
+      "guest": {
+        "intervals": 9140,
+        "seconds": 90.0309,
+        "fps": 101.52,
+        "p50_ms": 9.2672,
+        "p95_ms": 15.9896,
+        "p99_ms": 19.3116,
+        "p999_ms": 29.9967,
+        "max_ms": 66.4413,
+        "over_16_67ms": 327,
+        "over_16_67ms_per_min": 217.93,
+        "over_21ms": 50,
+        "over_21ms_per_min": 33.32,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 2.67,
+        "history_gaps": 0,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "server": {
+        "seconds": 90.009,
+        "encoded": 10780,
+        "encode_fps": 119.77,
+        "skipped": 62,
+        "median_cpu": 12.0,
+        "median_gpu": 38.0,
+        "capture_restarts": 0,
+        "delivery_extra": 84
+      },
+      "client": {
+        "seconds": 90.005,
+        "decode_fps": 119.77,
+        "rendered_callbacks_fps": 119.77,
+        "drops": 0,
+        "max_thermal_status": 1
+      },
+      "trace": {
+        "send_gap": {
+          "n": 10780,
+          "p50_ms": 7.8525,
+          "p95_ms": 12.502,
+          "p99_ms": 12.967,
+          "max_ms": 181.706,
+          "over_21ms": 1,
+          "over_33_33ms": 1,
+          "over_100ms": 1
+        },
+        "ack": {
+          "n": 10780,
+          "p50_ms": 8.894,
+          "p95_ms": 12.868,
+          "p99_ms": 28.939,
+          "max_ms": 226.275,
+          "over_21ms": 162,
+          "over_33_33ms": 76,
+          "over_100ms": 10
+        },
+        "receive_gap": {
+          "n": 10780,
+          "p50_ms": 7.9365,
+          "p95_ms": 13.085,
+          "p99_ms": 15.108,
+          "max_ms": 198.187,
+          "over_21ms": 13,
+          "over_33_33ms": 4,
+          "over_100ms": 1
+        },
+        "callback_gap": {
+          "n": 10780,
+          "p50_ms": 8.33,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 182.984,
+          "over_21ms": 2,
+          "over_33_33ms": 1,
+          "over_100ms": 1
+        }
+      },
+      "received_gaps_over_100ms": [
+        {
+          "receive_ms": 198.187,
+          "send_ms": 12.264
+        }
+      ]
+    },
+    {
+      "name": "arena",
+      "session": "stream-whpx-20261219-160008",
+      "epoch": 1,
+      "first": 65,
+      "last": 154,
+      "motion_ms": 0,
+      "guest": {
+        "intervals": 9336,
+        "seconds": 89.9937,
+        "fps": 103.74,
+        "p50_ms": 9.0704,
+        "p95_ms": 15.786,
+        "p99_ms": 19.2635,
+        "p999_ms": 29.5402,
+        "max_ms": 61.6732,
+        "over_16_67ms": 293,
+        "over_16_67ms_per_min": 195.35,
+        "over_21ms": 44,
+        "over_21ms_per_min": 29.34,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 2.67,
+        "history_gaps": 0,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "server": {
+        "seconds": 89.995,
+        "encoded": 10782,
+        "encode_fps": 119.81,
+        "skipped": 56,
+        "median_cpu": 11.0,
+        "median_gpu": 38.5,
+        "capture_restarts": 0,
+        "delivery_extra": 71
+      },
+      "client": {
+        "seconds": 89.999,
+        "decode_fps": 119.81,
+        "rendered_callbacks_fps": 119.8,
+        "drops": 0,
+        "max_thermal_status": 1
+      },
+      "trace": {
+        "send_gap": {
+          "n": 10782,
+          "p50_ms": 7.6115,
+          "p95_ms": 12.639,
+          "p99_ms": 13.142,
+          "max_ms": 153.184,
+          "over_21ms": 1,
+          "over_33_33ms": 1,
+          "over_100ms": 1
+        },
+        "ack": {
+          "n": 10782,
+          "p50_ms": 8.782,
+          "p95_ms": 12.753,
+          "p99_ms": 25.382,
+          "max_ms": 228.541,
+          "over_21ms": 140,
+          "over_33_33ms": 66,
+          "over_100ms": 10
+        },
+        "receive_gap": {
+          "n": 10782,
+          "p50_ms": 7.722,
+          "p95_ms": 13.136,
+          "p99_ms": 14.762,
+          "max_ms": 192.412,
+          "over_21ms": 8,
+          "over_33_33ms": 1,
+          "over_100ms": 1
+        },
+        "callback_gap": {
+          "n": 10782,
+          "p50_ms": 8.331,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 171.644,
+          "over_21ms": 2,
+          "over_33_33ms": 1,
+          "over_100ms": 1
+        }
+      },
+      "received_gaps_over_100ms": [
+        {
+          "receive_ms": 192.412,
+          "send_ms": 12.168
+        }
+      ]
+    },
+    {
+      "name": "gearup0",
+      "session": "stream-whpx-20261219-160340",
+      "epoch": 1,
+      "first": 70,
+      "last": 159,
+      "motion_ms": 0,
+      "guest": {
+        "intervals": 9495,
+        "seconds": 89.9815,
+        "fps": 105.52,
+        "p50_ms": 8.9035,
+        "p95_ms": 15.8585,
+        "p99_ms": 19.4563,
+        "p999_ms": 31.5732,
+        "max_ms": 58.658,
+        "over_16_67ms": 310,
+        "over_16_67ms_per_min": 206.71,
+        "over_21ms": 52,
+        "over_21ms_per_min": 34.67,
+        "over_33_33ms": 6,
+        "over_33_33ms_per_min": 4.0,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "server": {
+        "seconds": 90.003,
+        "encoded": 10799,
+        "encode_fps": 119.98,
+        "skipped": 3,
+        "median_cpu": 13.0,
+        "median_gpu": 34.0,
+        "capture_restarts": 0,
+        "delivery_extra": 77
+      },
+      "client": {
+        "seconds": 89.997,
+        "decode_fps": 119.99,
+        "rendered_callbacks_fps": 119.99,
+        "drops": 0,
+        "max_thermal_status": 1
+      },
+      "trace": {
+        "send_gap": {
+          "n": 10799,
+          "p50_ms": 8.324,
+          "p95_ms": 10.878,
+          "p99_ms": 12.17,
+          "max_ms": 17.5,
+          "over_21ms": 0,
+          "over_33_33ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 10799,
+          "p50_ms": 8.92,
+          "p95_ms": 12.431,
+          "p99_ms": 26.576,
+          "max_ms": 80.544,
+          "over_21ms": 147,
+          "over_33_33ms": 75,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 10799,
+          "p50_ms": 8.319,
+          "p95_ms": 11.36,
+          "p99_ms": 13.739,
+          "max_ms": 40.506,
+          "over_21ms": 11,
+          "over_33_33ms": 2,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 10799,
+          "p50_ms": 8.328,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 24.538,
+          "over_21ms": 2,
+          "over_33_33ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "received_gaps_over_100ms": []
+    },
+    {
+      "name": "idle",
+      "session": "stream-whpx-20261219-160711",
+      "epoch": 1,
+      "first": 68,
+      "last": 157,
+      "motion_ms": 0,
+      "guest": {
+        "intervals": 9003,
+        "seconds": 89.9853,
+        "fps": 100.05,
+        "p50_ms": 9.3935,
+        "p95_ms": 16.9502,
+        "p99_ms": 20.487,
+        "p999_ms": 31.4125,
+        "max_ms": 53.5494,
+        "over_16_67ms": 524,
+        "over_16_67ms_per_min": 349.39,
+        "over_21ms": 72,
+        "over_21ms_per_min": 48.01,
+        "over_33_33ms": 3,
+        "over_33_33ms_per_min": 2.0,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "server": {
+        "seconds": 90.005,
+        "encoded": 10800,
+        "encode_fps": 119.99,
+        "skipped": 0,
+        "median_cpu": 26.5,
+        "median_gpu": 33.5,
+        "capture_restarts": 0,
+        "delivery_extra": 72
+      },
+      "client": {
+        "seconds": 90.001,
+        "decode_fps": 119.95,
+        "rendered_callbacks_fps": 119.96,
+        "drops": 1,
+        "max_thermal_status": 1
+      },
+      "trace": {
+        "send_gap": {
+          "n": 10800,
+          "p50_ms": 8.335,
+          "p95_ms": 10.996,
+          "p99_ms": 11.818,
+          "max_ms": 15.732,
+          "over_21ms": 0,
+          "over_33_33ms": 0,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 10800,
+          "p50_ms": 8.938,
+          "p95_ms": 13.023,
+          "p99_ms": 26.422,
+          "max_ms": 77.008,
+          "over_21ms": 162,
+          "over_33_33ms": 70,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 10800,
+          "p50_ms": 8.312,
+          "p95_ms": 11.535,
+          "p99_ms": 14.068,
+          "max_ms": 38.716,
+          "over_21ms": 10,
+          "over_33_33ms": 4,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 10797,
+          "p50_ms": 8.328,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 32.538,
+          "over_21ms": 3,
+          "over_33_33ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "received_gaps_over_100ms": []
+    },
+    {
+      "name": "separate",
+      "session": "stream-whpx-20261219-161042",
+      "epoch": 1,
+      "first": 71,
+      "last": 160,
+      "motion_ms": 0,
+      "guest": {
+        "intervals": 8819,
+        "seconds": 89.9911,
+        "fps": 98.0,
+        "p50_ms": 9.5579,
+        "p95_ms": 16.08,
+        "p99_ms": 19.3388,
+        "p999_ms": 29.7781,
+        "max_ms": 62.3022,
+        "over_16_67ms": 313,
+        "over_16_67ms_per_min": 208.69,
+        "over_21ms": 51,
+        "over_21ms_per_min": 34.0,
+        "over_33_33ms": 4,
+        "over_33_33ms_per_min": 2.67,
+        "history_gaps": 0,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "server": {
+        "seconds": 90.003,
+        "encoded": 10795,
+        "encode_fps": 119.94,
+        "skipped": 17,
+        "median_cpu": 13.0,
+        "median_gpu": 34.5,
+        "capture_restarts": 0,
+        "delivery_extra": 61
+      },
+      "client": {
+        "seconds": 90.002,
+        "decode_fps": 119.96,
+        "rendered_callbacks_fps": 119.97,
+        "drops": 0,
+        "max_thermal_status": 1
+      },
+      "trace": {
+        "send_gap": {
+          "n": 10795,
+          "p50_ms": 8.336,
+          "p95_ms": 10.072,
+          "p99_ms": 12.019,
+          "max_ms": 46.386,
+          "over_21ms": 1,
+          "over_33_33ms": 1,
+          "over_100ms": 0
+        },
+        "ack": {
+          "n": 10795,
+          "p50_ms": 8.96,
+          "p95_ms": 12.388,
+          "p99_ms": 24.115,
+          "max_ms": 91.035,
+          "over_21ms": 139,
+          "over_33_33ms": 60,
+          "over_100ms": 0
+        },
+        "receive_gap": {
+          "n": 10795,
+          "p50_ms": 8.328,
+          "p95_ms": 10.938,
+          "p99_ms": 13.607,
+          "max_ms": 44.634,
+          "over_21ms": 8,
+          "over_33_33ms": 2,
+          "over_100ms": 0
+        },
+        "callback_gap": {
+          "n": 10795,
+          "p50_ms": 8.33,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 23.561,
+          "over_21ms": 2,
+          "over_33_33ms": 0,
+          "over_100ms": 0
+        }
+      },
+      "received_gaps_over_100ms": []
+    },
+    {
+      "name": "release",
+      "session": "stream-whpx-20261219-161701",
+      "epoch": 1,
+      "first": 73,
+      "last": 162,
+      "motion_ms": 8,
+      "guest": {
+        "intervals": 9172,
+        "seconds": 89.9982,
+        "fps": 101.91,
+        "p50_ms": 9.0245,
+        "p95_ms": 14.0559,
+        "p99_ms": 17.7766,
+        "p999_ms": 30.3599,
+        "max_ms": 67.1071,
+        "over_16_67ms": 182,
+        "over_16_67ms_per_min": 121.34,
+        "over_21ms": 41,
+        "over_21ms_per_min": 27.33,
+        "over_33_33ms": 5,
+        "over_33_33ms_per_min": 3.33,
+        "history_gaps": 0,
+        "over_50ms": 2,
+        "over_100ms": 0
+      },
+      "server": {
+        "seconds": 90.005,
+        "encoded": 10726,
+        "encode_fps": 119.17,
+        "skipped": 230,
+        "median_cpu": 13.0,
+        "median_gpu": 39.0,
+        "capture_restarts": 0,
+        "delivery_extra": 115,
+        "gpu_motion": {
+          "intervals": 90,
+          "seconds": 90.005,
+          "motion_slots": 10726,
+          "source_changes": 9089,
+          "source_repeats": 2419,
+          "interpolated": 9177,
+          "output_repeats": 85,
+          "motion_hold_us": 73388000,
+          "hold_ms": 6.842,
+          "changed_in_per_s": 92.295,
+          "changed_out_per_s": 118.227
+        }
+      },
+      "client": {
+        "seconds": 90.004,
+        "decode_fps": 119.17,
+        "rendered_callbacks_fps": 119.17,
+        "drops": 0,
+        "max_thermal_status": 1
+      },
+      "trace": {
+        "send_gap": {
+          "n": 10726,
+          "p50_ms": 7.769,
+          "p95_ms": 12.411,
+          "p99_ms": 13.031,
+          "max_ms": 238.27,
+          "over_21ms": 4,
+          "over_33_33ms": 3,
+          "over_100ms": 3
+        },
+        "ack": {
+          "n": 10726,
+          "p50_ms": 8.69,
+          "p95_ms": 13.102,
+          "p99_ms": 34.121,
+          "max_ms": 286.52,
+          "over_21ms": 209,
+          "over_33_33ms": 110,
+          "over_100ms": 32
+        },
+        "receive_gap": {
+          "n": 10726,
+          "p50_ms": 7.8215,
+          "p95_ms": 12.963,
+          "p99_ms": 15.009,
+          "max_ms": 261.452,
+          "over_21ms": 17,
+          "over_33_33ms": 6,
+          "over_100ms": 3
+        },
+        "callback_gap": {
+          "n": 10726,
+          "p50_ms": 8.33,
+          "p95_ms": 8.383,
+          "p99_ms": 8.384,
+          "max_ms": 249.822,
+          "over_21ms": 5,
+          "over_33_33ms": 4,
+          "over_100ms": 3
+        }
+      },
+      "received_gaps_over_100ms": [
+        {
+          "receive_ms": 261.452,
+          "send_ms": 8.264
+        },
+        {
+          "receive_ms": 239.523,
+          "send_ms": 6.325
+        },
+        {
+          "receive_ms": 166.178,
+          "send_ms": 9.62
+        }
+      ]
+    }
+  ],
+  "release_extended": {
+    "name": "release_180s",
+    "session": "stream-whpx-20261219-161701",
+    "epoch": 1,
+    "first": 73,
+    "last": 252,
+    "motion_ms": 8,
+    "guest": {
+      "intervals": 18592,
+      "seconds": 179.9932,
+      "fps": 103.29,
+      "p50_ms": 8.9861,
+      "p95_ms": 13.6959,
+      "p99_ms": 17.4377,
+      "p999_ms": 30.8426,
+      "max_ms": 67.1071,
+      "over_16_67ms": 321,
+      "over_16_67ms_per_min": 107.0,
+      "over_21ms": 76,
+      "over_21ms_per_min": 25.33,
+      "over_33_33ms": 10,
+      "over_33_33ms_per_min": 3.33,
+      "history_gaps": 0,
+      "over_50ms": 2,
+      "over_100ms": 0
+    },
+    "server": {
+      "seconds": 180.007,
+      "encoded": 21526,
+      "encode_fps": 119.58,
+      "skipped": 232,
+      "median_cpu": 12.0,
+      "median_gpu": 39.0,
+      "capture_restarts": 0,
+      "delivery_extra": 177,
+      "gpu_motion": {
+        "intervals": 180,
+        "seconds": 180.007,
+        "motion_slots": 21526,
+        "source_changes": 18488,
+        "source_repeats": 4691,
+        "interpolated": 18720,
+        "output_repeats": 164,
+        "motion_hold_us": 149732000,
+        "hold_ms": 6.956,
+        "changed_in_per_s": 93.524,
+        "changed_out_per_s": 118.673
+      }
+    },
+    "client": {
+      "seconds": 180.006,
+      "decode_fps": 119.58,
+      "rendered_callbacks_fps": 119.58,
+      "drops": 0,
+      "max_thermal_status": 1
+    },
+    "trace": {
+      "send_gap": {
+        "n": 21526,
+        "p50_ms": 7.7385,
+        "p95_ms": 12.453,
+        "p99_ms": 12.997,
+        "max_ms": 238.27,
+        "over_21ms": 4,
+        "over_33_33ms": 3,
+        "over_100ms": 3
+      },
+      "ack": {
+        "n": 21526,
+        "p50_ms": 8.7855,
+        "p95_ms": 13.21,
+        "p99_ms": 28.805,
+        "max_ms": 286.52,
+        "over_21ms": 365,
+        "over_33_33ms": 162,
+        "over_100ms": 32
+      },
+      "receive_gap": {
+        "n": 21526,
+        "p50_ms": 7.783,
+        "p95_ms": 13.003,
+        "p99_ms": 15.008,
+        "max_ms": 261.452,
+        "over_21ms": 34,
+        "over_33_33ms": 8,
+        "over_100ms": 3
+      },
+      "callback_gap": {
+        "n": 21526,
+        "p50_ms": 8.33,
+        "p95_ms": 8.383,
+        "p99_ms": 8.384,
+        "max_ms": 249.822,
+        "over_21ms": 8,
+        "over_33_33ms": 5,
+        "over_100ms": 3
+      }
+    },
+    "received_gaps_over_100ms": [
+      {
+        "receive_ms": 261.452,
+        "send_ms": 8.264
+      },
+      {
+        "receive_ms": 239.523,
+        "send_ms": 6.325
+      },
+      {
+        "receive_ms": 166.178,
+        "send_ms": 9.62
+      }
+    ]
+  }
+}

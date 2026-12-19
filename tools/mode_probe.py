@@ -76,10 +76,10 @@ def make_overlay(logdir,option,backing=None,*,fast=False):
 
 def panel_disk(parent, enabled, size, hz=120):
     # Keep one continuous chain for persistent metadata. Offline tests have separate layers.
-    saved=parent in (vm.SAVED/"vda.qcow2",vm.FAST/"play/vda.qcow2")
+    saved=parent in (vm.SAVED/"vda.qcow2",vm.FAST/"play/vda.qcow2",vm.ARENA/"play/vda.qcow2")
     if not saved and parent not in (vm.PREPARED/"vda.qcow2",vm.FAST/"temporary/vda.qcow2"):
         raise ValueError("Unexpected VirtIO disk")
-    fast=parent.parent.parent==vm.FAST
+    fast=parent.parent.parent in (vm.FAST,vm.ARENA)
     option={(1496,672):"cvt",(2248,1008):"mid",(2992,1344):"full"}.get(size)
     if hz==240 and option in ("mid","cvt"):
         option+="240"
